@@ -141,7 +141,7 @@ Numbers are stable; each line is the choice, what it beat, and where the evidenc
 | Every other context file | 70 | 56 at most |
 | `hooks/compact.md` (D72) | 65 | 65 |
 | `README.md` | 980 | 964 |
-| `PLAN.md` (D125: about 5,000) | 5,500 | 5,490 |
+| `PLAN.md` (D125: about 5,000) | 5,500 | 5494 |
 | A skill description | 500 characters | all under |
 | A sweep, build and checks | $40 | `costs.csv` |
 | A sweep's outside review | $30 | `costs.csv` |
@@ -320,7 +320,7 @@ T4's grades are read by script from the last row per line of its `verification.c
 | Operate | F nightly fetch with no machine on T4 (R1, R2); G after failure 151 | D stale alert (T4's R12 not run) | D rotation; G 151 | S alone T5 | D stale threshold (D86) | D usage read | G update cadence 151 | — (1) |
 | Undo | G 156 | — (2) | D a person confirms each delete; G 156 | G 156 | G 156 | — (2) | — (2) | — (2) |
 | Retire | — (3) | — (3) | D revoke first | D alone | D removal confirmed | D billing stopped first | — (3) | — (3) |
-| Improve the plugins | S weekly sweep | D outside skills | R no connectors, no project data, sweeps | S shared rules T5; G versions 152 | S records (sweep 13); G control 150 | S budgets per sweep | S issues closed by run; G improvement 150; G review proposals 191 | D; G output styles 160 |
+| Improve the plugins | S weekly sweep | D outside skills | R no connectors, no project data, sweeps | S shared rules T5; G versions 152; G context lines 192 | S records (sweep 13); G control 150 | S budgets per sweep | S issues closed by run; G improvement 150; G review proposals 191 | D; G output styles 160 |
 
 1. No decision for the owner arises here beyond the plan's.
 2. Earned once a project can be rolled back or restored (issue 156).
