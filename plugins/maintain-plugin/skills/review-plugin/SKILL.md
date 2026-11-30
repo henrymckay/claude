@@ -19,7 +19,8 @@ Where the user can push, it fixes and commits; where they cannot, it stops at th
 It runs `review-project` with the skills as the code under review and adds the checks below, judging against `write-skills` and `write-markdown` rather than restating them.
 Anthropic's `plugin-dev` plugin, if installed, checks hooks, manifests, agents and commands more deeply than Check the wiring; without it, `claude plugin validate --strict` and running each hook are the floor.
 Three mistakes account for most drift: a description no longer matching the body it introduces, a rule stated in two skills that then contradict, and a rule or example overfitted to the project that prompted it.
-**Run every check in the Check sections below in every sweep, whatever the brief names**; a trial build is a separate, paid event the owner starts. A sweep briefed as "settle these issues" that settles them and stops leaves the drift no issue reported, such as a README still describing a folder the plan has removed.
+**Run every check in the Check sections below in every sweep, whatever the brief names**; a trial build is a separate, paid event the owner starts.
+A sweep briefed as "settle these issues" that settles them and stops leaves the drift no issue reported, such as a README still describing a folder the plan has removed.
 
 - **Wrong** — the issue says a skill steered a build wrong; the sweep rewords the rule, reads it back, and closes the issue.
 - **Right** — the sweep reruns the build step the issue describes against the new wording, and closes the issue only when that run comes out right.
