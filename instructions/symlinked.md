@@ -37,7 +37,7 @@ Where I or the project name another plugin's method as driving, such as `superpo
 - **`deploy-project`** before choosing a host or putting anything online.
 - **`design-interface`** before the first line of any screen, chart, message or other output a person reads.
 - **`design-pipeline`** before naming a pipeline's first table or job, or changing its cadence.
-- **`make-decisions`** before asking the user a question, recording an assumption or proposing a decision.
+- **`make-decisions`** before asking a question, recording an assumption, proposing a decision or judging generality.
 - **`plan-project`** before the first file of any new project, input, output or interface, or a `PLAN.md` change.
 - **`retire-project`** before retiring a project or removing what it created.
 - **`review-plugin`** before reviewing or sweeping a plugin or skills repo.
