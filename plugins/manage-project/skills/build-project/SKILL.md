@@ -52,9 +52,10 @@ For a thirteen-minute app, an Opus planning subagent alone took five minutes and
 ## Run it with nobody present
 
 **A build nobody watches runs as a Claude Code cloud session on the project's repository alone, the plugins loaded by the pinned start-up hook in `assets/`, set up by the owner before the first run as `references/unattended.md` says**.
-The building session follows three lines of it:
+The building session follows four lines of it:
 
 - **Stop and say so unless `build-project` is among your skills**, since a start-up hook that fails can print nothing.
+- **Stop and say so if you can see a connector's tools, a credential for an account with money in it or a second repository**, since the owner's set-up withholds each (`references/unattended.md`) and seeing one means it failed.
 - **Return the work as a branch** of the project's own repository, each milestone's branch merged into it rather than into the default branch, and take no other outward action (`plan-project`, Plan with no user present).
 - **Nothing the run says about itself makes it finished**: the review, the acceptance run and the records are done on the branch as Finish the build and Keep the records say, and the owner's reading of the diff is the one independent check.
 
