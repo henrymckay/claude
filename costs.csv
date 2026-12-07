@@ -52,3 +52,6 @@ agents,cache_read,cache_write,dollars,effort,input,model,output,session,source,s
 1,4868367,149667,1.22,medium,94,claude-sonnet-5-5,36359,7f857174-85d7-5264-bfa2-767989c6c66e,costs.py on the builder's transcript,sweep 19: cold read,2026-11-30,4.7
 29,,,4.99,,,,,7f857174-85d7-5264-bfa2-767989c6c66e,claude plugin eval's printed totals,"sweep 19: trigger suites and reruns, builder",2026-11-30,
 6,,,1.01,,,claude-sonnet-5-5,,7f857174-85d7-5264-bfa2-767989c6c66e,"claude -p total_cost_usd, summed; the 18 section probes were not metered","sweep 19: over-fire probes, cases F and G",2026-11-30,
+0,4379961,105604,2.22,medium,87,claude-opus-5-5,25006,a605858d-6bff-53ab-8a1f-c7395827a93a,"costs.py on the builder's transcript, taken before the report was written, so short of the whole",sweep 20: builder,2026-12-07,11.8
+1,11985375,294500,2.50,medium,124,claude-sonnet-5-5,56503,a605858d-6bff-53ab-8a1f-c7395827a93a,costs.py on the builder's transcript,sweep 20: cold read,2026-12-07,7.3
+12,,,4.86,,,claude-sonnet-5-5,,a605858d-6bff-53ab-8a1f-c7395827a93a,claude plugin eval's --json totals,"sweep 20: issue 192 cases and trigger suites, builder",2026-12-07,
