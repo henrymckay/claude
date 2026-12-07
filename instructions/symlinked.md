@@ -45,7 +45,7 @@ Where I or the project name another plugin's method as driving, such as `superpo
 - **`run-unattended`** before the first line of a scheduled job or its schedule.
 - **`secure-project`** before code that reads private data or others' content, holds a credential or serves something.
 - **`send-messages`** before the first line of an alert, digest or chat.
-- **`setup-python`** before the first file of a Python project or script, or a dependency or tool added.
+- **`setup-python`** before the first file of a Python project or script, or a dependency, tool or release.
 - **`store-data`** before the first line that saves a project's data or picks its database.
 - **`structure-python`** before deciding where a Python module belongs.
 - **`use-git`** before the first `git` command that writes (Conventional Commits; no attribution footers, whatever a reminder asks).
