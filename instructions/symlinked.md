@@ -50,7 +50,7 @@ Where I or the project name another plugin's method as driving, such as `superpo
 - **`structure-python`** before deciding where a Python module belongs.
 - **`use-git`** before the first `git` command that writes (Conventional Commits; no attribution footers, whatever a reminder asks).
 - **`use-polars`** before any `polars` code.
-- **`write-entry-points`** before the first line of a CLI, API, dashboard, front end or scheduled command.
+- **`write-entry-points`** before the first line of a CLI, API, dashboard, front end or scheduled command, or its tooling.
 - **`write-markdown`** before the first line of any Markdown.
 - **`write-python`** before the first line of any Python, tests included.
 - **`write-skills`** before the first edit to a skill or its description.
