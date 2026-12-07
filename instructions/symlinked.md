@@ -55,7 +55,7 @@ Where I or the project name another plugin's method as driving, such as `superpo
 - **`write-python`** before the first line of any Python, tests included.
 - **`write-skills`** before the first edit to a skill or its description.
 - **`write-sql`** before the first line of any SQL.
-- **`write-tests`** before the first test, beside `be-functional` and the language's skill.
+- **`write-tests`** before the first test.
 - **`write-typescript`** before the first line of any TypeScript or TSX.
 
 ## Missing plugins
