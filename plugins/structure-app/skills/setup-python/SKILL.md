@@ -70,7 +70,7 @@ reportMissingTypeStubs = false
 typeCheckingMode = "strict"
 
 [tool.pytest.ini_options]
-addopts = "--import-mode importlib --strict-config --strict-markers -p pytest_.given"
+addopts = "--import-mode importlib --strict-config --strict-markers -m 'not slow' -p pytest_.given"
 filterwarnings = ["error"]
 markers = ["slow: opt in with -m slow"]
 pythonpath = ["tests"]
@@ -95,8 +95,9 @@ An existing codebase adopts `strict` file by file with `# pyright: strict`.
 `pyright` then infers the untyped library from its source, so its methods still report `reportUnknownMemberType`; confine its calls to the one module coupled to it, open that module with `# pyright: reportUnknownMemberType=false` and give its functions declared return types, keeping every other file fully strict, since a caller that touches the library's members itself gets the errors back.
 Add `numpy` as a development dependency in a project on `polars`: Polars' signatures name numpy types, and without it every method chain reports a partially unknown type (polars 2.1.0).
 That source accepts nearly any argument, so a wrong-typed call there is caught by the test that builds the figure (`write-tests`), not by the checker.
-- `--strict-markers` and `--strict-config` turn a misspelt marker or option into an error instead of a silently unselected test; `xfail_strict` fails a test that passes while marked `xfail`; `filterwarnings = ["error"]` turns a dependency's deprecation into a failing test the day it appears, with a `markers` entry per marker the suite uses.
+- `--strict-markers` and `--strict-config` turn a misspelt marker or option into an error instead of a silently unselected test; `xfail_strict` fails a test that passes while marked `xfail`; `filterwarnings = ["error"]` turns a dependency's deprecation into a failing test the day it appears, with a `markers` entry per marker the suite uses; `-m 'not slow'` is what leaves a slow test out of the default run, since registering the marker alone deselects nothing, and a later `-m slow` overrides it (pytest 9.2.0).
 Two dependencies trip it at once (pytest 9.2.0): Starlette's `TestClient` wants the development dependency `httpx2`, and warns at collection when it finds only `httpx`; `dash` registers a pytest plugin that fails to load, so a project on `dash` adds `-p no:dash` to `addopts` unless it uses Dash's own test fixtures.
+A SWIG-built extension such as `pymupdf` (1.28.2, Python 3.15) warns at import that `typing.ByteString` and its own builtin types are deprecated, which fails the suite and on macOS has crashed the interpreter with no traceback, so its project adds `"ignore:builtin type Swig:DeprecationWarning"`, `"ignore:builtin type swigvarlink:DeprecationWarning"` and `"ignore:'typing.ByteString':DeprecationWarning:pymupdf"` after `"error"`.
 - The `-p pytest_.given`, `pythonpath` and `testpaths` lines serve `structure-python`'s full `tests/` layout.
 A small tool that keeps `tests/` flat drops them and sets `testpaths = ["tests"]`.
 
