@@ -74,14 +74,14 @@ def build_get_document(
 
 - **The composition root builds one client per run and passes it in** — `with httpx_.build_client(key, timeout=...) as client:` — binding the key from settings (`SKILL.md`, Configuration); a `functools.cache`d module-level client has no owner to close it and no seam for a test transport.
 `timeout` and `rates` come from the source's package YAML, so a second source over the same module states its own.
-- **`transport` and `sleep` are the test seams `write-tests` uses**, with the one patch of `pyrate-limiter`'s own sleep in its Python reference.
+- **`transport` and `sleep` are the test seams `write-tests` uses**, with the fake clock `pyrate-limiter` needs in its Python reference.
 - **Send your own user agent**: a library's default gets refused unevenly by whatever fronts the service, so the same code works on two hosts and 403s on a third.
 A service that accepts only a browser string is a fact found by trying it, not a default.
 - **The key goes in a header, never the query string**, which every proxy, access log and shared link records.
 - **Pace every window the service states.** The source's YAML lists one `Rate` per window — `Rate(2, Duration.SECOND)`, `Rate(5000, Duration.DAY)` — and `Limiter` takes the list.
 A day's cap is shared by every process that runs that day — the scheduled run, a backfill, a manual fetch — and a limiter counts only its own, so the composition root also passes `budget`, the day's limit less the `requests` the manifest records for today (`store-data`), and the getter raises `QuotaError` past it.
 `try_acquire(..., timeout=60)` caps a wait at a minute, so the limiter's own day window refuses rather than sleeping until it rolls over; either refusal fails the item and every one after it without asking, since each would get the same answer.
-`Limiter` (`pyrate-limiter` 4.5.1) rejects a list whose limits don't rise with the interval, so the list holds the windows as the service states them, never a day's limit cut below a shorter window's.
+`Limiter` (`pyrate-limiter` 4.6.0) rejects a list whose limits don't rise with the interval, so the list holds the windows as the service states them, never a day's limit cut below a shorter window's.
 - **`tenacity` retries** only a transport fault, a `429` or a `5xx`, honouring `Retry-After`, with `reraise=True` so the caller sees the real exception; a `4xx` is your bug and retrying it only hides which request was wrong (`write-python`, Classify outcomes).
 Pacing sits inside the attempt, so a retry takes a slot too.
 - **Page to exhaustion and assert the count**: follow the next-page link until the service sends none, then compare the rows against the total the first page states, since a loop stopping at a fixed page count caps the data silently.
