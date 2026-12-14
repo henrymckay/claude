@@ -111,7 +111,7 @@ A dashboard's test checks that each screen renders from a given store — in pro
 
 **Report the figure with what it misses** — each level, and each uncovered branch outside the core by file and line — since the number alone says nothing of quality: a test that runs a branch without asserting on its outcome counts as covering it, so a level is met only by tests that check behaviour, each Verification line in a plan names the test that proves it, and a review reads what the tests assert, not the percentage.
 Mutation testing is not run, and approval or snapshot tests have no tool until a project earns one by rendering output too large to assert on.
-Tag slow or external tests so the default run leaves them out.
+Tag slow or external tests so the default run leaves them out, the gating run and the floor it measures included, since a floor measured with them fails every run without them.
 
 **Run the real surface once before calling a build done.** A recorded response proves the parse, not that the source still serves it; exercise every input the tool claims against the real thing, as a marked test or a documented command.
 **Read the counts, not the exit code**, and assert sizes against something known beforehand rather than against zero:

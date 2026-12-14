@@ -172,7 +172,8 @@ def build_get_document(
 ```
 
 The test builds the client on an `httpx.MockTransport` whose handler answers from a sequence (a `503` with `Retry-After`, then the recorded `200`) and passes `sleep=waits.append`, then asserts the document came back and `waits == [3.0]`.
-`pyrate-limiter` 4.5.1 sleeps through its own `pyrate_limiter.limiter.sleep`, so a pacing test adds `monkeypatch.setattr(pyrate_limiter.limiter, "sleep", paced.append)` and asserts on `paced`; the limiter advances as if it had slept, so five calls at two a second finish at once with three waits recorded.
+A pacing test gives `pyrate-limiter` a fake clock, since from 4.6 it re-reads its clock after each sleep, so patching the sleep alone busy-waits in real time: `monkeypatch.setattr` `pyrate_limiter.clocks.monotonic_ns`, `pyrate_limiter.limiter.monotonic` and `pyrate_limiter.limiter.sleep` to one object's methods, its sleep recording the wait and advancing the time, so five calls at two a second finish at once with two waits of about a second recorded (4.5.1 and 4.6.0).
+A pacing test that takes real seconds shows a patch the limiter no longer reads.
 A budget test passes `budget=2` and asserts the third call raises `QuotaError` with the transport's handler called twice.
 
 **Drive a `typer` command through `typer.testing.CliRunner`**, invoking the role package's `app` with the arguments a user would type and asserting on `result.exit_code` and `result.stdout`; the composition root runs for real, with the store at `tmp_path` through the environment and the source on a `MockTransport`, so a CLI test proves the wiring, not only the operation.
