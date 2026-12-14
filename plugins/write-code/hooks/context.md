@@ -5,5 +5,5 @@
 - **`use-polars`** before any `polars` code.
 - **`write-python`** before the first line of any Python, tests included.
 - **`write-sql`** before the first line of any SQL.
-- **`write-tests`** before the first test, beside `be-functional` and the language's skill.
+- **`write-tests`** before the first test.
 - **`write-typescript`** before the first line of any TypeScript or TSX.

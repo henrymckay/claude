@@ -13,7 +13,7 @@ description: >-
 # Choose the model
 
 Which model, effort and mode each stage of work runs on, chosen for the stage rather than left at whatever the session started with.
-`plan-project`, `review-project` and `review-plugin` run on Opus at high effort and `build-project` on Sonnet at medium, each putting itself there; this skill says why and how.
+`plan-project`, `review-project` and `review-plugin` run on Opus at high effort, each raising itself there, and `build-project` hands each milestone to Sonnet at medium; this skill says why and how.
 Three mistakes account for most wasted spend: running every stage on the largest model, running a plan or a review on the cheapest, and trusting a skill's frontmatter or the user's `/model` to hold a stage on its rung, when the first is not served and the second is forgotten.
 
 **In an existing project, ask first.** Where a repo already pins a model in its settings, check with the user whether to keep it or apply the ladder, and prefer the ladder unless they choose to keep theirs.
