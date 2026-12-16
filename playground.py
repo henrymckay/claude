@@ -36,8 +36,32 @@ from typing import Protocol
 ScenarioId = str
 
 
-class Parameter(Protocol):
-    """Run-level settings: what to load and how the run behaves.
+# Parameter is split by the step that consumes it, so each step depends only
+# on the slice it reads. Protocols are structural, so one concrete object can
+# satisfy every slice: the pipeline takes the combined Parameter and each step
+# sees its own view of it.
+#
+# A setting is a Parameter only if it changes the Result (as-of date, horizon,
+# zones, dataset versions, solver tolerances and limits). Settings that do not
+# (credentials, endpoints, retries, thread counts, licensing) are adapter
+# configuration: they are given to the adapter when it is constructed and
+# never pass through the pipeline.
+
+
+class LoadParameter(Protocol):
+    """Run-level settings read by Load: what to fetch."""
+
+
+class PrepareParameter(Protocol):
+    """Run-level settings read by Prepare: how scenarios are constructed."""
+
+
+class SolveParameter(Protocol):
+    """Run-level settings read by Solve: tolerances and limits."""
+
+
+class Parameter(LoadParameter, PrepareParameter, SolveParameter, Protocol):
+    """Everything a full run needs: the union of the per-step slices.
 
     Not to be confused with coefficients of the optimisation Problem.
     """
@@ -79,7 +103,8 @@ class Summary(Protocol):
 # Steps: the ports between entities. Each has one method: entities in, entity out.
 #
 # Load and Solve are boundary ports (they touch providers and solvers, so they
-# are where adapters live). Prepare, Select, Build, Interpret and Aggregate are
+# are where adapters live). Each step that needs settings takes only its own
+# slice of Parameter. Prepare, Select, Build, Interpret and Aggregate are
 # core steps and should be pure functions of their inputs.
 # ---------------------------------------------------------------------------
 
@@ -87,13 +112,13 @@ class Summary(Protocol):
 class Load(Protocol):
     """Fetch provider data and conform it to the Source interface."""
 
-    def __call__(self, parameter: Parameter) -> Source: ...
+    def __call__(self, parameter: LoadParameter) -> Source: ...
 
 
 class Prepare(Protocol):
     """Convert market language to model language across all scenarios."""
 
-    def __call__(self, source: Source, parameter: Parameter) -> Ensemble: ...
+    def __call__(self, source: Source, parameter: PrepareParameter) -> Ensemble: ...
 
 
 class Select(Protocol):
@@ -111,7 +136,7 @@ class Build(Protocol):
 class Solve(Protocol):
     """Run the solver."""
 
-    def __call__(self, problem: Problem, parameter: Parameter) -> Solution: ...
+    def __call__(self, problem: Problem, parameter: SolveParameter) -> Solution: ...
 
 
 class Interpret(Protocol):
