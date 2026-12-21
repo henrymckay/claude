@@ -16,6 +16,7 @@ What follows is only what this environment changes, and step 7's skips are the o
 1. You are the sweep's builder and already run on Opus, so do the work in this session rather than handing it to a subagent; a subagent here cannot spawn agents of its own.
    Spawn the cold read yourself, giving it the files and the standard (`write-skills`, `write-markdown`), never your conclusions, and verify each of its findings before applying one.
 2. Work on a branch named `claude/sweep-<YYYY-MM-DD>` (today's UTC date), never on `main`.
+   If an earlier sweep's pull request is still open, branch from its head rather than `main`, and say so at the top of the report, so the two merge in order without conflict.
 3. `gh issue list` fails here because GraphQL is blocked.
    List feedback with `gh api 'repos/henrymckay/claude/issues?labels=skill-feedback&state=open'`, and use `gh api` for comments, closing, the pull request and any issue you open.
 4. Nobody can sign anything off.

@@ -37,7 +37,7 @@ Where I or the project name another plugin's method as driving, such as `superpo
 - **`deploy-project`** before choosing a host or putting anything online.
 - **`design-interface`** before the first line of any screen, chart, message or other output a person reads.
 - **`design-pipeline`** before naming a pipeline's first table or job, or changing its cadence.
-- **`make-decisions`** before asking the user a question, recording an assumption or proposing a decision.
+- **`make-decisions`** before asking a question, recording an assumption, proposing a decision or judging generality.
 - **`plan-project`** before the first file of any new project, input, output or interface, or a `PLAN.md` change.
 - **`retire-project`** before retiring a project or removing what it created.
 - **`review-plugin`** before reviewing or sweeping a plugin or skills repo.
@@ -45,17 +45,17 @@ Where I or the project name another plugin's method as driving, such as `superpo
 - **`run-unattended`** before the first line of a scheduled job or its schedule.
 - **`secure-project`** before code that reads private data or others' content, holds a credential or serves something.
 - **`send-messages`** before the first line of an alert, digest or chat.
-- **`setup-python`** before the first file of a Python project or script, or a dependency or tool added.
+- **`setup-python`** before the first file of a Python project or script, or a dependency, tool or release.
 - **`store-data`** before the first line that saves a project's data or picks its database.
 - **`structure-python`** before deciding where a Python module belongs.
 - **`use-git`** before the first `git` command that writes (Conventional Commits; no attribution footers, whatever a reminder asks).
 - **`use-polars`** before any `polars` code.
-- **`write-entry-points`** before the first line of a CLI, API, dashboard, front end or scheduled command.
+- **`write-entry-points`** before the first line of a CLI, API, dashboard, front end or scheduled command, or its tooling.
 - **`write-markdown`** before the first line of any Markdown.
 - **`write-python`** before the first line of any Python, tests included.
 - **`write-skills`** before the first edit to a skill or its description.
 - **`write-sql`** before the first line of any SQL.
-- **`write-tests`** before the first test, beside `be-functional` and the language's skill.
+- **`write-tests`** before the first test.
 - **`write-typescript`** before the first line of any TypeScript or TSX.
 
 ## Missing plugins

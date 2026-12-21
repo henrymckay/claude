@@ -52,9 +52,10 @@ For a thirteen-minute app, an Opus planning subagent alone took five minutes and
 ## Run it with nobody present
 
 **A build nobody watches runs as a Claude Code cloud session on the project's repository alone, the plugins loaded by the pinned start-up hook in `assets/`, set up by the owner before the first run as `references/unattended.md` says**.
-The building session follows three lines of it:
+The building session follows four lines of it:
 
 - **Stop and say so unless `build-project` is among your skills**, since a start-up hook that fails can print nothing.
+- **Stop and say so if you can see a connector's tools, a credential for an account with money in it or a second repository**, since the owner's set-up withholds each (`references/unattended.md`) and seeing one means it failed.
 - **Return the work as a branch** of the project's own repository, each milestone's branch merged into it rather than into the default branch, and take no other outward action (`plan-project`, Plan with no user present).
 - **Nothing the run says about itself makes it finished**: the review, the acceptance run and the records are done on the branch as Finish the build and Keep the records say, and the owner's reading of the diff is the one independent check.
 
@@ -64,7 +65,7 @@ The building session follows three lines of it:
 **Never end a turn while a milestone's subagent is running** (`choose-model`, Hold a stage on its model).
 A session briefed as that subagent works directly.
 
-**The gate's agents are the handing session's, since a subagent may be unable to spawn one** (`choose-model`, Hold a stage on its model): the milestone's subagent runs every other gate check, commits and returns unticked; the handing session then spawns the evaluator (step 3), `/code-review` (step 5) and a `claude-security` review (step 6) on the milestone's branch, hands their findings to a subagent to fix with the suite re-run, and ticks the milestone only once each passes.
+**The gate's agents are the handing session's, since a subagent may be unable to spawn one** (`choose-model`, Hold a stage on its model): the milestone's subagent runs every other gate check, commits and returns unticked; the handing session then runs `/simplify` (step 4), which starts review agents of its own, and spawns the evaluator (step 3), `/code-review` (step 5) and a `claude-security` review (step 6) on the milestone's branch, hands their findings to a subagent to fix with the suite re-run, and ticks the milestone only once each passes.
 Briefed to "follow Start a milestone through Close it", builders in an unattended build judged their own screens and code instead, and one review at the end found nine problems.
 
 **Name in each brief the skills the milestone's files call for, to be invoked before the first file**, read from the plan sections it builds and from each file's language and surface — the language's skill and `be-functional` for any code, `write-tests` for its tests, `secure-project`, `write-entry-points` and `deploy-project` for a served API, `design-interface` for a screen, `write-markdown` for the README.
