@@ -157,7 +157,7 @@ A `try` wrapped round the chain makes the reshape read as IO; lift the handling 
 **Give a convention several sources share its own edge member**, named for the convention (an identifier scheme, a country-code prefix), holding the rule and its table.
 The core still mustn't know it exists, and it isn't a source, so it stays out of the mapping of adapters a driver can fetch from.
 
-**Call services you don't own through one `httpx.Client` the composition root opens per run, with a timeout, your own user agent and the key in a header, paced by `pyrate-limiter` at every window the service states within the day's request budget, retried by `tenacity` on a transport fault, a `429` or a `5xx` only, and paged to exhaustion.**
+**Call services you don't own through one `httpx.Client` the composition root opens per run, with a timeout, your own user agent and the key in a header, paced by `pyrate-limiter` at every window the service states within the day's request budget, retried by `tenacity` on a transport fault, a `429`, a `5xx` or a throttled `200` only, and paged to exhaustion.**
 The builders, the budget shared across a day's processes, and the terms a publisher never states are in `references/http.md`.
 **A source reached through a library that owns its HTTP session** — a vendor SDK, a client that impersonates a browser — is the exception: pace and retry around the library's call with the same limiter and retry policy, and keep the library behind the port like any client.
 
