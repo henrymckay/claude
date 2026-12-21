@@ -173,7 +173,7 @@ An adapter reading `os.environ` works on the laptop and fails under a scheduler,
 
 - **Settings** — per-deployment values and every secret, which differ between the laptop and the server: the data directory, the API key.
 `pydantic-settings` reads them from the environment and a `.env` (see `write-entry-points`).
-- **Package YAML in `data/adapt/<source>.yaml`** — per-source constants the code was written against: the base URL, the rates, the page size, the timeout, a field map, and the run policy `run-unattended` defines and defaults (`tolerance`, `catch_up_days`).
+- **Package YAML in `data/adapt/<source>.yaml`** — per-source constants the code was written against: the base URL, the rates and daily limit, the content type served, the page size, the timeout, a field map, and the run policy `run-unattended` defines and defaults (`tolerance`, `catch_up_days`).
 Changing one is a code change and ships with the package; the source module reads its own file through `importlib.resources` into a frozen dataclass (`noaa.read_constants()`), and the root hands the values to the builders.
 - **A user-editable CSV in the app's data directory** (`items.csv`, see `store-data`) — a list the user maintains between runs: the items to follow, as `source,item,active`, where an inactive row is skipped, so pausing an item keeps its history and its line.
 In package data it would force a reinstall per edit, and a setting can't hold a table.
