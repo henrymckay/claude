@@ -46,6 +46,7 @@ rich_/
 `command.py` is the composition root (`SKILL.md`), binding the key into the run's one client:
 
 ```python
+import collections
 import datetime
 import functools
 import typing
@@ -68,13 +69,16 @@ def report(
     constants = noaa.read_constants()
     store = parquet.Store(settings.data_dir)
     today = datetime.datetime.now(datetime.UTC).date()
+    sent = collections.Counter[str]()
     with httpx_.build_client(
         settings.api_key.get_secret_value(), timeout=constants.timeout
     ) as client:
         get = httpx_.build_get_document(
             client,
             budget=constants.daily - store.count_requests(today),
+            expect=constants.expect,
             rates=constants.rates,
+            sent=sent,
         )
         averages = operate.report(
             stations, fetch=functools.partial(noaa.fetch_records, get=get)
@@ -82,7 +86,7 @@ def report(
     output.display(averages, form=form, path=path)
 ```
 
-The key never leaves this function (`structure-python`, Configuration); `rates`, `daily` and `timeout` are the source's YAML constants, and `budget` is the day's remaining requests (`structure-python`'s `references/http.md`).
+The key never leaves this function (`structure-python`, Configuration); `daily`, `expect`, `rates` and `timeout` are the source's YAML constants, `budget` is the day's remaining requests and `sent` counts what this run spends of them (`structure-python`'s `references/http.md`).
 `fetch` and `nightly` hand the operation the store's sinks (`store-data`) and display the manifest row they wrote.
 
 `typer_/__init__.py` re-exports the app and imports the modules whose decorators register commands — a decorator runs only when its module is imported:
