@@ -173,10 +173,11 @@ def build_get_document(
 ) -> collections.abc.Callable[[str], str]: ...
 ```
 
-The test builds the client on an `httpx.MockTransport` whose handler answers from a sequence (a `503` with `Retry-After`, then the recorded `200`) and passes `sleep=waits.append`, then asserts the document came back and `waits == [3.0]`.
+The test builds the client on an `httpx.MockTransport` whose handler answers from a sequence (a `503` with `Retry-After`, then the recorded `200` with the `Content-Type` the source serves, which the getter checks against `expect`) and passes `sleep=waits.append`, then asserts the document came back and `waits == [3.0]`.
+A throttle test answers a `200` HTML page, then the document, and asserts the document came back after one wait.
 A pacing test gives `pyrate-limiter` a fake clock, since from 4.6 it re-reads its clock after each sleep, so patching the sleep alone busy-waits in real time: `monkeypatch.setattr` `pyrate_limiter.clocks.monotonic_ns`, `pyrate_limiter.limiter.monotonic` and `pyrate_limiter.limiter.sleep` to one object's methods, its sleep recording the wait and advancing the time, so five calls at two a second finish at once with two waits of about a second recorded (4.5.1 and 4.6.0).
 A pacing test that takes real seconds shows a patch the limiter no longer reads.
-A budget test passes `budget=2` and a handler answering a `503` then the document, and asserts the second call raises `QuotaError` with `sent["requests"] == 2`, since the retry spent the budget too.
+A budget test passes `budget=2`, `sleep=waits.append` and a handler answering a `503` then the document, and asserts the second call raises `QuotaError` with `sent["requests"] == 2`, since the retry spent the budget too.
 
 **Drive a `typer` command through `typer.testing.CliRunner`**, invoking the role package's `app` with the arguments a user would type and asserting on `result.exit_code` and `result.stdout`; the composition root runs for real, with the store at `tmp_path` through the environment and the source on a `MockTransport`, so a CLI test proves the wiring, not only the operation.
 
