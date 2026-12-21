@@ -59,3 +59,7 @@ agents,cache_read,cache_write,dollars,effort,input,model,output,session,source,s
 16,,,1.02,medium,,claude-sonnet-5-5,,d8f8f269-f309-5f3a-b332-1f99b49b7754,"costs.py per subagent, summed","sweep 21: issue probes for 195 to 198, old wording against new",2026-12-14,
 1,960918,106026,0.59,medium,26,claude-sonnet-5-5,23052,d8f8f269-f309-5f3a-b332-1f99b49b7754,costs.py on the builder's transcript,sweep 21: cold read,2026-12-14,2.7
 26,,,2.87,,,,,d8f8f269-f309-5f3a-b332-1f99b49b7754,claude plugin eval's per-case totals,"sweep 21: trigger suites, builder",2026-12-14,
+0,6533304,126421,2.93,medium,105,claude-opus-5-5,30695,2d555871-4370-5e38-94d9-5971ad9ea019,"costs.py on the builder's transcript, taken before the report was written, so short of the whole",sweep 22: builder,2026-12-21,9.2
+1,1249870,124644,0.62,medium,32,claude-sonnet-5-5,18714,2d555871-4370-5e38-94d9-5971ad9ea019,costs.py on the builder's transcript,sweep 22: cold read,2026-12-21,2.4
+24,,,3.71,,,claude-sonnet-5-5,,2d555871-4370-5e38-94d9-5971ad9ea019,claude -p result totals summed,"sweep 22: issue 201 start-up line probes, old line against widened",2026-12-21,
+19,,,2.01,,,,,2d555871-4370-5e38-94d9-5971ad9ea019,claude plugin eval's per-case totals,"sweep 22: trigger suites, builder",2026-12-21,
