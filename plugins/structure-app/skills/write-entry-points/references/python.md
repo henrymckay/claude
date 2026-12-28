@@ -244,23 +244,51 @@ def records(
     return [schema.Record(**row) for row in stored.iter_rows(named=True)]
 ```
 
-An ASGI (Asynchronous Server Gateway Interface) app isn't callable to start a server, so `driver.py` adds a launcher, and holds the one `exception_handler`:
+An ASGI (Asynchronous Server Gateway Interface) app isn't callable to start a server, so `driver.py` adds a launcher, and holds the handlers that give every error `design-interface`'s one shape, `fastapi`'s validation errors included (`fastapi` 0.169):
 
 ```python
-_STATUS: typing.Final = {error.AbsentError: 404, error.BoundsError: 422}
+_DOCS: typing.Final = "https://example.org/problems"
+_PROBLEM: typing.Final = {
+    error.AbsentError: (404, "absent"),
+    error.BoundsError: (422, "out-of-bounds"),
+}
 
 app = fastapi.FastAPI()
 app.include_router(route.router)
+
+
+def _problem(status: int, kind: str, detail: str) -> fastapi.responses.JSONResponse:
+    """Answer in RFC 9457's one shape, so a client parses every error alike."""
+    return fastapi.responses.JSONResponse(
+        {
+            "detail": detail,
+            "status": status,
+            "title": http.HTTPStatus(status).phrase,
+            "type": f"{_DOCS}/{kind}",
+        },
+        media_type="application/problem+json",
+        status_code=status,
+    )
 
 
 @app.exception_handler(error.AppError)
 def explain(
     request: fastapi.Request, failure: error.AppError
 ) -> fastapi.responses.JSONResponse:
-    """Answer an app error with the status its kind maps to."""
-    return fastapi.responses.JSONResponse(
-        {"detail": str(failure)}, status_code=_STATUS.get(type(failure), 500)
+    """Answer an app error with the status and kind its class maps to."""
+    status, kind = _PROBLEM.get(type(failure), (500, "internal"))
+    return _problem(status, kind, str(failure))
+
+
+@app.exception_handler(fastapi.exceptions.RequestValidationError)
+def refuse(
+    request: fastapi.Request, failure: fastapi.exceptions.RequestValidationError
+) -> fastapi.responses.JSONResponse:
+    """Answer a malformed request in the same shape, replacing fastapi's own."""
+    detail = "; ".join(
+        f"{'.'.join(map(str, each['loc']))}: {each['msg']}" for each in failure.errors()
     )
+    return _problem(422, "invalid-request", detail)
 
 
 def run() -> None:
