@@ -62,7 +62,7 @@ A secret is anything that grants access: an API key, a token, a password, an ung
 - **Keep each secret in one store per place it runs**: on a machine, the `.env` the settings read by its absolute path, ignored by git from the first commit and readable by the owner alone (`chmod 600`), or the keychain for a credential for an account with money in it (below); on a host, that host's secret store (`deploy-project`).
 - **Never put a secret in** the repository, public or private, a unit file, a static bundle, a URL that is logged, a message body, a commit message, an issue or a prompt; each is copied to places nobody tracks.
 - **Name every secret in the project's `DEPENDENCIES.md`** (`build-project`, Keep the records), so a leak or a retirement starts from a complete list.
-- **Bind it once at the composition root** and pass it to the adapter that uses it, where the settings type hides it from a `repr` (`structure-python`, Configuration).
+- **Bind it once at the composition root** and pass it to the adapter that uses it, where the settings type hides it from a `repr` (`structure-python`, Configuration; the `SecretStr` field is in `write-entry-points`' Python reference).
 - **Scan every commit for secrets** with the `gitleaks` hook, added to the pre-commit config `setup-python` wires; it stops the commit that holds one, which a review after the push cannot, and `detect-secrets` is the alternative where a baseline of accepted findings must live in the repository (gitleaks 8.30.1):
 
 ```yaml
