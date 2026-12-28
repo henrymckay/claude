@@ -286,7 +286,7 @@ Evidence: issue 173's replay (531 asks of 2,841 calls, 26 worth asking), issue 1
 - **D100** Outside values `unknown` until Zod checks them — `write-typescript`.
 - **D101** TanStack Query, React Compiler on — `write-typescript`.
 - **D102** Named exports, kebab-case files, no barrels — `write-typescript`.
-- **D103** A Worker's `Env` from `wrangler types`, tested with `@cloudflare/vitest-plugin` — `deploy-project`.
+- **D103** A Worker's `Env` from `wrangler types`, tested with `@cloudflare/vitest-plugin` — `write-typescript`.
 
 ## Delivery
 
