@@ -107,7 +107,7 @@ Every source satisfying one port maps its fields into the port's schema (`port.R
 RECORDS = polars.Schema({"item": polars.String, "value": polars.Float64})
 ```
 
-`match_to_schema` raises `SchemaError` on a missing column or a wrong dtype and casts nothing wider than `Float32` to `Float64`, so the parse builds the frame with `schema=port.RECORDS` and `.match_to_schema(port.RECORDS)` at the return is the check, on a `LazyFrame` too; it is marked unstable in `polars` 2.1, so pin it with a dependency test (see `write-tests`).
+`match_to_schema` raises `SchemaError` on a missing column or a wrong dtype and by default casts nothing, not even `Float32` to `Float64`, so the parse builds the frame with `schema=port.RECORDS` and `.match_to_schema(port.RECORDS)` at the return is the check, on a `LazyFrame` too; it is marked unstable in `polars` 2.1 and 2.2, so pin it with a dependency test (see `write-tests`).
 Normalise the library's quirks (`None` for a bad key, columns that vary with row count) once at the boundary; a branch on the upstream's shape past the adapter means it didn't finish its job.
 
 **An adapter returns what it got and writes nothing.** A fetch asks for many items, so its port returns a record of everything the run keeps, and the store's write port (`store-data`) writes each where it belongs, so the fetch adapter never sees the data directory and a test reads its result as values:
