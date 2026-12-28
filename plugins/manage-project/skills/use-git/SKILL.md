@@ -21,7 +21,7 @@ Three mistakes account for most unreviewable history: a blanket `git add` that s
 
 - **Work on a branch off `main` and integrate by pull request, squash-merged or merged per the repo's convention, except where the repo's `PLAN.md` records a decision to commit straight to `main`** — a solo repo with nothing to merge, such as a docs repo, or a scheduled job's data commits (`deploy-project`) — in which case commit there and skip the PR.
 A plan that says nothing branches.
-- **A brand-new repository's scaffold is its first commit on `main`**, since there is nothing to branch off yet; `plan-project`'s Go from conversation to plan makes it part of M1.
+- **A brand-new repository's first commit goes straight on `main`**, since there is nothing to branch off yet; where `plan-project` runs, that commit is `PLAN.md`, and M1's scaffold is then built on its own branch like any milestone (`build-project`).
 
 ## Commit
 
