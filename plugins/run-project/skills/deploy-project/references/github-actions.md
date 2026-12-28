@@ -34,7 +34,7 @@ jobs:
       - id: day
         run: echo "day=$(date -u -d yesterday +%F)" >> "$GITHUB_OUTPUT"
       - id: run
-        run: uv run --no-dev myapp-cli nightly --log-level info
+        run: uv run --no-dev myapp-cli --log-level info nightly
         env:
           MYAPP_DATA_DIR: ${{ github.workspace }}/data
           MYAPP_NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
@@ -88,6 +88,7 @@ jobs:
           path: site
   deploy:
     needs: site
+    if: ${{ !cancelled() && needs.site.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -109,7 +110,7 @@ jobs:
 - `if: ${{ !cancelled() }}` on the commit and the upload keeps a partial night, which exits 1, from losing what it stored.
 - The `if: failure()` step and its `NTFY_TOPIC` secret are added once an alert is earned (`run-unattended`, Report the outcome); it skips a failed run step, which the driver alerts on itself (`send-messages`).
 - `permissions: {}` at the top withholds every scope, and each job asks for only its own: `contents: write` is what lets the nightly's `GITHUB_TOKEN` push, `contents: read` serves a job that commits nothing; the push triggers no workflow, not even another workflow's `push` trigger.
-- `site` runs on `!cancelled()`, so a partial night still publishes what it stored.
+- `site` runs on `!cancelled()`, so a partial night still publishes what it stored; `deploy` says so too, since a job's default `success()` reads every ancestor, the failed nightly included, and would skip it.
 Its checkout names `ref: ${{ github.ref_name }}`, because the default is the commit the run started from, which lacks the data the nightly job just pushed.
 - `export metrics` reads the committed tree, never a source, so the site job needs no token and the bundle holds only the exported file.
 - **Where MotherDuck is the store of record and no tree is committed**, the export needs the token, so it moves to the nightly job's last steps and reaches the site job as an artifact; the token then never shares a job with the install scripts `npm ci` runs:

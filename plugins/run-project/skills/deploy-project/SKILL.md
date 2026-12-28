@@ -39,7 +39,7 @@ Nothing runs or answers while the machine sleeps, which the catch-up window and 
 
 ## Run the pipeline
 
-**Schedule the nightly command as an Actions workflow in the project's repository**, `uv sync --locked --no-dev` then `uv run --no-dev myapp-cli nightly --log-level info` (`run-unattended`, Schedule it); the file is in `references/github-actions.md`.
+**Schedule the nightly command as an Actions workflow in the project's repository**, `uv sync --locked --no-dev` then `uv run --no-dev myapp-cli --log-level info nightly` (`run-unattended`, Schedule it); the file is in `references/github-actions.md`.
 A public repository runs it free; a job must finish inside six hours, and the cron fires on the default branch only, at most every five minutes, with no promised start: GitHub's docs say a scheduled run can be delayed under load, that the start of every hour is such a time and that some queued runs may be dropped (docs.github.com, Events that trigger workflows, read 2026-11-20).
 **Read that as hours, not minutes**: on a new public repository the first scheduled runs of two workflows started eight to nine hours after their slots, at minutes away from `:00`, and a community report from 2026-07 shows a new repository's daily run eight to fourteen hours late for a week, with moving the minute changing nothing (github.com/orgs/community/discussions/201738).
 So pick a minute other than `:00` and let `run-unattended`'s day rule set the hour, which serves a nightly whose freshness allows a day, and ask the plan how late each run may start (`design-pipeline`, State the freshness) before taking this pick.
