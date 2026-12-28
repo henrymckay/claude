@@ -180,6 +180,7 @@ A pacing test that takes real seconds shows a patch the limiter no longer reads.
 A budget test passes `budget=2`, `sleep=waits.append` and a handler answering a `503` then the document, and asserts the second call raises `QuotaError` with `sent["requests"] == 2`, since the retry spent the budget too.
 
 **Drive a `typer` command through `typer.testing.CliRunner`**, invoking the role package's `app` with the arguments a user would type and asserting on `result.exit_code` and `result.stdout`; the composition root runs for real, with the store at `tmp_path` through the environment and the source on a `MockTransport`, so a CLI test proves the wiring, not only the operation.
+The root builds its own client, so patch the factory it calls through its module before invoking — `monkeypatch.setattr(httpx_, "build_client", functools.partial(httpx_.build_client, transport=httpx.MockTransport(answer)))` — or the command reaches the real service.
 
 ## Coverage, speed and logs
 
