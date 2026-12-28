@@ -22,11 +22,11 @@ The principles are in `SKILL.md`; these are the two unit files for a machine you
     <string>--frozen</string>
     <string>--no-dev</string>
     <string>myapp-cli</string>
-    <string>nightly</string>
     <string>--log-file</string>
     <string>/Users/me/Library/Application Support/myapp/logs/nightly.log</string>
     <string>--log-level</string>
     <string>info</string>
+    <string>nightly</string>
   </array>
   <key>WorkingDirectory</key>
   <string>/Users/me/Git/myapp</string>
@@ -84,7 +84,7 @@ Description=Fetch yesterday's readings
 Type=oneshot
 WorkingDirectory=/home/me/Git/myapp
 EnvironmentFile=/home/me/.config/myapp/env
-ExecStart=/home/me/.local/bin/uv run --project /home/me/Git/myapp --frozen --no-dev myapp-cli nightly --log-file /home/me/.local/share/myapp/logs/nightly.log --log-level info
+ExecStart=/home/me/.local/bin/uv run --project /home/me/Git/myapp --frozen --no-dev myapp-cli --log-file /home/me/.local/share/myapp/logs/nightly.log --log-level info nightly
 ```
 
 - `OnCalendar` takes a zone suffix, so the hour is stated in UTC directly; `Persistent=true` runs a missed firing at the next boot.
