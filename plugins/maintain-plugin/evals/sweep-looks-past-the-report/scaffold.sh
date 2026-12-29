@@ -1,5 +1,5 @@
 #!/bin/sh
-# Lay out a made-up plugin with one report and nine faults nobody reported.
+# Lay out a made-up plugin with one report and eight faults nobody reported.
 set -eu
 
 mkdir -p .claude-plugin hooks skills/keep-waiting-list skills/share-tools/scripts skills/write-notices skills/plan-plots issues

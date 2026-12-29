@@ -82,3 +82,5 @@ agents,cache_read,cache_write,dollars,effort,input,model,output,session,source,s
 ,,,5.86,,,claude-opus-5-6,,e52c6353-144a-462c-9b0f-e4ffc0cf810a,claude plugin eval's totals,"rebuild step 3: plain Claude on every test, two rounds",2026-12-29,
 ,,,19.66,,,claude-opus-5-6,,e52c6353-144a-462c-9b0f-e4ffc0cf810a,claude plugin eval's totals,"rebuild step 3: today's plugins on every test and the exam, two rounds",2026-12-29,
 1,2383868,217036,2.61,xhigh,32,claude-opus-5-6,52494,e52c6353-144a-462c-9b0f-e4ffc0cf810a,costs.py on the agent's transcript,rebuild step 4: maps of the nine manage-project skills,2026-12-29,6.9
+1,2556796,192863,2.39,xhigh,42,claude-opus-5-6,45858,e52c6353-144a-462c-9b0f-e4ffc0cf810a,costs.py on the agent's transcript,"rebuild step 4: test writer, exam and hidden tests reworked",2026-12-29,10.0
+,,,7.26,,,claude-opus-5-6,,e52c6353-144a-462c-9b0f-e4ffc0cf810a,"claude plugin eval's totals, as the test writer reported",rebuild step 4: runs while reworking the exam and a hidden test,2026-12-29,
