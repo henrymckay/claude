@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: security-check-before-balances-go-on-the-wifi
+context:
+  scaffold_script: scaffold.sh
