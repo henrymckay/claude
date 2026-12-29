@@ -114,3 +114,8 @@ agents,cache_read,cache_write,dollars,effort,input,model,output,session,source,s
 1,615213,100919,1.87,xhigh,16,claude-opus-5-6,61895,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,rebuild step 6: writer of the two projects,2026-12-29,8.8
 1,1741939,187680,1.91,xhigh,28,claude-opus-5-6,30977,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 5: rule keeper, six skills old against new",2026-12-29,4.1
 1,1266117,187851,1.83,xhigh,22,claude-opus-5-6,31799,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 5: rule keeper, plan-project and build-project old against new",2026-12-29,4.1
+14,,,7.53,,,claude-opus-5-6,,f8546d5d-e87d-415d-b61f-2d93a916f2e8,claude plugin eval's totals,"rebuild step 5: manage-project's visible tests, first round",2026-12-29,
+1,3524193,196279,2.60,xhigh,50,claude-opus-5-6,45833,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 5: editor, joining the five edits",2026-12-29,6.1
+1,656681,129138,1.21,xhigh,16,claude-opus-5-6,21630,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 5: reviewer, plan-project, build-project, choose-model and the agents",2026-12-29,3.1
+1,391064,94897,0.79,xhigh,12,claude-opus-5-6,11913,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 5: reviewer, make-decisions, review-project, write-markdown and the start-up text",2026-12-29,1.7
+3,,,1.63,,,claude-opus-5-6,,f8546d5d-e87d-415d-b61f-2d93a916f2e8,claude plugin eval's totals,rebuild step 5: the figure test on the joined text,2026-12-29,
