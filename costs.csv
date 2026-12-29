@@ -92,3 +92,6 @@ agents,cache_read,cache_write,dollars,effort,input,model,output,session,source,s
 1,1372125,290353,2.45,xhigh,28,claude-opus-5-6,36008,e52c6353-144a-462c-9b0f-e4ffc0cf810a,costs.py on the agent's transcript,"rebuild step 4: rule keeper, maintain-plugin old against new, two rounds",2026-12-29,13.8
 ,,,1.04,,,claude-opus-5-6,,e52c6353-144a-462c-9b0f-e4ffc0cf810a,claude plugin eval's totals,rebuild step 4: maintain-plugin's hidden test,2026-12-29,
 1,175331,72554,0.44,xhigh,8,claude-opus-5-6,2251,e52c6353-144a-462c-9b0f-e4ffc0cf810a,costs.py on the agent's transcript,"rebuild step 4: exam grader, cut off by the usage limit before a verdict",2026-12-29,0.7
+,,,19.30,,,claude-opus-5-6,,9847d1f3-047e-4d07-a2ac-c2acc116be66,"the exam session's own report: 10.40 of evals, 8.90 of session and agents","rebuild step 4: the exam, six issues",2026-12-29,
+,,,1.46,,,claude-opus-5-6,,e52c6353-144a-462c-9b0f-e4ffc0cf810a,claude plugin eval's totals,"rebuild step 4: two exam cases cut off by the usage limit, no result",2026-12-29,
+,,,6.65,,,claude-opus-5-6,,e52c6353-144a-462c-9b0f-e4ffc0cf810a,"costs.py on this session, less the 4.48 already recorded","rebuild steps 3 and 4: coordinator, to the usage limit",2026-12-29,

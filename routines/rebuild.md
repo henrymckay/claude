@@ -144,7 +144,7 @@ Record every agent in `costs.csv` and every gate in `verification.csv`.
 - [x] **3. Starting score** ($30; spent $26). Scores and ranking: `scores.md`. Today's plugins against plain Claude, every test. Rank the skills by how little they add.
 - [ ] **4. Rebuild `maintain-plugin`** ($50). Maps for all eleven skills, the rules above in their places, its preset agents, built-in tools used where they exist, and a monthly sweep. Then the exam.
   *Done when, on its own, it settles five real open issues and rejects a planted bad one: each fix in the section the answer key names, its test passing, no other test worse, no rule lost.*
-  **Where it stands**, paused by the usage limit on 2026-12-29 with $113 of the $250 recorded:
+  **Where it stands**, paused by the usage limit on 2026-12-29 with $141 of the $250 recorded:
   - `maintain-plugin` is rebuilt on `rebuild/step-4`, pushed and not merged. Its visible and hidden tests pass, no rule was dropped, and the reviewer says merge once `sweep-looks-past-the-report` passes on the final wording; that run was cut off.
   - The exam was sat once and **not passed**. The step's limit is spent, so it closes without a second sitting, and `maintain-plugin` edits nothing for real: step 5 follows Change a skill above, with this file's agents.
   - Still to do here: that one run, the two exam cases the limit cut off, an independent grading (notes in the hidden repo, `scores/step-4/exam/`), then merge and tick.
