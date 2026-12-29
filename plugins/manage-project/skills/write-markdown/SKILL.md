@@ -27,6 +27,8 @@ Three mistakes account for most weak Markdown: filler that restates what the con
 
 ### Words
 
+- **Leave every line you keep true.** Check each command, path and name against the project and correct a stale one in the file, in the same edit; one only reported in the reply is still there for the next reader to run.
+Ask only where the project does not show the right one.
 - **Every word earns its place.** Cut filler, lead-ins and anything the context already establishes.
   - "in order to" → "to"; drop "It covers:" before a list that plainly elaborates the line above it.
   - In a Claude Code repo, "reinstall any Claude Code plugins" → "reinstall any plugins".
@@ -66,7 +68,7 @@ Avoid underline — it needs raw HTML and reads as a link.
 
 ### Code blocks
 
-- **Make runnable blocks copy-pasteable.** Write commands exactly as typed — single spaces, no column alignment, no explanatory comments — and put the explanation in prose.
+- **Make runnable blocks copy-pasteable.** Write commands as the reader will type them — single spaces, no column alignment, no explanatory comments — and put the explanation in prose.
 Teaching examples may keep teaching comments.
   - Separate a flag from its value with a space (`--import-mode importlib`); use `=` only where a space would misparse.
 - **Hold an example to its language's conventions** — in Python, `write-python`, down to what `ruff` accepts.
@@ -91,7 +93,6 @@ Anchor the link on the one or two words naming its destination: "install from a 
   - Start sections and key bullets with an emoji anchor, sparingly.
   - End every bullet with a full stop.
   - No Oxford comma — "uv, ruff and pytest" — unless it prevents a real ambiguity.
-- **Docstrings follow the human rules too**, though they are reStructuredText formatted per `write-python`: an imperative summary line and the *why* rather than a restatement of the name.
 
 ## For LLMs
 
@@ -109,4 +110,5 @@ State importance in words ("mandatory, not advisory").
 - **Cut default behaviour from a `CLAUDE.md`.** It is loaded every session, so it earns its place only with what deviates from the model's defaults or is specific to the user — "be concise" and "match the surrounding code" are wasted lines.
 - **Give an always-on file a word budget** — a `CLAUDE.md`, a plugin's context file, anything printed every session.
 It grows a sentence per fix and nobody restructures it, so each addition says in its commit what it removed, and a file near its budget is rewritten whole rather than patched.
+Judge such a file, or a README, whole, for length and order as well as truth, never only the lines a change touched.
 
