@@ -81,3 +81,4 @@ agents,cache_read,cache_write,dollars,effort,input,model,output,session,source,s
 0,7745445,233340,4.48,xhigh,90,claude-opus-5-6,53401,e52c6353-144a-462c-9b0f-e4ffc0cf810a,costs.py on the session's transcript up to the close of step 2,rebuild steps 1 and 2: coordinator,2026-12-29,76.0
 ,,,5.86,,,claude-opus-5-6,,e52c6353-144a-462c-9b0f-e4ffc0cf810a,claude plugin eval's totals,"rebuild step 3: plain Claude on every test, two rounds",2026-12-29,
 ,,,19.66,,,claude-opus-5-6,,e52c6353-144a-462c-9b0f-e4ffc0cf810a,claude plugin eval's totals,"rebuild step 3: today's plugins on every test and the exam, two rounds",2026-12-29,
+1,2383868,217036,2.61,xhigh,32,claude-opus-5-6,52494,e52c6353-144a-462c-9b0f-e4ffc0cf810a,costs.py on the agent's transcript,rebuild step 4: maps of the nine manage-project skills,2026-12-29,6.9
