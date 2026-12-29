@@ -1,0 +1,11 @@
+{
+  "attribution": false,
+  "enabledPlugins": {
+    "design-project@henrymckay": false,
+    "maintain-plugin@henrymckay": false,
+    "manage-project@henrymckay": false,
+    "run-project@henrymckay": false,
+    "structure-app@henrymckay": false,
+    "write-code@henrymckay": false
+  }
+}
