@@ -119,3 +119,7 @@ agents,cache_read,cache_write,dollars,effort,input,model,output,session,source,s
 1,656681,129138,1.21,xhigh,16,claude-opus-5-6,21630,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 5: reviewer, plan-project, build-project, choose-model and the agents",2026-12-29,3.1
 1,391064,94897,0.79,xhigh,12,claude-opus-5-6,11913,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 5: reviewer, make-decisions, review-project, write-markdown and the start-up text",2026-12-29,1.7
 3,,,1.63,,,claude-opus-5-6,,f8546d5d-e87d-415d-b61f-2d93a916f2e8,claude plugin eval's totals,rebuild step 5: the figure test on the joined text,2026-12-29,
+1,1829862,152551,2.09,xhigh,34,claude-opus-5-6,47999,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 5: editor, what the reviewers sent back",2026-12-29,6.3
+,,,5.12,,,claude-opus-5-6,,5e022456-724a-46ce-be29-2acaac3c6190,claude -p result totals,"rebuild step 6: the code project, plain Claude and a paragraph of method",2026-12-29,18.3
+,,,2.71,,,claude-opus-5-6,,5b3762ee-253b-4d54-8172-506f1c5e677c,claude -p result totals,"rebuild step 6: the grant application, plain Claude and a paragraph of method",2026-12-29,
+15,,,5.06,,,claude-opus-5-6,,f8546d5d-e87d-415d-b61f-2d93a916f2e8,claude plugin eval's totals,"rebuild step 5: the figure test and every trigger test, after the reviews' fixes",2026-12-29,
