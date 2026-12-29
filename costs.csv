@@ -109,3 +109,4 @@ agents,cache_read,cache_write,dollars,effort,input,model,output,session,source,s
 1,2407523,163936,2.36,xhigh,40,claude-opus-5-6,53067,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 5: editor, review-project, use-git and retire-project",2026-12-29,6.9
 1,2120538,183431,2.40,xhigh,34,claude-opus-5-6,53160,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 5: editor, build-project",2026-12-29,7.5
 1,3309590,191096,2.82,xhigh,48,claude-opus-5-6,60185,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 5: editor, plan-project",2026-12-29,7.7
+6,,,2.12,,,claude-opus-5-6,,f8546d5d-e87d-415d-b61f-2d93a916f2e8,claude plugin eval's totals,rebuild step 5: tests of make-decisions and write-markdown,2026-12-29,
