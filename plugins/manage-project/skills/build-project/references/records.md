@@ -48,7 +48,7 @@ Never edit a row: a line's last row is what the project now shows, and the earli
 - **`commit`** — the short hash it ran on.
 - **`date`**
 - **`line`** — the line's ID, `Acceptance`, or `coverage`.
-- **`printed`** — the counts it printed, on one line; for a derived figure, the outside source and its value beside the project's, or `not independently checked`.
+- **`printed`** — the counts it printed, on one line; for a derived figure, the outside source and its value beside the project's, or the value from memory and where to confirm it, or `not independently checked`.
 - **`result`** — `pass`, `fail` or `not run`.
 - **`stage`** — the milestone, `review` or `acceptance`.
 

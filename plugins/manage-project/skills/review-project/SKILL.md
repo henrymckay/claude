@@ -3,8 +3,8 @@ name: review-project
 description: >-
   Finished work checked by a fresh reader and its faults fixed — a project
   against its plan, tests, the skills, current releases, docs and safety, or a
-  letter, claim or accounts against their sources. Load it before anything,
-  code or not, is sent, served or called finished, before the first check of a
+  letter, claim or accounts against their sources. Load it before work
+  somebody will rely on, code or not, is sent, served or called finished, before the first check of a
   review or audit, and before fixing a review's findings — even if the user
   just says "is this repo up to date" or "I'll send it tonight". Not for a
   plugin or skills repo, which is review-plugin's.
