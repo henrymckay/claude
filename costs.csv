@@ -128,3 +128,4 @@ agents,cache_read,cache_write,dollars,effort,input,model,output,session,source,s
 1,463256,54924,0.67,xhigh,18,claude-opus-5-6,15247,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 5: editor, applying a settled decision",2026-12-29,2.2
 4,,,1.13,,,claude-opus-5-6,,f8546d5d-e87d-415d-b61f-2d93a916f2e8,claude plugin eval's totals,"rebuild step 5: the once-hidden case after its fix, and its sibling",2026-12-29,
 3,,,1.61,,,claude-opus-5-6,,f8546d5d-e87d-415d-b61f-2d93a916f2e8,claude plugin eval's totals,rebuild step 5: three safety-related visible tests on the final wording,2026-12-29,
+,,,2.66,,,claude-opus-5-6,,95fb45ff-7fd7-477a-9c84-bf8b513bb78b,claude -p result totals,rebuild step 6: the grant application with the plugins,2026-12-29,5.9
