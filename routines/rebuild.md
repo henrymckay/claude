@@ -44,9 +44,20 @@ Start each in the background with its model and effort set, and give it only wha
 | Test runner | Runs `claude plugin eval` and reports scores and cost | Sonnet, `medium` | — |
 | Editor | Changes one skill at a time | Opus, `xhigh` | hidden tests, the answer key |
 | Reviewer | A new one per change, given the issue, the diff and the scores | Opus, `xhigh` | the editor's reasoning |
-| Outside reviewer | Reviews the tests, then `maintain-plugin`, then the finished work | Fable, `max` | every agent's reasoning |
+| Outside reviewer | Reviews the tests, then the finished work | Fable, `max` | every agent's reasoning |
 
 One editor holds a skill at a time; editors on different skills may run side by side, each in its own worktree.
+
+**Keep each agent narrow**: one job, on one skill where the job allows it, with the files it needs named and a short result to return.
+Give it an expected cost, and check what it spent before starting the next; one that passes twice its figure is stopped and its job cut down, not run again as it was.
+
+## Spend where it matters
+
+- **Let the starting scores decide the work.** A skill that already does its job gets its map, its duplicates merged and nothing more, whatever the list under How much to change says.
+- **Rank failures by what they cost the owner**: a wrong result, lost work or a rescue first, wasted money next, untidiness last. Work down the list, and leave what is left at the limit in the report as one line each.
+- **Skip what changes nothing**: rewording for style, a test of something plain Claude always gets right, a third try at a minor failure.
+- **A change that only moves or merges text** gets its tests and the rule comparison, not a separate review.
+- **A step that reaches its limit closes with what it has**, and may borrow from an earlier step's unspent money only to meet its own *done when*. Money left over is not spent.
 
 ## Where each kind of rule goes
 
@@ -69,9 +80,11 @@ The agents in the table above become `maintain-plugin`'s own preset agents.
 
 <What the skill is for, and the moment it loads.> Limit: <n> words.
 
-| Section | Holds | Does not hold, and where that goes | Limit | Tests |
-|---|---|---|---|---|
+| Section | Adds | Holds | Does not hold, and where that goes | Limit | Tests |
+|---|---|---|---|---|---|
 ```
+
+**Adds** is what Claude does differently because the section is there, in 20 words or fewer; it feeds the review page (Report).
 
 **Keep a `SKILL.md` to about 3,000 words, with what matters most first**: after a compaction Claude gets back only the first 5,000 tokens of each skill it loaded.
 Past a limit, detail moves to a reference; it is never cut to meet a number.
@@ -89,15 +102,16 @@ Past a limit, detail moves to a reference; it is never cut to meet a number.
 ## Test
 
 - **Use Anthropic's `claude plugin eval`**, never a home-made runner, at the owner's everyday settings: pinned to the model they use, effort not raised, or the scores flatter the skills.
-- **Write about 30 tests from real failures**: open issues, past sweeps and the shapes seen in real sessions. About 22 are visible, at least one per skill checking behaviour; about 8 are hidden. Each checks a result, and where it helps, the steps taken. Some load all six plugins, as the owner does.
+- **Write about 24 tests from real failures**: open issues, past sweeps and the shapes seen in real sessions. About 18 are visible, at least one per skill checking behaviour; about 6 are hidden. Each checks a result, and where it helps, the steps taken. Some load all six plugins, as the owner does.
 - **Hidden tests live outside the repo**, in `~/Git/claude-hidden-tests`, and are copied in only for a run. If a transcript shows an editor read them, replace them. A hidden test that fails joins the visible set and a new one takes its place.
-- **Every test runs three times.** An edit has worked when its test failed at least two of three before and passes three of three after; anything closer gets five more runs of each.
+- **Judge an edit on three runs.** It has worked when its test failed at least two of three before and passes three of three after; anything closer gets three more runs of each, if the failure is one worth fixing.
+- **For the starting score, run each test once on each side**, then twice more where either failed. A test plain Claude passes easily is replaced or dropped, not run again.
 - **Plain Claude's score is measured once**, and again only when the test or the model changes.
 
 | Round | What runs | When |
 |---|---|---|
 | Edit | the new test and that skill's others | every change |
-| Plugin | every visible test | after a plugin's edits, with up to three rounds of fixing |
+| Plugin | every visible test, then only the failures and their skills' tests, then every one once more | after a plugin's edits, with up to three rounds of fixing |
 | Hidden | the hidden tests | once a plugin passes its visible ones |
 | Real work | whole projects, compared blind | step 6 |
 
@@ -114,24 +128,24 @@ The other four plugins stay as they are.
 
 ## Steps
 
-Each spending limit is at list price; the whole run stops at **$400**.
+Each spending limit is at list price; the whole run stops at **$250**.
 Record every agent in `costs.csv` and every gate in `verification.csv`.
 
 - [ ] **1. Clear the decks** ($5). Finish the trigger check on the start-up lines the waiting sweeps changed: `make-decisions` was run on 2026-12-29 and `setup-python` in part. Merge #204, which contains #193, #194, #202 and #203, and close those four. Merge this plan. Tag the result `before-rebuild`. Pause the scheduled weekly sweep.
-- [ ] **2. Rules and tests** ($45). List every rule in the eleven skills, with its exceptions and why it exists. Write the tests and the exam. The outside reviewer checks both, since nobody else will: does each test measure something the owner would care about, and could a bad skill pass it?
-- [ ] **3. Starting score** ($50). Today's plugins against plain Claude, every test. Rank the skills by how little they add.
-- [ ] **4. Rebuild `maintain-plugin`** ($90). Maps for all eleven skills, the rules above in their places, its preset agents, built-in tools used where they exist, and a monthly sweep. Then the exam and the outside review.
+- [ ] **2. Rules and tests** ($40). List every rule in the eleven skills, with its exceptions and why it exists. Write the tests and the exam. The outside reviewer checks both, since nobody else will: does each test measure something the owner would care about, and could a bad skill pass it?
+- [ ] **3. Starting score** ($30). Today's plugins against plain Claude, every test. Rank the skills by how little they add.
+- [ ] **4. Rebuild `maintain-plugin`** ($50). Maps for all eleven skills, the rules above in their places, its preset agents, built-in tools used where they exist, and a monthly sweep. Then the exam.
   *Done when, on its own, it settles five real open issues and rejects a planted bad one: each fix in the section the answer key names, its test passing, no other test worse, no rule lost.*
-- [ ] **5. Rebuild `manage-project`** ($120), one skill at a time, using the new `maintain-plugin` read from this copy.
+- [ ] **5. Rebuild `manage-project`** ($70), one skill at a time in the order step 3 ranked them, using the new `maintain-plugin` read from this copy.
   - Start with a small test that a plugin's agent really gets the model, effort and skills its file names.
   - Move the rules that rely on a missed trigger into the agents and `plan-project`: `choose-model`'s ladder, `make-decisions`' principles.
-  - Give every fix a second review, and plans a challenge before building starts.
+  - In the method itself, give every fix a second review, and plans a challenge before building starts.
   - Add a light path for projects that are not code: a short plan, the sources, an independent check of the result, a record.
   - Remove the `effort: high` lines that lower a session set higher (issue 168).
   *Done when it beats plain Claude on the hidden tests and does worse on none.*
-- [ ] **6. Real work** ($90). One small code project and one task that is not code, on public or made-up data, each done three ways: with the plugins, with plain Claude and a paragraph of method, and with `superpowers` from a pinned copy, its telemetry off. A reviewer who does not know which is which counts missed requirements and mistakes. Then the last outside review.
+- [ ] **6. Real work** ($55). One small code project and one task that is not code, on public or made-up data, each done twice: with the plugins, and with plain Claude and a paragraph of method. A reviewer who does not know which is which counts missed requirements and mistakes. Then the last outside review.
   *Done when the plugins have fewer of both on both tasks, at no more than twice plain Claude's cost.*
-- [ ] **7. Hand over.** Move anything lasting from this file into `maintain-plugin`, bring `PLAN.md` and `README.md` up to date, delete `rebuild.md` and `rebuild.json`, and write the report.
+- [ ] **7. Hand over.** Move anything lasting from this file into `maintain-plugin`, bring `PLAN.md` and `README.md` up to date, delete `rebuild.md` and `rebuild.json`, and write the report and its review page.
 
 ## Decide without the owner
 
@@ -143,13 +157,26 @@ Record every agent in `costs.csv` and every gate in `verification.csv`.
 
 ## Report
 
-One screen, in plain English:
+One screen, in plain English, with a link to the review page:
 
 1. Did each plugin pass, with its scores before, after and against plain Claude?
 2. What changed, and every rule dropped, with why.
 3. What is parked for the owner, each with a recommended answer.
 4. What it cost against each limit.
 5. What to do next: pull `~/Git/claude` and restart, try the agents in Cowork and a phone chat, and use the plugins on the next three real projects.
+
+**The review page**, `routines/rebuild-review.md`, lets the owner check the skills without opening them.
+It covers the eleven skills, the debugging skill and the preset agents, those changed most first, in about 2,000 words.
+Each skill gets one sentence on what it adds over plain Claude, its scores and its words before and after, then a row per section:
+
+| Section | What it adds | Proof | Change |
+|---|---|---|---|
+
+- **What it adds** comes from the map: what Claude does differently, never what the section is about.
+- **Proof** is a test, a real failure it answers, or "untested". A section that showed no effect says so, with keep or cut recommended.
+- **Change** is unchanged, reworded, moved, merged or new. A section that has gone is listed too, with where its rules went.
+
+The rule keeper writes it from the maps and the scores, so the editor does not describe its own work.
 
 **Finished** is steps 4 to 6 passing.
 **Successful** is the owner's next three real projects needing no rescue, and issues being fixed without them explaining where the text goes; two test tasks cannot show that.

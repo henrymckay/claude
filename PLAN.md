@@ -143,7 +143,7 @@ Numbers are stable; each line is the choice, what it beat, and where the evidenc
 | A skill description | 500 characters | all under |
 | A sweep, build and checks | $40 | `costs.csv` |
 | A sweep's outside review | $30 | `costs.csv` |
-| The rebuild, M23 to M25 (D147) | $400 | `costs.csv` |
+| The rebuild, M23 to M25 (D147) | $250 | `costs.csv` |
 
 **The repository and its wiring**
 
@@ -250,7 +250,7 @@ Evidence: issues 163 and 173, PR 176, T10; `build-project`, `secure-project`.
 - **D128** *(proposed)* This repo keeps the three records, costs back-filled only from pull requests with unknowns blank; issue 167.
 - **D130** *(proposed)* The coverage map grades cells from dated runs, held only while the last result passes, over proven against designed; issue 165.
 - **D147** *(proposed)* `maintain-plugin`, then `manage-project`, are rebuilt by `routines/rebuild.md` before the intraday trial, over more sweeps of wording.
-- **D149** *(proposed)* A `MAP.md` beside each skill says what each section holds; `write-skills` owns how a skill is changed and `review-plugin` how improvement is run; over a third maintenance skill.
+- **D149** *(proposed)* A `MAP.md` beside each skill says what each section adds and holds; `write-skills` owns how a skill is changed and `review-plugin` how improvement is run; over a third maintenance skill.
 - **D150** *(proposed; supersedes D40)* Skill edits are proved by behaviour tests against plain Claude, some hidden from the editor, with separate agents to test, edit and judge and every rule accounted for; over trigger cases alone.
 - **D152** *(proposed; amends D28)* The sweep runs monthly once M23 closes.
 
