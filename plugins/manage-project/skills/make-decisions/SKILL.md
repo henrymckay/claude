@@ -56,19 +56,19 @@ A proposed decision in another plan is a hint, never a precedent.
 
 ## Record it in one line
 
-**A call is made by writing it down**: its line goes into the plan or notes the work came from, whatever that file is called, before anything is built on it.
-The next session reads that file, never this chat.
+**A call is made by writing it down** in the plan or notes the work came from, whatever its name, before building on it: the next session never reads this chat.
+**Applying a decision the plan holds is a call too, where somebody would dispute the case or it changes a result**: that decision's line, not a new one, gains the case and its treatment in a few words; other cases stay out.
 
 ```markdown
 - **D9 Saved filters in SQLite** over a JSON file — `store-data`, Pick the engine (small single-writer state whose fields change together) *(by precedent)*.
-- **D10 A refund counts in the month it is paid** over the month of the sale — the reader checks the total against a bank statement *(proposed)*.
+- **D10 Refunds count in the month paid** over the month sold — readers check against the bank *(proposed)*; part refunds too.
 ```
 
-- **Write the rule, not the instance**, under Decisions with its source, or in the file's own form where it has no such section; an escalation goes under Questions.
-- **Mark it *(by precedent)* where one settled it, else *(proposed)***, so the user can tell a derived call from an invented one and override it by number.
-- **A signed plan takes the line too**, since filling a gap changes nothing the user signed.
-- **Ticking the item does not record the call**: before replying, find each choice the reply reports in the file, and add any that is missing.
-- **Where the precedent is another project's decision**, also file skill feedback naming it, by its shape and never the project's data, and the skill that should hold it.
+- **A new line states the rule, not the instance**, with its source, under Decisions, else in the file's own form; escalations go under Questions.
+- **Mark it *(by precedent)* where one settled it, else *(proposed)***: the user tells derived from invented, and overrides by number.
+- **A signed plan takes both**; neither changes what was signed.
+- **Ticking the item records no call**: before replying, find in the file each call, new or applied, the reply reports; add any missing.
+- **Another project's decision as precedent** also needs skill feedback: its shape, never its data, and the skill to hold it.
 
 ## Report the rest as a count
 
