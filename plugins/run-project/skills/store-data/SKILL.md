@@ -82,6 +82,7 @@ Settings mechanics are in `write-entry-points`' Python reference.
   alerts.json       the last state each source alerted on (see send-messages)
   logs/
   .lock             the overlap lock (see run-unattended)
+  staging/          temporary files, renamed into the tree once whole
 ```
 
 A tiny tool with one output is one Parquet file at the root; grow the tree when a second source or a second kind of output arrives.
@@ -115,14 +116,18 @@ Polars raises `SchemaError` comparing a naive column with the core's aware value
 
 **Overwrite the day's partition; never append to it.** The nightly's unit of work is one source for one day, so a re-run must produce the same tree; with append, the retry after a half-failed night stores every row twice and no later query can tell.
 
-**One file per partition, named by you, written atomically.** Write to a temporary file in the partition's directory and `os.replace` it onto `part.parquet`; the rename is atomic on the same filesystem, so a reader sees the old file or the new one and never a torn one, and a crash leaves only a temp file to sweep.
+**One file per partition, named by you, written atomically.** Write to a temporary file in `staging/`, outside the scanned tree on the same filesystem, and `os.replace` it onto `part.parquet`; the rename is atomic, so a reader sees the old file or the new one and never a torn one, and a crash leaves only a temp file in `staging/` to sweep.
+A temporary file inside the tree, hidden or not, is read by a scan of it, so a write in progress or a crash's leftover fails every read until swept (Polars 2.2, DuckDB 2.0).
 
 ```python
-def write_partition(frame: polars.DataFrame, partition: pathlib.Path) -> None:
+def write_partition(
+    frame: polars.DataFrame, partition: pathlib.Path, staging: pathlib.Path
+) -> None:
     """Replace the partition's file so a re-run leaves the same tree."""
     partition.mkdir(parents=True, exist_ok=True)
+    staging.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(
-        delete=False, dir=partition, suffix=".parquet"
+        delete=False, dir=staging, suffix=".parquet"
     ) as tmp:
         frame.write_parquet(tmp.name)
     os.replace(tmp.name, partition / "part.parquet")
@@ -144,7 +149,7 @@ A parser fix then re-parses history offline; without it the fix applies from ton
 Dropping them silently makes a schema change at the source look like a quiet day; the quarantine makes it a count, and one schema lets the whole tree be read as one table.
 Where the load replaces each item's whole history rather than a day, a failed item keeps the rows its last good run stored, and its quarantine row says why they are stale.
 - **Write a run manifest**, `runs.parquet`: one row per source per run with `day`, `ended`, `failed_items`, `last_day`, `outcome`, `rejected`, `requests`, `rows`, `source` and `started`.
-`rejected` counts every row under `rejected/` for the partition and `failed_items` the items among them that answered nothing, so `status` can tell a source that changed shape from one that lost an item; `requests` counts the pages archived, the answers a service counts against its daily cap, which the next process that day subtracts from it (`structure-python`'s `references/http.md`); `outcome` is an `enum.StrEnum` of `stored`, `partial` and `failed`, set as `run-unattended`'s Report the outcome says; `started` and `ended` are UTC timestamps, so a day filled late shows as a row started after its `day`; and the `compute` stage writes its own row with `source="metrics"`.
+`rejected` counts every row under `rejected/` for the partition and `failed_items` the items among them that answered nothing, so `status` can tell a source that changed shape from one that lost an item; `requests` counts every request the getter sent, retries included, since a service counts each against its daily cap, which the next process that day subtracts from it (`structure-python`'s `references/http.md`); `outcome` is an `enum.StrEnum` of `stored`, `partial` and `failed`, set as `run-unattended`'s Report the outcome says; `started` and `ended` are UTC timestamps, so a day filled late shows as a row started after its `day`; and the `compute` stage writes its own row with `source="metrics"`.
 A fetch that covers a range (`run-unattended`, Make a run rerunnable) writes one row with `day` the range's first day and `last_day` its last, equal to `day` on a one-day row, and files its raw pages and failed items under that first day.
 It is small, so append by reading, concatenating and overwriting the file atomically; it is the only record that a night happened, which `status` reads, since a log line is queried by nothing.
 - **Store metrics as a full recompute** overwriting `metrics.parquet` from the records, until a timed check shows the recompute exceeding the nightly window; an incremental update is a second code path that drifts from the full one, so it is earned by that measurement and nothing else.

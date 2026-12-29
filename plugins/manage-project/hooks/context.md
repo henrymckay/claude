@@ -4,7 +4,7 @@ Where the user or the project names another plugin's method as driving, such as 
 
 - **`build-project`** before the first line of a project's code, even one planned this session, and before calling a build finished.
 - **`choose-model`** before spawning a subagent or starting a stage.
-- **`make-decisions`** before asking the user a question, recording an assumption or proposing a decision.
+- **`make-decisions`** before asking a question, recording an assumption, proposing a decision or judging generality.
 - **`plan-project`** before the first file of any new project, input, output or interface, or a `PLAN.md` change.
 - **`retire-project`** before retiring a project or removing what it created.
 - **`review-project`** before reviewing a project or reporting a build finished.

@@ -80,7 +80,7 @@ When an alert is earned, record it under Decisions, build it as `send-messages` 
 
 ## Log
 
-- **Under a scheduler with a disk, the unit passes `--log-file <data_dir>/logs/nightly.log --log-level info`**, so the job keeps its own log; the default level is for a person at a terminal, and under a scheduler the per-run INFO lines are the only record of what ran.
+- **Under a scheduler with a disk, the unit passes `--log-file <data_dir>/logs/nightly.log --log-level info` before `nightly`**, so the job keeps its own log, and before the command because they are the callback's options, which `typer` refuses after it with exit 2; the default level is for a person at a terminal, and under a scheduler the per-run INFO lines are the only record of what ran.
 - **On Actions, the step passes `--log-level info` alone**: the runner's disk is gone when the job ends, so the log goes to standard error, which the run's own log keeps.
 - **The rotation and the format are `write-entry-points`' Python reference, Logging**, which keeps colour codes out of a file or a capture.
 - **The unit also captures standard output and standard error** to `<data_dir>/logs/<scheduler>.log` or the journal, for the summary row and anything that escapes before logging is configured — a traceback at import, a missing environment variable; launchd never rotates that file, so the job's own log stays the one to read.

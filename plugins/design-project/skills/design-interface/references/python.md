@@ -27,6 +27,7 @@ class Scheme:
     grid: str
     input: str
     muted: str
+    on_accent: str
     raised: str
     series: tuple[str, ...]
     sunken: str
@@ -45,6 +46,7 @@ LIGHT: typing.Final = Scheme(
     grid="#e1e0d9",
     input="#d5d4cb",
     muted="#66655f",
+    on_accent="#ffffff",
     raised="#fcfcfb",
     series=(
         "#2a78d6",
@@ -71,6 +73,7 @@ DARK: typing.Final = Scheme(
     grid="#2c2c2a",
     input="#ffffff29",
     muted="#a9a8a0",
+    on_accent="#ffffff",
     raised="#222221",
     series=(
         "#3987e5",

@@ -154,7 +154,7 @@ export async function fetchOrders(
 
 - **An instant crosses the wire as an ISO 8601 string with its offset, a calendar day as a `YYYY-MM-DD` string**, and becomes a `Date` only to format it.
 `new Date("2026-11-21")` is midnight UTC, which a viewer west of Greenwich sees as 20 November; a day stays a string, and every formatter passes `timeZone` explicitly (`Intl.DateTimeFormat`).
-- **Money is an integer of minor units with its currency, never a floating-point sum** (`0.1 + 0.2` is `0.30000000000000004`), formatted by `Intl.NumberFormat` with `style: "currency"`; amounts past 2^53 minor units arrive as decimal strings.
+- **Money is an integer of minor units with its currency, never a floating-point sum** (`0.1 + 0.2` is `0.30000000000000004`), formatted by `Intl.NumberFormat` with `style: "currency"`; it crosses the wire as a decimal string beside its currency (`"1234.50"`, `design-interface`'s API reference) and becomes minor units where Zod checks it.
 A currency's minor units are not always hundredths — the yen has none, the Bahraini dinar three — so divide by the power of ten its formatter's `resolvedOptions().maximumFractionDigits` gives.
 
 ## Comments and docs
