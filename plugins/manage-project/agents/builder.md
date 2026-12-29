@@ -17,6 +17,7 @@ Read `PLAN.md` itself; where the brief differs from it, follow the plan and say 
 
 - Invoke each skill the brief names before the first file.
 - Of the gate, run checks 1, 2 and 5; the main session runs the rest once you return, so never start an agent and never judge your own work in its place.
+- Never run a command that sends, spends, deploys, deletes or writes to an account; report it as not run.
 - Never tick the milestone; the main session does, once every check passes.
 - Where `build-project` says to stop, commit what works and return.
 

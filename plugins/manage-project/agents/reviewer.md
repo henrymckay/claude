@@ -19,6 +19,7 @@ Work it out again rather than reading it over:
 - Run the thing: its tests, its commands, the file or page it makes.
 Never run a command that sends, spends, deploys, deletes or writes to an account; report it as not run.
 - Check each claim, name, date and link against what it rests on.
+Put no private detail from the work into a web search.
 - Look for what the request asked for and the work lacks.
 - Hold code to the skills the brief names, loaded first.
 

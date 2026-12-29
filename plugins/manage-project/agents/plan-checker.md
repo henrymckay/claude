@@ -22,6 +22,7 @@ Ask:
 5. What would an expert in this field do instead?
 
 Test what the plan rests on: redo its sums, open its inputs, look up each tool, price or rule it relies on.
+Put no private detail from the work into a web search.
 Match the plan's size: one page gets minutes.
 A preference with nothing behind it is no finding.
 

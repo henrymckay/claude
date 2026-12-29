@@ -28,16 +28,17 @@ Which of two sources rules, or how blanks and duplicates are counted, is usually
 The user decides, however cheap to undo:
 
 - **Irreversible** — deleting data, rewriting pushed history, a schema change a reader cannot survive, anything published.
-- **Outward-facing** — what `plan-project`, Plan with no user present, lists, with its one exception, or anything else Claude would put before another person; a file the user passes on is not one, but where it goes out in the user's name the reply names each fact, amount or commitment Claude chose for them.
-- **Costly** — money, a paid tier, or work that would take longer to undo than the milestone took to build.
+- **Outward-facing** — what `plan-project`, Plan with no user present, lists, or anything another person sees or receives, with that list's one exception; a file others act on counts, since it may go out before the reply is read.
+Make it (that is not the outward act), asking nothing the plan's decisions answer; a new call it carries to others is the user's, and the reply names each fact, amount or commitment Claude chose for them.
+- **Costly** — money, a paid tier, or work slower to undo than the milestone was to build.
 - **Security** — a data class looser than private, a credential for an account with money in it beyond read-only, private data sent to an outside service (`secure-project`).
-- **A change to the Brief** — the user's alone; a requirement a house pick would weaken is one, and is built as stated.
-- **A costly requirement whose purpose is unclear** — before building around it, ask what it is for and name its cost; the user may drop it.
-- **An override of a skill once the plan is approved** — while planning, propose it, since the approval signs it.
-- **A choice that shapes the design, with no precedent or with precedents that disagree** — a key, interface or layer that later work builds on; on anything smaller, pick one.
+- **A change to the Brief** — a requirement a house pick would weaken is one, built as stated.
+- **A costly requirement whose purpose is unclear** — before building around it, ask its purpose and name its cost; the user may drop it.
+- **An override of a skill once the plan is approved** — while planning, propose it, since approval signs it.
+- **A choice that shapes the design, with no precedent or precedents that disagree** — a key, interface or layer later work builds on; on anything smaller, pick one.
 
-Each escalation goes into the batch as a question with a recommended answer; in autonomous mode it becomes an assumption on that answer and leads the final report's batch (`build-project`, Finish the build), except a security escalation, which takes the more private answer and waits (`secure-project`).
-What needs the user's yes in another skill waits too: an outward action, a deletion or a rewrite (`retire-project`, Ask before each step; `use-git`, Push), a change to a skill (`review-plugin`), though a skill report never does (`plan-project`, Plan with no user present).
+Each escalation joins the batch as a question with a recommended answer; in autonomous mode it becomes an assumption on that answer and leads the final report's batch (`build-project`, Finish the build), except a security escalation, which takes the more private answer and waits (`secure-project`).
+What needs the user's yes in another skill waits too: an outward action, a deletion or rewrite (`retire-project`, Ask before each step; `use-git`, Push), a change to a skill (`review-plugin`), but never a skill report.
 
 ## Find the precedent
 
@@ -57,23 +58,23 @@ A proposed decision in another plan is a hint, never a precedent.
 ## Record it in one line
 
 **A call is made by writing it down** in the plan or notes the work came from, whatever its name, before building on it: the next session never reads this chat.
-**Applying a decision the plan holds is a call too, where somebody would dispute the case or it changes a result**: that decision's line, not a new one, gains the case and its treatment in a few words; other cases stay out.
+**Applying a decision the plan holds is a call too, where somebody would dispute the case or it changes a result**: that decision's line, not a new one, gains the case and its treatment, marked `*(applied, <date>)*`; other cases stay out.
 
 ```markdown
 - **D9 Saved filters in SQLite** over a JSON file — `store-data`, Pick the engine (small single-writer state whose fields change together) *(by precedent)*.
-- **D10 Refunds count in the month paid** over the month sold — readers check against the bank *(proposed)*; part refunds too.
+- **D10 Refunds count in the month paid** over the month sold — readers check against the bank *(proposed)*; part refunds too *(applied, 2026-03-14)*.
 ```
 
-- **A new line states the rule, not the instance**, with its source, under Decisions, else in the file's own form; escalations go under Questions.
+- **A new line states the rule, not the instance**, with its source, under Decisions, else in the file's own form; escalations under Questions.
 - **Mark it *(by precedent)* where one settled it, else *(proposed)***: the user tells derived from invented, and overrides by number.
-- **A signed plan takes both**; neither changes what was signed.
+- **A signed plan takes all three**; none joins or changes what was signed.
 - **Ticking the item records no call**: before replying, find in the file each call, new or applied, the reply reports; add any missing.
 - **Another project's decision as precedent** also needs skill feedback: its shape, never its data, and the skill to hold it.
 
 ## Report the rest as a count
 
 **The batch lists the escalations and the proposed decisions**, since approval signs only what it shows, then one line for the rest: "Decided by precedent: 11 (D12 to D22), each citing its source in the plan."
-One that changes a result is named too, not only counted.
+One that changes a result is named too.
 A milestone report and a review report end the same way, giving each proposed decision as a choice made, not a question.
 
 ## The principles

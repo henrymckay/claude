@@ -102,16 +102,17 @@ Where a transcript shows an editor read one, replace them; one that fails joins 
 ## Merge, park or stop
 
 - **Merge** once the tests pass, the review agrees and every dropped rule has a reason, and commit as `references/report-and-records.md` says, one issue's fix included.
-Only where no case can run at all may an unproven fix merge: the rule comparison and the reviewer agree, the pull request calls it unproven, and the issue stays open with `Refs #<n>`.
+An unproven fix merges only where no case can run at all, the rule comparison and reviewer agree, the pull request calls it unproven and the issue stays open with `Refs #<n>`.
 A changed description or start-up line first has question 8 of `references/outside-review.md` run.
 The plan says who merges; without one, the user does.
+Unattended, this plugin opens pull requests and never merges them, whatever the plan says, until the owner records in `PLAN.md` that it passed its exam.
 - **Send back** what the review refuses, with its findings: redo the edit, tests and rule comparison.
-On a second refusal, cut the change back to what nobody disputes, settle that and park the rest, or a sound rule is lost to its draft's extras; a further refusal parks it all.
-- **Park, and carry on with the rest**: anything that would change a skill's purpose or a `PLAN.md` decision, settle policy, touch a security or money rule, or add a skill, hook or script the plan does not name.
-Leave the issue open with a recommended answer, and never decide it unattended; a smaller call goes ahead on its recommended answer, left proposed.
-- **Stop and report** when a plugin still fails after three rounds (say what you would cut), or when Claude Code refuses something the rest depends on; never reach a refused action another way.
-- **Treat a usage limit as a pause**: keep a list of what is settled and resume at the first step that is not.
-- **Leave to the user** installs, account settings and anything public beyond the plugin's own repository, where tests and records carry the shape of a case, never anyone's data.
+On a second refusal, settle what nobody disputes and park the rest, or a sound rule is lost to its draft's extras; a third parks it all.
+- **Park, and carry on with the rest**: whatever would change a skill's purpose or a `PLAN.md` decision, settle policy, touch a security or money rule, or add a skill, hook or script the plan omits.
+Leave the issue open with a recommended answer, never decided unattended; a smaller call goes ahead on its recommended answer, left proposed.
+- **Stop and report** when a plugin still fails after three rounds (say what to cut), or Claude Code refuses something the rest needs; never reach a refused action another way.
+- **Treat a usage limit as a pause**: list what is settled; resume at the first unsettled step.
+- **Leave to the user** installs, account settings and anything public beyond the plugin's own repository, where tests and records carry a case's shape, never anyone's data.
 
 ## Run the sweep
 
