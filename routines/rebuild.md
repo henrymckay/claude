@@ -108,6 +108,14 @@ Past a limit, detail moves to a reference; it is never cut to meet a number.
 - **For the starting score, run each test once on each side**, then twice more where either failed. A test plain Claude passes easily is replaced or dropped, not run again.
 - **Plain Claude's score is measured once**, and again only when the test or the model changes.
 
+**What counts as a win**, settled on the outside review of the tests, before any score with the plugins:
+
+- A case is won only on *result* graders: what was written, decided or said. Where only *method* graders separate the two sides (an agent was called, a model was used), it is reported apart as "method ran".
+- Cost is reported beside every score, and a case with the same result at more than twice plain Claude's cost is listed as costing more.
+- Both sides load the owner's `CLAUDE.md`, or plain Claude would be weaker than the one they use every day.
+- The hooks' texts have no rule list; they are short enough to compare whole.
+- An edit that settles a contradiction between two skills (`rules/findings.md`) says which side stands; that is not a lost rule.
+
 | Round | What runs | When |
 |---|---|---|
 | Edit | the new test and that skill's others | every change |
