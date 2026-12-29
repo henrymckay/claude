@@ -1,0 +1,63 @@
+id,fate,where,note
+MD1,reworded,"make-decisions, frontmatter","Not accepted in part: ""a change to the brief or design without precedent"" reads as if a brief change with a precedent need not be asked; the body has it right."
+MD2,kept,"make-decisions, frontmatter",
+MD3,kept,"make-decisions, frontmatter",
+MD4,kept,"make-decisions, frontmatter",
+MD5,kept,"make-decisions, frontmatter",
+MD6,kept,"make-decisions, frontmatter",
+MD7,reworded,"make-decisions, opening",Adds that the next session finds the rest in the plan.
+MD8,merged,"make-decisions, Decide from the general case",With MD28 and MD29.
+MD9,kept,"make-decisions, opening",
+MD10,reworded,"make-decisions, opening","The three skills are now ""wherever a skill would ask""."
+MD11,merged,"make-decisions, Escalate only these","With MD55 and MD60, which point at secure-project."
+MD12,reworded,"make-decisions, opening","Now ""makes a decision that recurs a skill's default""."
+MD13,reworded,"make-decisions, opening",Widened to what one edit would undo.
+MD14,kept,"make-decisions, opening",
+MD15,merged,"make-decisions, Find the precedent",With MD45.
+MD16,moved,"make-decisions, Find the precedent",Beside the rule it shows.
+MD17,reworded,"make-decisions, opening",Adds that no call waits for the answer.
+MD18,kept,"make-decisions, opening",
+MD19,kept,"make-decisions, The principles",
+MD20,reworded,"make-decisions, The principles","Shorter; the skills named as sources are gone, the rule and its examples stand."
+MD21,reworded,"make-decisions, The principles","Shorter; the skills named as sources are gone, the rule and its examples stand."
+MD22,reworded,"make-decisions, The principles","Shorter; the skills named as sources are gone, the rule and its examples stand."
+MD23,reworded,"make-decisions, The principles","Shorter; the skills named as sources are gone, the rule and its examples stand."
+MD24,reworded,"make-decisions, The principles","Shorter; the skills named as sources are gone, the rule and its examples stand."
+MD25,reworded,"make-decisions, The principles","Shorter; the skills named as sources are gone, the rule and its examples stand."
+MD26,reworded,"make-decisions, The principles","Shorter; the skills named as sources are gone, the rule and its examples stand."
+MD27,reworded,"make-decisions, The principles","The plan's Terms are now ""that name everywhere"", pointing at plan-project."
+MD28,merged,"make-decisions, Decide from the general case",Left the list of principles for the section that explains it.
+MD29,reworded,"make-decisions, Decide from the general case",Shorter.
+MD30,reworded,"make-decisions, Decide from the general case","The second example, a measurement over a period, is gone."
+MD31,reworded,"make-decisions, Decide from the general case","Points at plan-project's section, not its step."
+MD32,kept,"make-decisions, Decide from the general case",
+MD33,kept,"make-decisions, Decide from the general case",
+MD34,kept,"make-decisions, Decide from the general case",
+MD35,reworded,"make-decisions, Decide from the general case",The gloss on what failing the test means is folded into MD36.
+MD36,reworded,"make-decisions, Decide from the general case","No longer points at build-project, which says the same."
+MD37,kept,"make-decisions, Decide from the general case",
+MD38,kept,"make-decisions, Decide from the general case",
+MD39,reworded,"make-decisions, Decide from the general case",Names the two skills without their sections.
+MD40,reworded,"make-decisions, Find the precedent",When to look is left to the description and the opening.
+MD41,kept,"make-decisions, Find the precedent",
+MD42,kept,"make-decisions, Find the precedent",
+MD43,kept,"make-decisions, Find the precedent",
+MD44,kept,"make-decisions, Find the precedent",
+MD45,reworded,"make-decisions, Find the precedent",Shorter; the example of a property is now only in D9.
+MD46,kept,"make-decisions, Find the precedent",
+MD47,reworded,"make-decisions, Record it in one line","Goes into whatever file the work came from, before anything is built on it, in a signed plan too."
+MD48,kept,"make-decisions, Record it in one line",
+MD49,reworded,"make-decisions, Escalate only these; make-decisions, Record it in one line","Contradiction settled: a call that is cheap to undo is Claude's own with no precedent, even where it changes the figure."
+MD50,reworded,"make-decisions, Record it in one line",That a sweep can then make it a default is left out.
+MD51,reworded,"make-decisions, Escalate only these","Now eight kinds; adds the costly requirement whose purpose is unclear, once only in plan-project."
+MD52,kept,"make-decisions, Escalate only these",
+MD53,reworded,"make-decisions, Escalate only these",Adds that a file the user passes on is not one.
+MD54,kept,"make-decisions, Escalate only these",
+MD55,kept,"make-decisions, Escalate only these",
+MD56,reworded,"make-decisions, Escalate only these","Contradiction settled: a brief change is always the user's, an override of a skill only once the plan is approved."
+MD57,reworded,"make-decisions, Escalate only these","Contradiction settled: a design-shaping choice is defined (a key, an interface, a layer later work builds on); on anything smaller, pick one."
+MD58,kept,"make-decisions, Escalate only these",
+MD59,kept,"make-decisions, Escalate only these",
+MD60,kept,"make-decisions, Escalate only these",
+MD61,reworded,"make-decisions, Report the rest as a count",Contradiction settled: the batch also lists the proposed decisions.
+MD62,reworded,"make-decisions, Report the rest as a count","Adds that each proposed decision is given as a choice made, not a question."

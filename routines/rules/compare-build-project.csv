@@ -1,0 +1,245 @@
+id,fate,where,note
+BP1,kept,"build-project, Frontmatter, description",
+BP2,kept,"build-project, Frontmatter, description",
+BP3,kept,"build-project, Frontmatter, description",
+BP4,reworded,"build-project, Frontmatter, description",Adds the page judged by another agent and the moment before handing over a page; the gate's parts are left to the body.
+BP5,kept,"build-project, Build the project (opening)",
+BP6,kept,"build-project, Build the project (opening)",
+BP7,kept,"build-project, Build the project (opening)",
+BP8,merged,"build-project, Gate it","Gone from the opening; the gate names each. `/code-review` is replaced there, see BP92."
+BP9,kept,"build-project, Build the project (opening)",
+BP10,kept,"build-project, Build the project (opening)",
+BP11,kept,"build-project, Build the project (opening)",
+BP12,kept,"build-project, Build the project (opening)",
+BP13,kept,"build-project, Build the project (opening)",
+BP14,kept,"build-project, Build the project (opening)",
+BP15,reworded,"build-project, Build the project (opening)","Same mistake; the reason (seen only at the final review, across every file) is in Gate it."
+BP16,kept,"build-project, Build the project (opening)",
+BP17,reworded,"build-project, Build the project (opening)","Adds that another method named as driving leads, which settles the contradiction with hooks/context.md."
+BP18,kept,"build-project, Work without waiting",
+BP19,kept,"build-project, Work without waiting",
+BP20,kept,"build-project, Work without waiting",
+BP21,reworded,"build-project, Work without waiting",An override stops the build only where the approved plan records none.
+BP22,kept,"build-project, Work without waiting",
+BP23,kept,"build-project, Work without waiting",
+BP24,kept,"build-project, Work without waiting",
+BP25,kept,"build-project, Work without waiting",
+BP26,kept,"build-project, Work without waiting",
+BP27,merged,"plan-project, Plan with no user present",Left undone here; listing it and leaving the milestone unticked is a pointer there.
+BP28,reworded,"build-project, Work without waiting",Also covers changing the path; a proposed decision or anyone's view of the size does not count.
+BP29,moved,"build-project, Finish the build","Opens the report, with the reason for each step not run."
+BP30,reworded,"build-project, Work without waiting",Same rule; its evidence (a plan written after the code) is gone.
+BP31,kept,"build-project, Pick the path",
+BP32,kept,"build-project, Pick the path",
+BP33,kept,"build-project, Pick the path",
+BP34,merged,"build-project, Work without waiting","Joined with BP28 (""never a proposed decision"")."
+BP35,reworded,"build-project, Pick the path","Same rule in fewer words; the reason is in choose-model, Hold a stage on its model."
+BP36,kept,"build-project, Pick the path",
+BP37,reworded,"build-project, Pick the path; agents/builder.md",The subagent is now the `builder` agent; judges are `evaluator` and `reviewer`.
+BP38,kept,"build-project, Pick the path",
+BP39,reworded,"build-project, Pick the path; build-project, Gate it","Meaning changed: checks 1 to 5 only. Gains the evaluator on pages and screens; loses /simplify, the diff read against the plan and the budget check, which the old small path ran. The skill gives a measured reason (same result at seven times the cost). See BP95, BP96, BP144."
+BP40,reworded,"build-project, Finish the build","Review then acceptance run on both paths, but the review now differs by path (BP144)."
+BP41,merged,"build-project, Finish the build; choose-model, Hold a stage on its model",Fresh agent even on Opus stays; the reason (a fresh reader) is choose-model's.
+BP42,reworded,"build-project, Finish the build","Narrowed to surfaces no evaluator saw, since the small path now has one."
+BP43,dropped,"build-project, Pick the path","Out of date: replaced by a later measurement, seven times the cost for the same result."
+BP44,kept,"build-project, Run it with nobody present",
+BP45,kept,"build-project, Run it with nobody present",
+BP46,kept,"build-project, Run it with nobody present",
+BP47,kept,"build-project, Run it with nobody present",
+BP48,kept,"build-project, Run it with nobody present",
+BP49,kept,"build-project, Run it with nobody present",
+BP50,kept,"build-project, Run it with nobody present",
+BP51,kept,"build-project, Run it with nobody present",
+BP52,kept,"build-project, Run it with nobody present",
+BP53,reworded,"build-project, Hand each milestone to a subagent; agents/builder.md; choose-model, Hold a stage on its model","Sonnet and medium are in the agent's file, the foreground in choose-model."
+BP54,reworded,"build-project, Hand each milestone to a subagent","Same span; it runs checks 1, 2 and 5 and returns unticked."
+BP55,reworded,"build-project, Hand each milestone to a subagent","Same contents, plus the repo and the skills."
+BP56,kept,"build-project, Hand each milestone to a subagent",
+BP57,merged,"choose-model, Hold a stage on its model","Said once, by choose-model; this section points there."
+BP58,moved,agents/builder.md,"""You build one milestone yourself""; never start an agent."
+BP59,reworded,"build-project, Hand each milestone to a subagent; choose-model, Hold a stage on its model","The handing session runs checks 3, 4 and 6 to 10; the reason (a subagent may be unable to start one) is choose-model's."
+BP60,reworded,"build-project, Hand each milestone to a subagent","Meaning changed: only checks 1, 2 and 5, so the diff and full-size checks follow the reviews. Settles the contradiction with the gate's order."
+BP61,reworded,"build-project, Hand each milestone to a subagent; build-project, Gate it","In gate order, on the milestone's branch; `reviewer` replaces `/code-review`."
+BP62,reworded,"build-project, Hand each milestone to a subagent",A fresh `builder` fixes and re-runs the suite.
+BP63,kept,"build-project, Hand each milestone to a subagent",
+BP64,reworded,"build-project, Hand each milestone to a subagent","Same rule and evidence; ""a list is checkable against the transcript"" is gone."
+BP65,kept,"build-project, Hand each milestone to a subagent",
+BP66,kept,"build-project, Start a milestone",
+BP67,kept,"build-project, Start a milestone",
+BP68,kept,"build-project, Start a milestone",
+BP69,kept,"build-project, Start a milestone",
+BP70,kept,"build-project, Start a milestone",
+BP71,kept,"build-project, Build it",
+BP72,kept,"build-project, Build it",
+BP73,reworded,"build-project, Build it; build-project, Gate it, check 10","""After its other checks"" replaces ""after the suite passes and the sample comes out right""."
+BP74,kept,"build-project, Build it",
+BP75,kept,"build-project, Build it",
+BP76,kept,"build-project, Build it",
+BP77,kept,"build-project, Build it",
+BP78,reworded,"build-project, Build it; make-decisions, Escalate only these",Narrowed to a small point; one that shapes the design is an escalation in make-decisions.
+BP79,kept,"build-project, Build it",
+BP80,kept,"build-project, Gate it",
+BP81,reworded,"build-project, Gate it","Ten checks: adds the derived figure, splits the audit from the security review and puts it before /simplify, full size last. Settles BP60 and BP61."
+BP82,kept,"build-project, Gate it",
+BP83,reworded,"build-project, Gate it","""The code review is a cold read"" is gone, since the reviewer is one."
+BP84,kept,"build-project, Gate it",
+BP85,kept,"build-project, Gate it",
+BP86,kept,"build-project, Gate it",
+BP87,kept,"build-project, Gate it",
+BP88,reworded,"build-project, Gate it, checks 2 and 10","A sample at check 2, whole at check 10, after the reviews. The small path has no check 10; see BP96."
+BP89,kept,"build-project, Gate it",
+BP90,reworded,"build-project, Gate it, check 4","Exception changed: pages and screens on both paths; commands, API docs, messages and the README on the full path only."
+BP91,reworded,"build-project, Gate it, check 6",Full path only now; the old small path ran it too. Covered by the measured reason under Pick the path.
+BP92,reworded,"build-project, Gate it, check 7","Tool changed: a fresh `reviewer` reads the diff, not `/code-review` at a low level; the regression test stays, a second look at the fixes is added."
+BP93,reworded,"build-project, Gate it, check 7",Same test for an empty result; the fallback reader is now the check itself.
+BP94,reworded,"build-project, Gate it, checks 5 and 8","Split: the audit on both paths, the security review on the full path."
+BP95,reworded,"build-project, Gate it, check 9","Same words, but full path only: LOST on the small path, where nothing reads a milestone's diff against the plan before the tick."
+BP96,reworded,"build-project, Gate it, check 10","Same words, but full path only: LOST on the small path, where a budget is first measured at the acceptance run."
+BP97,reworded,"build-project, Evaluate the running surface; agents/evaluator.md","The `evaluator` agent, on either path, planned or not, for a page or screen."
+BP98,merged,"build-project, Evaluate the running surface; build-project, Hand each milestone to a subagent; build-project, references/evaluate.md: Brief the evaluator",The session running the gate starts it; the builder never judges its own page.
+BP99,reworded,"build-project, Evaluate the running surface","Three rounds, and two on the small path."
+BP100,kept,"build-project, Evaluate the running surface",
+BP101,reworded,"build-project, Evaluate the running surface","A row a round in costs.csv, by choose-model's script."
+BP102,kept,"build-project, Evaluate the running surface",
+BP103,kept,"build-project, Evaluate the running surface",
+BP104,kept,"build-project, Close it",
+BP105,kept,"build-project, Close it",
+BP106,kept,"build-project, Close it",
+BP107,reworded,"build-project, Close it; build-project, Keep the records",Same duty; what each record takes is in Keep the records.
+BP108,reworded,"build-project, Close it",Adds the small path: one `session` row for every milestone.
+BP109,kept,"build-project, Close it",
+BP110,kept,"build-project, Close it",
+BP111,merged,"build-project, Close it; build-project, Work without waiting","The report stays here; going on to the next milestone is said once, there."
+BP112,reworded,"build-project, Close it",Widened from the gate's checks to every check a report claims.
+BP113,kept,"build-project, Close it",
+BP114,kept,"build-project, Keep the records",
+BP115,reworded,"build-project, Keep the records; build-project, references/records.md: Add the records to an older project",Same rule and exception.
+BP116,merged,"build-project, Keep the records; build-project, references/records.md: Write `DEPENDENCIES.md`; build-project, Finish the build",All three links stand; the sentence and its reason are gone.
+BP117,kept,"build-project, Keep the records",
+BP118,kept,"build-project, Keep the records",
+BP119,moved,"build-project, references/records.md: Write `DEPENDENCIES.md`",Moved out of SKILL.md with every part intact.
+BP120,reworded,"build-project, Keep the records; build-project, references/records.md: Append to `verification.csv`",Adds the review's runs; the reason is shortened.
+BP121,kept,"build-project, Keep the records",
+BP122,reworded,"build-project, Keep the records; build-project, references/records.md: Write `DEPENDENCIES.md`","Split: when to write in SKILL.md, how it is removed in the reference."
+BP123,moved,"build-project, references/records.md: Write `DEPENDENCIES.md`",Template and rule moved word for word.
+BP124,moved,"build-project, references/records.md: Write `DEPENDENCIES.md`",Template and rule moved word for word.
+BP125,moved,"build-project, references/records.md: Write `DEPENDENCIES.md`",Template and rule moved word for word.
+BP126,moved,"build-project, references/records.md: Write `DEPENDENCIES.md`",Template and rule moved word for word.
+BP127,moved,"build-project, references/records.md: Write `DEPENDENCIES.md`",Template and rule moved word for word.
+BP128,moved,"build-project, references/records.md: Write `DEPENDENCIES.md`",Template and rule moved word for word.
+BP129,moved,"build-project, references/records.md: Write `DEPENDENCIES.md`",Template and rule moved word for word.
+BP130,kept,"build-project, Keep the records",
+BP131,moved,"build-project, references/records.md: Write `DEPENDENCIES.md`",Moved out of SKILL.md with every part intact.
+BP132,moved,"build-project, references/records.md: Write `DEPENDENCIES.md`",Moved out of SKILL.md with every part intact.
+BP133,moved,"build-project, references/records.md: Write `DEPENDENCIES.md`",Moved out of SKILL.md with every part intact.
+BP134,moved,"build-project, references/records.md: Write `DEPENDENCIES.md`",Moved out of SKILL.md with every part intact.
+BP135,moved,"build-project, references/records.md: Write `DEPENDENCIES.md`",Moved out of SKILL.md with every part intact.
+BP136,kept,"build-project, Keep the records; build-project, references/records.md: Add the records to an older project",
+BP137,moved,"build-project, references/records.md: Add the records to an older project",Moved out of SKILL.md with every part intact.
+BP138,moved,"build-project, references/records.md: Add the records to an older project",Moved out of SKILL.md with every part intact.
+BP139,moved,"build-project, references/records.md: Add the records to an older project",Moved out of SKILL.md with every part intact.
+BP140,moved,"build-project, references/records.md: Append to `verification.csv`",Moved out of SKILL.md with every part intact.
+BP141,moved,"build-project, references/records.md: Append to `verification.csv`",Every column and value intact; `printed` also takes a derived figure's outside source.
+BP142,moved,"build-project, references/records.md: Append to `verification.csv`",Moved out of SKILL.md with every part intact.
+BP143,kept,"build-project, Finish the build",
+BP144,reworded,"build-project, Finish the build","Meaning changed: the full path invokes review-project; the small path gets one fresh `reviewer` instead. LOST on the small path: the final security review and the secrets scan of the history, which review-project runs."
+BP145,kept,"build-project, Finish the build",
+BP146,kept,"build-project, Finish the build",
+BP147,kept,"build-project, Finish the build",
+BP148,kept,"build-project, Finish the build",
+BP149,reworded,"build-project, Finish the build; build-project, Close it",Same list; command and output by pointer to Close it.
+BP150,reworded,"build-project, Finish the build","Second in the report, after the path and the steps not run. Settles the claims on the first lines."
+BP151,reworded,"build-project, Finish the build",Same rule; the reason (evidence for the ladder) is in choose-model.
+BP152,kept,"build-project, Finish the build",
+BP153,kept,"build-project, references/evaluate.md: opening",
+BP154,moved,"agents/evaluator.md; build-project, references/evaluate.md: Brief the evaluator","Model and effort (sonnet, medium) in the agent's file; new each round in the reference."
+BP155,kept,"build-project, references/evaluate.md: Brief the evaluator",
+BP156,reworded,"build-project, references/evaluate.md: Brief the evaluator","Adds where it is used, and the user's request where there is no plan."
+BP157,reworded,"build-project, references/evaluate.md: Brief the evaluator",Adds the file to open.
+BP158,kept,"build-project, references/evaluate.md: Brief the evaluator",
+BP159,kept,"build-project, references/evaluate.md: Brief the evaluator",
+BP160,kept,"build-project, references/evaluate.md: Brief the evaluator",
+BP161,merged,"build-project, references/evaluate.md: Brief the evaluator; choose-model, Hold a stage on its model","It waits for the report; the foreground setting is choose-model's. The gate's session, not a milestone subagent, waits, which settles the contradiction."
+BP162,kept,"build-project, references/evaluate.md: Brief the evaluator",
+BP163,merged,"build-project, references/evaluate.md: Brief the evaluator; build-project, Hand each milestone to a subagent","Waits for the report, and ticks only once every check passes."
+BP164,kept,"build-project, references/evaluate.md: Screenshot a screen",
+BP165,kept,"build-project, references/evaluate.md: Screenshot a screen",
+BP166,reworded,"build-project, references/evaluate.md: Screenshot a screen",Adds `READY=html` for a page with no `data-ready`.
+BP167,kept,"build-project, references/evaluate.md: Screenshot a screen",
+BP168,kept,"build-project, references/evaluate.md: Screenshot a screen",
+BP169,kept,"build-project, references/evaluate.md: Screenshot a screen",
+BP170,kept,"build-project, references/evaluate.md: Measure what a screenshot cannot",
+BP171,kept,"build-project, references/evaluate.md: Measure what a screenshot cannot",
+BP172,kept,"build-project, references/evaluate.md: Measure what a screenshot cannot",
+BP173,kept,"build-project, references/evaluate.md: Measure what a screenshot cannot",
+BP174,kept,"build-project, references/evaluate.md: Run a headless browser without touching the system",
+BP175,kept,"build-project, references/evaluate.md: Run a headless browser without touching the system",
+BP176,kept,"build-project, references/evaluate.md: Run a headless browser without touching the system",
+BP177,kept,"build-project, references/evaluate.md: Judge a command or an API",
+BP178,kept,"build-project, references/evaluate.md: Judge a command or an API",
+BP179,kept,"build-project, references/evaluate.md: Judge a command or an API",
+BP180,kept,"build-project, references/evaluate.md: Judge a command or an API",
+BP181,kept,"build-project, references/evaluate.md: Judge a command or an API",
+BP182,reworded,"build-project, references/evaluate.md: Report the rounds","Cost now from the round's row in costs.csv, which settles the contradiction with BP101."
+BP183,kept,"build-project, references/unattended.md",
+BP184,kept,"build-project, references/unattended.md",
+BP185,kept,"build-project, references/unattended.md",
+BP186,kept,"build-project, references/unattended.md",
+BP187,kept,"build-project, references/unattended.md",
+BP188,kept,"build-project, references/unattended.md",
+BP189,kept,"build-project, references/unattended.md",
+BP190,kept,"build-project, references/unattended.md",
+BP191,kept,"build-project, references/unattended.md",
+BP192,kept,"build-project, references/unattended.md",
+BP193,kept,"build-project, references/unattended.md",
+BP194,kept,"build-project, references/unattended.md",
+BP195,kept,"build-project, references/unattended.md",
+BP196,kept,"build-project, references/unattended.md",
+BP197,kept,"build-project, references/unattended.md",
+BP198,kept,"build-project, references/unattended.md",
+BP199,kept,"build-project, references/unattended.md",
+BP200,kept,"build-project, references/unattended.md",
+BP201,kept,"build-project, references/unattended.md",
+BP202,kept,"build-project, references/unattended.md",
+BP203,kept,"build-project, references/unattended.md",
+BP204,kept,"build-project, references/unattended.md",
+BP205,kept,"build-project, references/unattended.md",
+BP206,kept,"build-project, references/unattended.md",
+BP207,kept,"build-project, references/unattended.md",
+BP208,kept,"build-project, references/unattended.md",
+BP209,kept,"build-project, references/unattended.md",
+BP210,kept,"build-project, references/unattended.md",
+BP211,kept,"build-project, references/unattended.md",
+BP212,kept,"build-project, references/unattended.md",
+BP213,kept,"build-project, references/unattended.md",
+BP214,kept,"build-project, references/unattended.md",
+BP215,kept,"build-project, references/unattended.md",
+BP216,kept,"build-project, references/unattended.md",
+BP217,kept,"build-project, references/unattended.md",
+BP218,kept,"build-project, references/unattended.md",
+BP219,kept,"build-project, references/unattended.md",
+BP220,kept,"build-project, references/unattended.md",
+BP221,kept,"build-project, references/unattended.md",
+BP222,kept,"build-project, references/unattended.md",
+BP223,kept,"build-project, references/unattended.md",
+BP224,kept,"build-project, references/unattended.md",
+BP225,kept,"build-project, references/unattended.md",
+BP226,kept,"build-project, assets/load-plugins.sh",
+BP227,kept,"build-project, assets/load-plugins.sh",
+BP228,kept,"build-project, assets/load-plugins.sh",
+BP229,kept,"build-project, assets/load-plugins.sh",
+BP230,kept,"build-project, assets/load-plugins.sh",
+BP231,kept,"build-project, assets/load-plugins.sh",
+BP232,kept,"build-project, assets/load-plugins.sh",
+BP233,kept,"build-project, assets/load-plugins.sh",
+BP234,kept,"build-project, assets/load-plugins.sh",
+BP235,kept,"build-project, assets/load-plugins.sh",
+BP236,kept,"build-project, assets/load-plugins.sh",
+BP237,kept,"build-project, assets/local-run.json",
+BP238,kept,"build-project, assets/local-run.json",
+BP239,kept,"build-project, assets/local-run.json",
+BP240,kept,"build-project, assets/local-run.json",
+BP241,kept,"build-project, assets/local-run.json",
+BP242,kept,"build-project, assets/settings.json",
+BP243,kept,"build-project, assets/settings.json",
+BP244,kept,"build-project, assets/settings.json",

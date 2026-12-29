@@ -1,0 +1,95 @@
+id,fate,where,note
+RV1,moved,agents/reviewer.md,"The reading runs at opus, high; the session's own turn has no set effort."
+RV2,reworded,"review-project, frontmatter","Widened to a letter, a claim or accounts; the cold read, the re-run and the commit per fix are in the body."
+RV3,reworded,"review-project, frontmatter",Adds the moment before fixing a review's findings.
+RV4,reworded,"review-project, frontmatter","Widened to anything sent, served or called finished."
+RV5,kept,"review-project, frontmatter",
+RV6,reworded,"review-project, opening","Widened: a fresh reader for any finished work, with the project checks as one case."
+RV7,reworded,"review-project, opening; review-project, Check correctness",/code-review is named only where it runs.
+RV8,kept,"review-project, opening",
+RV9,kept,"review-project, opening",
+RV10,reworded,"review-project, opening; review-project, Set the standard",The wrong and right pair is cut to one quoted example.
+RV11,merged,"review-project, opening; review-project, Fix","The opening now says a sweep nobody looks at again; the regression test and the decision that waits are in Fix (RV83, RV90)."
+RV12,kept,"review-project, opening",
+RV13,reworded,"review-project, Set the standard; review-project, Fix; agents/reviewer.md","Not accepted in part: the checks go to the reviewer at opus, high; the fixes lost their model, since the session makes them or hands them on."
+RV14,reworded,"review-project, Set the standard","The brief is spelled out (the repository, the plan, this file); whether the run is autonomous is told to whoever fixes."
+RV15,merged,"review-project, Set the standard","The reviewer changes nothing and starts no agent, so it cannot hand on."
+RV16,reworded,"review-project, Set the standard",Adds the security review and the second reader to what the calling session runs.
+RV17,reworded,"review-project, Set the standard; review-project, Get a cold read",Not accepted: Opus for verifying and fixing is gone; no section or ladder row names a model for fixes.
+RV18,reworded,"review-project, Set the standard",Shorter.
+RV19,kept,"review-project, Set the standard",
+RV20,reworded,"review-project, Set the standard",With RV28.
+RV21,kept,"review-project, Set the standard",
+RV22,kept,"review-project, Set the standard",
+RV23,kept,"review-project, Set the standard",
+RV24,reworded,"review-project, Set the standard",Adds that a source can be what a finding breaks.
+RV25,reworded,"review-project, Set the standard",Adds the example.
+RV26,kept,"review-project, Set the standard",
+RV27,merged,"review-project, Fix",A challenge waits for the user's reply.
+RV28,merged,"review-project, Set the standard",With RV20 and RV21.
+RV29,kept,"review-project, Check against the plan",
+RV30,kept,"review-project, Check against the plan",
+RV31,kept,"review-project, Check against the plan",
+RV32,kept,"review-project, Check against the plan",
+RV33,kept,"review-project, Check against the plan",
+RV34,kept,"review-project, Check correctness",
+RV35,kept,"review-project, Check correctness",
+RV36,kept,"review-project, Check correctness",
+RV37,kept,"review-project, Check correctness",
+RV38,kept,"review-project, Check correctness",
+RV39,kept,"review-project, Check correctness",
+RV40,kept,"review-project, Check correctness",
+RV41,reworded,"review-project, Check the tests",Split into bullets.
+RV42,kept,"review-project, Check the tests",
+RV43,reworded,"review-project, Check the tests",Split into bullets.
+RV44,kept,"review-project, Check the tests",
+RV45,kept,"review-project, Check the tests",
+RV46,kept,"review-project, Check the tests",
+RV47,kept,"review-project, Check the tests",
+RV48,kept,"review-project, Check against the skills",
+RV49,merged,"review-project, Set the standard",What a finding breaks is recorded quoted.
+RV50,kept,"review-project, Check against the skills",
+RV51,kept,"review-project, Check modernity",
+RV52,kept,"review-project, Check modernity",
+RV53,kept,"review-project, Check modernity",
+RV54,kept,"review-project, Check modernity",
+RV55,kept,"review-project, Check modernity",
+RV56,reworded,"review-project, Check modernity",Shorter.
+RV57,kept,"review-project, Check documentation and safety",
+RV58,kept,"review-project, Check documentation and safety",
+RV59,kept,"review-project, Check documentation and safety",
+RV60,kept,"review-project, Check documentation and safety",
+RV61,kept,"review-project, Check documentation and safety",
+RV62,kept,"review-project, Check documentation and safety",
+RV63,kept,"review-project, Check documentation and safety",
+RV64,kept,"review-project, Check documentation and safety",
+RV65,kept,"review-project, Check documentation and safety",
+RV66,kept,"review-project, Check documentation and safety",
+RV67,reworded,"review-project, Check documentation and safety",That their absence alone is not reported is left to be understood.
+RV68,kept,"review-project, Check documentation and safety",
+RV69,kept,"review-project, Check documentation and safety",
+RV70,reworded,"review-project, Get a cold read; choose-model, The ladder","Now a second reader for a whole project, except on the small path, on the ladder's cold-read rung (sonnet, medium); the first read is the reviewer's."
+RV71,reworded,"review-project, Get a cold read",Now covers every reader.
+RV72,reworded,"review-project, Get a cold read",Now covers every reader; who starts it is in Set the standard.
+RV73,reworded,"review-project, Get a cold read","Same condition, shorter."
+RV74,kept,"review-project, Get a cold read",
+RV75,reworded,"review-project, Get a cold read","Adds redoing a sum, and applies before fixing too."
+RV76,kept,"review-project, Report",
+RV77,merged,"review-project, Set the standard",With RV24.
+RV78,kept,"review-project, Report",
+RV79,kept,"review-project, Report",
+RV80,moved,"build-project, Close it; review-project, Report points there","Command, printed output and ""not run"" are all there."
+RV81,kept,"review-project, Fix",
+RV82,reworded,"review-project, Fix",With RV83: recorded as make-decisions says.
+RV83,reworded,"review-project, Fix","Contradiction settled: a small call with no precedent is made; a challenge, a change to a requirement or decision, and what make-decisions escalates still wait."
+RV84,kept,"review-project, Fix",
+RV85,merged,"review-project, Fix","With RV81, which has no exception for autonomous mode."
+RV86,reworded,"review-project, Fix",What would wait is left in the report with a recommended answer.
+RV87,dropped,"plan-project, Plan with no user present","Accepted: contradiction settled for *(proposed)* or *(by precedent)*, which plan-project states."
+RV88,merged,"plan-project, Plan with no user present; review-project, Fix points there",Duplicate removed.
+RV89,merged,"plan-project, Plan with no user present; review-project, Fix points there",Duplicate removed; the list and the branch exception stand there.
+RV90,kept,"review-project, Fix",
+RV91,kept,"review-project, Fix",
+RV92,kept,"review-project, Fix",
+RV93,kept,"review-project, Fix",
+RV94,kept,"review-project, Fix",
