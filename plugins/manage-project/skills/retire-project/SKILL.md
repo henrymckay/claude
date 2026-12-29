@@ -1,6 +1,5 @@
 ---
 name: retire-project
-effort: high
 description: >-
   How to tear a project down when it is retired — the teardown read from its
   dependency record, what runs stopped first, data archived before any store
@@ -32,7 +31,7 @@ Three mistakes account for most bad teardowns: a store deleted before its data w
 
 **Every step is an outward action**, so none runs in autonomous mode or a scheduled run; such a run writes the checklist into its report for the user and stops.
 
-- **One go-ahead covers the reversible steps together** — disabling a schedule, pausing a service, archiving a repository.
+- **One go-ahead covers the reversible steps together** — disabling a schedule, pausing a service, taking down a served page (redeploying restores it), archiving a repository.
 - **Each irreversible step needs its own confirmation when it is reached**, naming the thing and what it holds — deleting a store, a bucket, a repository, an account or a service account, or revoking a credential — since none can be taken back, and a yes to "the teardown" is not a yes to each.
 An account the owner uses for anything else is never closed; only the project's resources on it are removed.
 
@@ -50,4 +49,4 @@ An account the owner uses for anything else is never closed; only the project's 
 **A removal counts only once a command shows it gone**: the resource's listing or a request for it answers not found, a request with a revoked credential is refused, a disabled workflow shows as disabled in `gh workflow list --all` and starts no run at its next scheduled time.
 Mark each entry in `DEPENDENCIES.md` `removed <date>, confirmed by <command>`, commit the records before the repository is archived, and close `PLAN.md` with a line saying the project was retired, when, and where its archive is.
 
-**Report** each step with the command that confirmed it and what it printed, and everything left standing with the reason; a step not confirmed is reported as not done.
+**Report** each step as `build-project`'s Close it says, one not confirmed as not done, and everything left standing with the reason.
