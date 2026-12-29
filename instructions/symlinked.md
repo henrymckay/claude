@@ -14,7 +14,7 @@ When a skill steered you wrong, said nothing where it should have or contradicte
 Name the skill and section, what happened, what should have happened and the kind of project; describe the shape of the case, never the project's data, since the tracker is public.
 File it even for a project kept local or private, unless I say not to, since the issue carries none of its data.
 Where `gh` cannot reach it, as in a cloud session, report it instead, never stopping.
-Never park feedback in the project's plan or notes, or in memory, where no sweep reads it; edit a skill only in a `review-plugin` sweep, never mid-task.
+Never park feedback in the project's plan or notes, or in memory, where no sweep reads it; edit a skill only through `review-plugin`, never mid-task.
 
 ## Answers
 
@@ -40,7 +40,7 @@ Where I or the project name another plugin's method as driving, such as `superpo
 - **`make-decisions`** before asking a question, recording an assumption, proposing a decision or judging generality.
 - **`plan-project`** before the first file of any new project, input, output or interface, or a `PLAN.md` change.
 - **`retire-project`** before retiring a project or removing what it created.
-- **`review-plugin`** before reviewing or sweeping a plugin or skills repo.
+- **`review-plugin`** before reviewing or sweeping a plugin or skills repo, or settling a skill issue.
 - **`review-project`** before reviewing a project or reporting a build finished.
 - **`run-unattended`** before the first line of a scheduled job or its schedule.
 - **`secure-project`** before code that reads private data or others' content, holds a credential or serves something.
