@@ -10,10 +10,10 @@ When a skill steers Claude wrong, the gap is filed and a sweep fixes it.
 
 Each plugin installs on its own and names any skill it needs from a plugin you left out.
 
-- **`manage-project`** — a project's life from a loose conversation to a reviewed build.
-  - [`plan-project`](plugins/manage-project/skills/plan-project) drafts one `PLAN.md` and asks one batch of questions.
+- **`manage-project`** — a project's life, code or not, from a loose conversation to checked work.
+  - [`plan-project`](plugins/manage-project/skills/plan-project) drafts one `PLAN.md`, asks one batch of questions and has a fresh agent challenge it.
   - [`build-project`](plugins/manage-project/skills/build-project) builds it milestone by milestone behind a gate that runs the product.
-  - [`review-project`](plugins/manage-project/skills/review-project) reviews against the plan and the skills, then fixes what it finds.
+  - [`review-project`](plugins/manage-project/skills/review-project) has an agent that did not make the work check it, then fixes what it finds.
   - [`retire-project`](plugins/manage-project/skills/retire-project) tears a project down from its records, confirming each removal.
   - [`choose-model`](plugins/manage-project/skills/choose-model) runs each stage on the right model and records its cost.
   - [`make-decisions`](plugins/manage-project/skills/make-decisions) settles an open question from the nearest precedent.
