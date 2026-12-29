@@ -67,3 +67,7 @@ agents,cache_read,cache_write,dollars,effort,input,model,output,session,source,s
 1,1659571,305307,1.16,medium,22,claude-sonnet-5-6,23032,0c5bb306-ca6d-5314-afec-2256501ac332,costs.py on the builder's transcript,sweep 23: cold read,2026-12-28,2.4
 35,,,4.24,,,,,0c5bb306-ca6d-5314-afec-2256501ac332,claude plugin eval's per-case totals,"sweep 23: trigger suites, builder",2026-12-28,
 12,,,3.34,,,claude-opus-5-6,,e52c6353-144a-462c-9b0f-e4ffc0cf810a,claude plugin eval's per-case totals,rebuild step 1: trigger check on the changed start-up lines,2026-12-29,
+1,952271,154432,1.74,xhigh,20,claude-opus-5-6,39105,e52c6353-144a-462c-9b0f-e4ffc0cf810a,costs.py on the agent's transcript,"rebuild step 2: rule keeper, review-plugin and write-skills",2026-12-29,4.7
+1,1146513,182702,2.20,xhigh,20,claude-opus-5-6,52772,e52c6353-144a-462c-9b0f-e4ffc0cf810a,costs.py on the agent's transcript,"rebuild step 2: rule keeper, build-project and choose-model",2026-12-29,6.3
+1,1142437,173973,2.09,xhigh,22,claude-opus-5-6,49757,e52c6353-144a-462c-9b0f-e4ffc0cf810a,costs.py on the agent's transcript,"rebuild step 2: rule keeper, plan-project, make-decisions and write-markdown",2026-12-29,5.9
+1,1016069,161598,2.03,xhigh,20,claude-opus-5-6,50902,e52c6353-144a-462c-9b0f-e4ffc0cf810a,costs.py on the agent's transcript,"rebuild step 2: rule keeper, review-project, secure-project, use-git and retire-project",2026-12-29,6.3
