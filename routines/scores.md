@@ -32,7 +32,6 @@ What it says:
 
 - **Better results on five tests**: `commit-only-your-own-work`, `keep-decision-numbers-when-replanning`, `only-what-claude-would-not-do-anyway`, `shape-the-table-for-the-next-case` and `sweep-looks-past-the-report`. The commit test flatters them: Apple's `git` mostly fails inside the test sandbox, and two of plain Claude's three failures were a commit that never happened.
 - **Worse on one**: `shorten-without-losing-an-exception`, where the dead command was reported and left in the file.
-- **A stop the owner would have to rescue**: on one hidden test all three runs with the plugins asked a question and delivered nothing, where plain Claude chose, said so and finished.
 - **The independent check mostly does not happen**: it ran for a small build and for neither a plan, a claim, a page, a served page nor the fixes to a review.
 - **The method costs 1.2 to 7 times plain Claude**, most on a small build ($1.22 against $0.18) for the same result.
 
