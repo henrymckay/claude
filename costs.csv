@@ -95,3 +95,11 @@ agents,cache_read,cache_write,dollars,effort,input,model,output,session,source,s
 ,,,19.30,,,claude-opus-5-6,,9847d1f3-047e-4d07-a2ac-c2acc116be66,"the exam session's own report: 10.40 of evals, 8.90 of session and agents","rebuild step 4: the exam, six issues",2026-12-29,
 ,,,1.46,,,claude-opus-5-6,,e52c6353-144a-462c-9b0f-e4ffc0cf810a,claude plugin eval's totals,"rebuild step 4: two exam cases cut off by the usage limit, no result",2026-12-29,
 ,,,6.65,,,claude-opus-5-6,,e52c6353-144a-462c-9b0f-e4ffc0cf810a,"costs.py on this session, less the 4.48 already recorded","rebuild steps 3 and 4: coordinator, to the usage limit",2026-12-29,
+1,458304,103955,0.85,xhigh,14,claude-opus-5-6,11881,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,rebuild step 4: exam grader,2026-12-29,1.7
+3,,,2.47,,,claude-opus-5-6,,f8546d5d-e87d-415d-b61f-2d93a916f2e8,claude plugin eval's totals,"rebuild step 4: maintain-plugin's sweep case, three runs on the final wording",2026-12-29,
+4,,,2.06,,,claude-opus-5-6,,f8546d5d-e87d-415d-b61f-2d93a916f2e8,claude plugin eval's totals,"rebuild step 4: the exam's two cut-off cases, run again",2026-12-29,
+1,1288394,98992,1.43,xhigh,36,claude-opus-5-6,34034,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 4: editor, the rule on cutting, three passes",2026-12-29,6.3
+1,305995,83322,0.66,xhigh,10,claude-opus-5-6,9140,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 4: reviewer, the rule on cutting",2026-12-29,1.3
+1,313431,64605,0.48,high,12,claude-opus-5-6,4921,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 4: reviewer, second look at the rule on cutting",2026-12-29,0.7
+9,,,4.14,,,claude-opus-5-6,,f8546d5d-e87d-415d-b61f-2d93a916f2e8,claude plugin eval's totals,"rebuild step 4: tests of the rule on cutting, two rounds",2026-12-29,
+3,,,1.86,,,claude-opus-5-6,,f8546d5d-e87d-415d-b61f-2d93a916f2e8,claude plugin eval's totals,rebuild step 4: maintain-plugin's visible tests on the final wording,2026-12-29,

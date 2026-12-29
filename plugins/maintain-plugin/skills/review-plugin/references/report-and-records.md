@@ -7,7 +7,7 @@ What each commit carries, for one issue as for a sweep, then what a sweep's pull
 - **First, on one screen, only what is the owner's**: the steps the merge leaves them, each parked decision and each one taken unattended and left proposed, with its recommended answer, and the release tag, with the plan's count of what is still unsigned brought up to date.
 The detail follows below it, for whoever wants it.
 - **Each issue and how it was settled**, with the runs before and after, or that the fix is unproven and the issue open; then the issues left for the next sweep.
-- **Every rule dropped, with its reason**, and every rule cut by the default test, generalised, or left for the user, so the user can restore or settle one; each contradiction settled, with the side that stands; each change to a locked test.
+- **Every rule dropped, with its reason**, every rule generalised or left for the user, and every doubted rule or general advice kept untested, so the user can restore, settle or cut one; each contradiction settled, with the side that stands; each change to a locked test.
 - **Every claim marked re-run or only reported**, findings ranked by what they would change.
 - **Every check by name, as done, with what it found, or skipped, with why** — each check `review-project` names, the records among them, and each of `review-plugin`'s, with one line each for the README, each instruction file and each context file — so a check either skill names shows as a gap rather than passing unseen.
 - **The net words across skills and references, and each top-level file's count before and after**, with any growth justified, since a sweep that only adds leaves the next reader more to read; and each description's length and plugin's always-on cost, for the next sweep to compare.
@@ -18,7 +18,7 @@ The detail follows below it, for whoever wants it.
 **Commit each skill's fixes separately, with its word count before and after** in the message, taken from `wc` at commit time, not from memory, on every commit that touches a skill.
 The next inventory reads it, and one skill's fixes are read together, which is why this overrides `review-project`'s commit per fix.
 The coordinating session commits, once the change is through its review.
-The message carries `Fixes #<n>` where the fix is proven, and `Refs #<n>`, which leaves the issue open, where it is not.
+The message carries `Fixes #<n>` where the fix is proven and settles the whole issue, and `Refs #<n>`, which leaves the issue open, otherwise.
 
 ## The records
 

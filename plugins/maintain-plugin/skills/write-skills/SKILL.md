@@ -14,7 +14,7 @@ description: >-
 
 House conventions that keep a library's skills consistent, whether a skill is new or being changed.
 They layer on `write-markdown` (the prose); `review-plugin` runs the work around an edit — the issue, the tests, who edits and who judges — and sweeps a whole repo against them.
-Anthropic's `skill-creator` plugin, if installed, runs the draft, test and iterate loop and tunes a description against queries that should and should not trigger it; without it, run the control in Cut what Claude does unprompted by hand and check triggering with the plugin's trigger suite (`review-plugin`).
+Anthropic's `skill-creator` plugin, if installed, runs the draft, test and iterate loop and tunes a description against queries that should and should not trigger it; without it, run the control in Leave out what Claude does unprompted by hand and check triggering with the plugin's trigger suite (`review-plugin`).
 Three mistakes account for most weak skills: a description never reconciled with the body that shipped, a rule stated in two places that then drift apart, and a why that names the rule's purpose rather than something a reader could watch happen.
 
 **In an existing project, ask first.** Where a skill or repo already has an established style, check with the user whether to match it or apply this skill, and prefer this skill unless they choose to match.
@@ -33,11 +33,13 @@ A skill patched one line per incident grows until the rule that matters is hard 
 4. **Compare old with new, rule by rule**, against the old file (`git show HEAD:<path>`) and not from memory: mark each rule kept, moved, merged, reworded or dropped, and put back any exception that went missing.
    A text short enough to read at once, such as a start-up line, is compared whole.
    Where `review-plugin` runs the edit, its rule keeper does this instead of the editor.
-   - **Drop a rule only when it is a duplicate, is out of date, or a test shows it makes no difference**; "no test covers it" is not a reason.
-   - **General advice is not a rule.** "Take care" or "check the spelling" names no choice, number, exception or trap, so cut it (Cut what Claude does unprompted).
+   - **Drop a rule only when it is a duplicate, is out of date, or a test shows it makes no difference or does harm**; neither "no test covers it" nor "Claude would do it anyway" is a reason.
+   A rule you doubt that no case reaches stays, and is named as untested in step 6.
+   - **General advice never goes in, and comes out untested only when the user asked for a shorter skill**, where it goes first: "take care" names no choice, number, exception or trap; a line with any detail of its own is a rule.
+   In any other edit, a review or a sweep included, it stays, listed with the untested rules.
    - **Where two rules contradict, say which one stands** and take the other out; that is not a lost rule.
 5. **Bring the map, the description and every pointer into line** (Keep cross-references live).
-6. **Say what you dropped, and which requested lines you left out, each with its reason**, so the user can put one back.
+6. **Say what you dropped, which doubted rules and general advice stay untested, and which requested lines you left out, each with its reason**, so the user can put one back or cut one.
 
 ## Keep a map
 
@@ -54,7 +56,7 @@ It is read only when the skill is edited, so it costs an ordinary session nothin
 ```
 
 - **One row per section**, then one per reference file.
-- **Adds** is what Claude does differently because the section is there, in 20 words or fewer, never what the section is about; a section with nothing to put there is one to cut.
+- **Adds** is what Claude does differently because the section is there, in 20 words or fewer, never what the section is about; a section with nothing to put there is one to cut, once each line in it may go (Change a skill, step 4).
 - **Tests** names the cases that check the section, or says "untested".
 - **Change the row in the commit that changes the section**, or the map sends the next edit to the wrong place.
 - **A library that keeps maps gets one with each new skill**; a repo that keeps none gets none unasked.
@@ -69,7 +71,8 @@ It is read only when the skill is edited, so it costs an ordinary session nothin
 
 ## Choose what goes in
 
-- **Cut what Claude does unprompted.** For each rule ask whether Claude would follow it with no skill loaded — pure functions, no bare `except`, atomic commits — and cut it if so; it spends the attention that the corrections, house picks and non-obvious traps needed, and it reads as reasonable advice, so word counts never catch it.
+- **Leave out what Claude does unprompted.** Before a rule goes in, ask whether Claude would follow it with no skill loaded — pure functions, no bare `except`, atomic commits — and leave it out if so; it spends the attention that the corrections, house picks and non-obvious traps needed, and it reads as reasonable advice, so word counts never catch it.
+It never takes a rule out: one the skill already holds goes only as Change a skill, step 4, allows.
 A choice only the owner could have made goes in without a test, since no run would guess it.
 Where the answer is in doubt, no real run has shown the failure and a control is cheap, settle it with one: give a fresh subagent the case with the rule left out, three times, since a failure that comes one run in three passes a single run, and add the rule only if a control gets it wrong.
 A failure seen in real work outranks a clean control, which runs without the load that caused it.
