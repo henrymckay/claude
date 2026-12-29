@@ -14,5 +14,3 @@ Keeps history clean and reviewable; loads before the first git command that writ
 ## To settle when this skill is next edited
 
 - Force-push and history rewrite, allowed here on sign-off but denied by the settings template (UG30, SP166, SP169): the owner's to settle.
-- Confirming a rewrite (UG30, SP137, MD52): Push owns it, since this skill is loaded whenever git writes; the others point here.
-- Ask-first opening (UG7): `write-skills`, Open consistently, which sets its shape.
