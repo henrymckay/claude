@@ -61,13 +61,11 @@ Each states the result that would show it failing, and what it costs.
   - Fails when a report's part for the owner runs past one screen (about 40 lines), the plan calls something signed that the owner did not sign, or the backlog line under Open is stale.
   - Cost: detail deferred to the pull request; decisions stand as proposed until read.
 
-
 ### Not yet
 
 - **A repository per plugin** — earned by different visibility or another owner (D30).
-- **A listing in the plugin directory, icons; `agents/`, `commands/`, `rules/`; Slack; an `advisor` step** — none earned yet.
+- **A listing in the plugin directory, icons; `commands/`, `rules/`; Slack; an `advisor` step** — none earned yet.
 - **Toolchain skills beyond `uv`, languages beyond Python and TypeScript, more SQL dialects, architecture across components** — each earned by the first project that needs it, which looks first for an outside plugin (D97, D104, D105).
-- **A debugging skill** — issue 148.
 - **CI, snapshot or mutation tests, a task runner, Docker, docs generation** — each earned by the first project that needs it.
 - **An unattended run holding private data or a real account** — attended until a vendor control can hold it (D138).
 - **A plugin per domain** — a domain skill starts in its project and is promoted once a second repository needs it; issue 71 holds trading.
@@ -90,7 +88,7 @@ Skill source, wiring, loading, applying, feedback, sweep, source again; the READ
 - **Skills, their scripts and templates** — `costs.py` with its tests; `build-project`'s start-up hook and `secure-project`'s permission rules, in each skill's `assets/`.
 - **Each plugin's wiring** — manifest, `hooks/` and `evals/`.
 - **`.claude-plugin/marketplace.json`**, **`skills/`** symlinks, **`instructions/`**, **`README.md`**, this plan and its three records.
-- **`routines/weekly-sweep.md`** — the weekly sweep's prompt.
+- **`routines/`** — the weekly sweep's prompt, and `rebuild.md`, the brief for M23 to M25, deleted when they close.
 
 ### Interface
 
@@ -99,7 +97,7 @@ claude plugin marketplace add "henrymckay/claude#$(git ls-remote --tags --refs -
 claude plugin install manage-project@henrymckay
 ```
 
-An unattended build is a cloud session on the project's repository alone, the plugins loaded by `build-project`'s hook pinned to a reviewed commit; its work comes back as a branch (`build-project`'s `references/unattended.md`).
+An unattended build is set up as D138 and `build-project`'s `references/unattended.md` say.
 
 | Plugin | Skills |
 |---|---|
@@ -115,8 +113,8 @@ An unattended build is a cloud session on the project's repository alone, the pl
 - **The skills** — the owner's machine, installed from the repo as a local marketplace; elsewhere a release, or symlinks.
 - **The weekly sweep** — a Claude Code cloud scheduled task (D28) whose stored prompt is one line telling the session to read and follow `routines/weekly-sweep.md`; its identifier stays off this public file.
 - **The hooks** — each plugin's start-up hooks and `maintain-plugin`'s `Stop` hook, merged by hand under the symlink wiring.
-- **An unattended run** — a Claude Code cloud session on one repository, at the Limited network level, holding no private data, money credential or connector (D138).
-- **Threat model** — a hook runs as a shell command and a skill as instructions, so changes land by reviewed pull request (D2, D24), installs pin a release (D41) and a cloud session's hook pins a commit; the repo holds no credential; the plugins enforce nothing themselves, so an unattended run's boundary is the vendor's virtual machine and network policy, the default branch's protection and what the session is not given.
+- **An unattended run** — a cloud session at the Limited network level, as D138 sets out.
+- **Threat model** — a hook runs as a shell command and a skill as instructions, so changes land by reviewed pull request (D2, D24), installs pin a release (D41); the repo holds no credential; the plugins enforce nothing themselves, so an unattended run's boundary is the vendor's (D138).
 - **Unattended runs** — trial builds run as cloud sessions; this repo's sweeps take no outward action beyond their pull request.
 
 ### Errors
@@ -141,10 +139,11 @@ Numbers are stable; each line is the choice, what it beat, and where the evidenc
 | Every other context file | 70 | 56 at most |
 | `hooks/compact.md` (D72) | 65 | 65 |
 | `README.md` | 980 | 964 |
-| `PLAN.md` (D125: about 5,000) | 5,500 | 5,496 |
+| `PLAN.md` (D125: about 5,000) | 5,500 | 5,498 |
 | A skill description | 500 characters | all under |
 | A sweep, build and checks | $40 | `costs.csv` |
 | A sweep's outside review | $30 | `costs.csv` |
+| The rebuild, M23 to M25 (D147) | $250 | `costs.csv` |
 
 **The repository and its wiring**
 
@@ -204,21 +203,23 @@ Numbers are stable; each line is the choice, what it beat, and where the evidenc
 - **D105** Outside plugins are looked for, vetted and proposed; installing is the owner's step; PR 158.
 - **D113** Untrusted content is a section of `secure-project`.
 - **D114** Threat model and Unattended runs lines in a plan's Runs on.
-- **D142** *(proposed)* A skill fires at a moment the session sees before acting, named alike in its description and context line, never a topic or a state its work creates late, and hands on by invoking the next skill; over topic triggers, which left four skills unloaded in two unattended builds; `write-skills`; issue 181.
-- **D143** *(signed 2026-11-23; amends D27, D70 and D59)* `build-project` has a small path, read from the plan (at most three milestones, one language, nothing deployed or scheduled, no credential or private data), built in the main session with the review by a fresh agent and the acceptance run always, over one size a session waived; issue 181. *Amended 2026-11-23 (proposed): no credential, no data leaving the machine, no private data from an account or another's content, over every input classed public.*
+- **D142** *(proposed)* A skill fires at a moment the session sees before acting, named alike in its description and context line, and hands on by invoking the next skill; over topic triggers, which left four skills unloaded in two builds; `write-skills`; issue 181.
+- **D143** *(signed 2026-11-23; amends D27, D70 and D59)* `build-project` has a small path, read from the plan (at most three milestones, one language, nothing deployed or scheduled, no credential or private data), built in the main session, always with a fresh agent's review and the acceptance run, over one size a session waived; issue 181. *Amended 2026-11-23 (proposed): no credential, no data leaving the machine, no private data from an account or another's content, over every input classed public.*
 - **D144** *(signed 2026-11-23; amends D27)* `plan-project` plans in place when the session's start-up model is Opus, and a run with nobody present skips plan mode; issue 186.
 - **D145** *(proposed)* The owner's unattended set-up moves to `build-project`'s `references/unattended.md`, off the builder's path.
-- **D125** *(proposed)* A plan holds to about 5,000 words, 5,500 at most, with a `Next` list, one line per decision and one budget table, cut without waiting for sign-off, over the 17,000 words this one reached; adds R9; `plan-project`; issue 165.
+- **D151** *(proposed; amends R6's scope)* A light path for projects that are not code: a short plan, sources, an independent check, a record; over a method for software only.
+- **D125** *(proposed)* A plan holds to about 5,000 words, 5,500 at most, with a `Next` list, one line per decision and one budget table, cut without sign-off; adds R9; `plan-project`; issue 165.
 
 **Running unattended**
 
 - **D108 to D111, D116 to D124, D131 to D133** *(superseded by D138; D133 decided under delegation, 2026-11-22)* The guard hook, the launcher and the standing grant; PR 161, issue 164; each line's text is at commit `7d7f9fd`.
 - **D112** Asking the owner one question from afar is designed and not built (issue 155).
-- **D138** *(decided by the coordinator under the owner's delegation, 2026-11-22; not the owner's sign-off)* **The plugins carry no security machinery of their own: the launcher with its profile, preflight and gate, the guard hook and the standing grant are removed**, over a fourth sweep hardening them; isolation comes from the vendor and the skills say how to use it.
-An unattended run is a Claude Code cloud session on the project's repository alone, plugins loaded by a start-up hook pinned to a reviewed SHA, the default branch protected, work returned as a branch, "finished" decided by CI on that branch and the owner reading the diff; it is given no private data, money credential, connector or second repository, so such runs stay attended; a local unattended run is the lesser option for low-risk public work, under Claude Code's own `dontAsk` mode, permission rules and sandbox.
-Evidence: issue 173's replay (531 asks of 2,841 calls, 26 worth asking), issue 163, PR 176 closed unmerged, T10; `build-project`, `secure-project`.
-- **D139** *(proposed)* A cloud session loads the plugins from a `SessionStart` hook that installs only when the marketplace's checkout is at the pinned SHA, over `enabledPlugins` (documented not to load in a cloud session) and an environment setup script (untried); T10 throwaway and the hook's local tests.
-- **D140** *(proposed)* `secure-project` ships a starting set of denies and asks, Claude Code rules only, for the owner's user settings; `build-project`'s `local-run.json` adds the sandbox keys for a local run.
+- **D138** *(decided by the coordinator under the owner's delegation, 2026-11-22; not the owner's sign-off)* **The plugins carry no security machinery of their own**, over a fourth sweep hardening the launcher, guard hook and standing grant, now removed.
+An unattended run is a Claude Code cloud session on the project's repository alone, plugins loaded from a reviewed SHA, the default branch protected, its work returned as a branch and finished by CI and the owner's read of the diff; it gets no private data, money credential, connector or second repository, so such runs stay attended.
+A local unattended run is for low-risk public work, under `dontAsk` mode, permission rules and the sandbox.
+Evidence: issues 163 and 173, PR 176, T10; `build-project`, `secure-project`.
+- **D139** *(proposed)* A cloud session loads the plugins from a `SessionStart` hook that installs only at the pinned SHA, over `enabledPlugins` (not loaded in a cloud session) and a set-up script (untried); T10 and the hook's tests.
+- **D140** *(proposed)* `secure-project` ships starting denies and asks for the owner's user settings; `build-project`'s `local-run.json` adds the sandbox for a local run.
 - **D141** *(proposed)* Skill feedback a run cannot file goes in its report and never stops it; issue 178.
 
 **Models**
@@ -229,7 +230,8 @@ Evidence: issue 173's replay (531 asks of 2,841 calls, 26 worth asking), issue 1
 - **D73** A stage's subagent runs in the foreground, with `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` as backstop.
 - **D82** A skill names an effort only to raise it, so `build-project` dropped its `effort: medium`; overrides D42 for that line.
 - **D126** *(proposed)* Every sweep ends with a read-only outside review, over the builder checking itself; its brief is D146; `review-plugin`; issue 162.
-- **D146** *(proposed)* The outside review runs on the top available model at maximum effort, briefed with `review-plugin`'s standing questions plus the sweep's riskiest change and asked for no tidy-ups; it has no spend cap, its cost is reported against the budget afterwards, and one over budget is reported with the reason, not cut short; over a brief kept in the coordinator's memory; issue 189.
+- **D146** *(proposed)* The outside review runs on the top model at maximum effort, with `review-plugin`'s standing questions plus the sweep's riskiest change, no tidy-ups and no spend cap, its cost reported against the budget; over a brief in the coordinator's memory; issue 189.
+- **D148** *(proposed; amends D27, D42)* Preset agents in `agents/` carry a role's model, effort, tools and preloaded skills, over relying on triggers, which work in subagents and often miss in the main session.
 
 **The feedback loop**
 
@@ -246,7 +248,11 @@ Evidence: issue 173's replay (531 asks of 2,841 calls, 26 worth asking), issue 1
 - **D107** The owner's qualities as requirements, with a coverage map; PR 161.
 - **D127** *(proposed)* `review-plugin` says how a sweep is run and checked, over a coordinator's memory; issue 166.
 - **D128** *(proposed)* This repo keeps the three records, costs back-filled only from pull requests with unknowns blank; issue 167.
-- **D130** *(proposed)* The coverage map grades cells seen once, repeated or failing from dated runs, held only while the last result passes, over proven against designed; issue 165.
+- **D130** *(proposed)* The coverage map grades cells from dated runs, held only while the last result passes, over proven against designed; issue 165.
+- **D147** *(proposed)* `maintain-plugin`, then `manage-project`, are rebuilt by `routines/rebuild.md` before the intraday trial, over more sweeps of wording.
+- **D149** *(proposed)* A `MAP.md` beside each skill says what each section adds and holds; `write-skills` owns how a skill is changed and `review-plugin` how improvement is run; over a third maintenance skill.
+- **D150** *(proposed; supersedes D40)* Skill edits are proved by behaviour tests against plain Claude, some hidden from the editor, with separate agents to test, edit and judge and every rule accounted for; over trigger cases alone.
+- **D152** *(proposed; amends D28)* The sweep runs monthly once M23 closes.
 
 **House picks** — each named, with its alternative and reason, in the skill shown.
 
@@ -304,10 +310,10 @@ Each line's dated results are in [`verification.csv`](verification.csv); the map
 - **R8** — each open issue in a cell; an improvement measured against the control (issue 150).
 - **R9** — the report's owner part on one screen; the backlog line current.
 
-**Coverage map.** Rows are a project's stages, so R6 is read from the rows; each cell names what delivers it and its grade.
+**Coverage map.** Rows are a project's stages (R6); each cell names what delivers it and its grade.
 **S** seen once, **R** repeated on a second kind of project, **F** failing at its last recorded result, **D** designed only, **G** a gap and its issue, **—** not wanted yet (note below).
-Runs: **T1** nightly pipeline (M4, 2026-11-10); **T2** dashboard over its store (M18, 2026-11-12); **T3** three evaluated dashboard builds (2026-11-12); **T4** public scheduled pipeline with alerts, acceptance run 2026-11-19 at `ab59d13` (its own R1, R2, R4 and Acceptance failed; R8, R10, R12, R15 and R18 not run; coverage passed); **T5** each plugin alone (2026-11-11, 2026-11-21); **T6** to **T9** launcher and guard runs, uncited since D138; **T10**, **T11** throwaway cloud sessions in the owner's public sandbox repository, T11 with the shipped hook.
-T4's grades are read by script from the last row per line of its `verification.csv`; T1 and T2 predate the records, so theirs rest on the dated milestone notes until their next run (`review-plugin`, Check the coverage map).
+Runs: **T1** nightly pipeline (M4, 2026-11-10); **T2** dashboard over its store (M18, 2026-11-12); **T3** three evaluated dashboard builds (2026-11-12); **T4** public scheduled pipeline with alerts, acceptance run 2026-11-19 at `ab59d13`; **T5** each plugin alone (2026-11-11, 2026-11-21); **T10**, **T11** throwaway cloud sessions in the owner's public sandbox repository, T11 with the shipped hook.
+T1 and T2 predate the records, so their grades rest on the dated milestone notes until their next run.
 
 | Stage | R1 | R2 | R3 | R4 | R5 | R7 | R8 | R9 |
 |---|---|---|---|---|---|---|---|---|
@@ -328,8 +334,6 @@ T4's grades are read by script from the last row per line of its `verification.c
 
 Issue 71, trading, waits for its first project (Not yet).
 
-
-
 **Kinds of project built so far.**
 
 | Kind | Status | Evidence |
@@ -342,23 +346,21 @@ Issue 71, trading, waits for its first project (Not yet).
 
 ### Milestones
 
-M1 to M18 are done (2026-11-08 to 12; git history has them); M16 tagged `v0.1`.
-Sweeps are not milestones; their order is the `Next` list.
+M1 to M18 are done (2026-11-08 to 12); M16 tagged `v0.1`.
 
 - [ ] **M21 Third trial build, public and deployed** — R1, R6, R7; done when a public-data project runs from one prompt with a scheduled pipeline, a store and a hosted dashboard, its acceptance run passing every line.
 - [ ] **M22 Fourth trial build, private path** — R3, R6; private data on the owner's machine, reached over Tailscale, nothing public; after M21.
 - [ ] **M20 Fifth trial build, over a real account** — R3, R1; a read-only credential, autonomous, nothing `secure-project` forbids; after M22.
+- [ ] **M23 Rebuild `maintain-plugin`** — R8, R9; done when it settles five real issues and rejects a planted bad one unaided.
+- [ ] **M24 Rebuild `manage-project`** — R1, R2, R5, R7; done when it beats plain Claude on the hidden tests and does worse on none; closes issue 148.
+- [ ] **M25 Prove both on real work** — R5, R8; done when one code project and one other task have fewer missed requirements and mistakes than plain Claude at no more than twice its cost.
 - [ ] **M19 Grow the scope as earned** — R6, R2; standing.
 
 **Next**, in order:
 
-1. The owner's blind ranking of the control build's three arms, run 2026-11-22 (issue 150).
-2. A full sweep ending in the outside review (D146), which the owner asked for before the intraday trial.
-3. The intraday trial (D90), on the owner's go.
-4. Issues 153, 159 and 160.
-5. Then 148, 151, 155, 156 and the rest, in the order the map's gaps rank them.
-
-Private-data and real-account trials (M22, M20) are attended for now (D138).
+1. M23 to M25, by `routines/rebuild.md`, on the owner's command; M25's comparison replaces the blind ranking of November's control build (issue 150).
+2. Three safety checks (a connector, another repository, the default branch) and a rehearsal, then the intraday trial (D90), on the owner's go.
+3. Issues 153, 159 and 160, then 151, 155, 156 and the rest, in the order the map's gaps rank them.
 
 ## Open
 
@@ -374,7 +376,7 @@ Private-data and real-account trials (M22, M20) are attended for now (D138).
 - **Q13** Accept R9 Legible and the sign-off by exception it implies? — recommended: yes; the alternative keeps every decision waiting for a full read.
 - **Q14** R3 says "enforced, not only advised", while D138 says the plugins enforce nothing: reword R3 to "enforced by the vendor's controls the skills configure", or reverse D138? — recommended: reword.
 
-**Unsigned backlog** (R9): 49 proposed decisions (D54 to D60, D82 to D132 bar the 15 D138 superseded, D139 to D142, D145, D146) and D138, decided under delegation, D61's `author.name` sentence, R9, the dated amendments to D9, D12, D40 and D143, and the map; the oldest, D54, dates from 2026-11-12.
+**Unsigned backlog** (R9): 55 proposed decisions, D138 and the other items the top of this file lists as proposed; the oldest, D54, dates from 2026-11-12.
 
 ### Ideas
 
