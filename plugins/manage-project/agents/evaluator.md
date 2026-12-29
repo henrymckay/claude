@@ -1,6 +1,6 @@
 ---
 name: evaluator
-description: Uses a finished surface as its reader or user would, and scores it. Start it when a page, screen, message or command output that a person will use is ready, before you show it or call it done. Give it how to reach the running thing and who it is for, never the builder's account.
+description: Uses a finished surface as its reader or user would, and scores it. Start it when a page or screen that a person will use is ready, or on a full-path build any other surface (a message, a command's output, an API), before you show it or call it done. Give it how to reach the running thing and who it is for, never the builder's account.
 model: sonnet
 effort: medium
 tools: Read, Grep, Glob, Bash

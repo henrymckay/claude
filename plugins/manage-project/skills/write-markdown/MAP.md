@@ -7,7 +7,7 @@ Sets how Markdown is written for people and for models; loads before the first l
 | Description | Loads before any Markdown is written | Triggers | Rules: the body | 80 | `trigger-write-markdown` |
 | Write Markdown | Settles who the reader is before writing | The two readers, common mistakes | Ask-first shape: `write-skills`, Open consistently | 150 | untested |
 | Universal principles | Nothing shown: a heading with no text | Only what serves both readers, in the four sections below | One reader only: For humans, For LLMs | 0 | untested |
-| Words | Uses British spelling, and matches neighbouring sections' length; meant to correct a dead command in the file, which it only reported before | Truth of what is kept, wording, density, instructions | A plan's wording: `plan-project`, Write it for Claude | 290 | `shorten-without-losing-an-exception` |
+| Words | Uses British spelling, and matches neighbouring sections' length; meant to correct a dead command in the file, which it only reported before | Truth of what is kept and how much to check, wording, density, instructions | A plan's wording: `plan-project`, Write it for Claude | 300 | `shorten-without-losing-an-exception` |
 | Structure | Writes short sentence-case headings; prefers lists to tables | Headings, lists, tables | A skill's sections: `write-skills`, Structure the body | 175 | untested |
 | Formatting | Puts each sentence on its own line | Line breaks, bold, code names | Emoji and full stops: For humans | 175 | untested |
 | Code blocks | Leaves comments and alignment out of commands | Commands and examples | Code style: `write-python` | 90 | untested |

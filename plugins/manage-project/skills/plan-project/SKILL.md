@@ -24,7 +24,7 @@ Plan a new project, and any build that adds an input, output or interface.
 A fix or small change gets a short plan in the conversation, since a `PLAN.md` costs more than the change.
 A new project, however tiny, is never a small change: it gets its `PLAN.md` before its first line of code.
 To extend a project that has a `PLAN.md`, run the steps below on the new part alone and add it to that plan.
-**Where a brainstorming or design skill has already run, take its output as this plan's input rather than replacing it**: its framing and choices start the draft, cited as their source, and only the gaps go through the steps.
+**Where a brainstorming or design skill has already run, take its output as this plan's input**: its framing and choices start the draft, cited as their source, and only the gaps go through the steps.
 **To re-plan around a restated aim, rewrite the plan whole** through the same steps, since git keeps the old one:
 
 - **Keep every requirement's and decision's number**, since commits, issues and `verification.csv` cite them; mark a dropped one superseded, naming what replaced it, and never reuse its number.
@@ -33,12 +33,12 @@ To extend a project that has a `PLAN.md`, run the steps below on the new part al
 
 ## Plan work that is not code
 
-A claim, an application, an event or a comparison to act on takes this section and none of the headings below; it holds what the start-up list loads `make-decisions`, `review-project` and `write-markdown` for.
+A claim, an application, an event or a comparison to act on takes this section and none of the headings below; it holds what the start-up list loads `choose-model`, `make-decisions`, `review-project` and `write-markdown` for.
 
 1. **Write a short plan in one file beside the work**, the notes already there if any: what done looks like and by when, the sources, the steps, and what was assumed.
 2. **Tie each figure and claim to its source**, in the work or in the plan; one without is marked as an estimate or unconfirmed.
-3. **Settle a clash between sources and write it down**: both values, the one used and why that source governs; the reply says so too where it changes the result.
-4. **Have the `reviewer` agent check the finished work before it is sent or acted on**, however small, given the work, the request and the sources, never your reasoning; a new one reads the fixes.
+3. **Settle a clash between sources and write it down**: both values, the one used and why that source governs; the reply says so where it changes the result, and names each fact, amount or commitment you chose.
+4. **Have the `reviewer` agent check the finished work before it is sent or acted on**, however small, in the foreground, given the work, the request and the sources, never your reasoning; a new one reads the fixes, a third only where that one finds a fault that changes the result, and the reply says what still fails.
 5. **Leave the file so a later session can carry on from it alone**: what is done, what is open, and the next step with its date.
 
 Sending, filing, booking and paying are outward actions, the user's to approve (`make-decisions`, Escalate only these).
@@ -63,7 +63,7 @@ The plan never copies what the three record files hold, including what the build
 **Runs on says the way back**, or it gets worked out after the first bad deploy or lost disk:
 
 - **Each deployed artefact** names how it returns to its last good version, and the milestone that tries it once.
-- **Each store whose data cannot be fetched again** (private records, hand-entered data, history the source no longer serves) names its backup, how long one is kept, and the milestone that runs a restore from it.
+- **Each store whose data cannot be fetched again** (private records, hand-entered data, history the source no longer serves) names its backup, how long one is kept, and the milestone that runs a restore from it into a scratch copy.
 
 A project that deploys nothing skips the first, and one whose data can all be fetched again the second; the plan names the host's own way of each, from its docs.
 
@@ -75,8 +75,8 @@ Draft the whole plan first and ask afterwards: a draft shows which gaps change t
 - **Right** — a full draft with the house picks filled in, then one message: "A3 assumes Parquet; D2 picks launchd over cron because …; Q1 needs you — recommended: yes."
 
 **Planning runs on Opus**: a prompt calling the project small or urgent shortens the plan, never changes its model; only the user naming one does.
-A session that started on Opus plans in place: with a person present, first suggest `/effort high` unless it is set higher, since Opus starts at medium.
-Any other session hands over steps 2 to 7, for the draft and the batch (`choose-model`, Hold a stage on its model).
+A session that started on Opus plans in place: with a person present, first suggest `/effort high` unless it is set higher.
+Any other session hands steps 2 to 7, for the draft and the batch, to an Opus subagent, which then answers step 8's challenge (`choose-model`, Hold a stage on its model).
 
 1. **Start in plan mode**, unless nobody is present; its approval is the plan's sign-off.
 2. **Gather before asking.** Read the conversation, the repo, any neighbouring repo it reads from or feeds, and samples of the real input data.
@@ -96,9 +96,9 @@ Any other session hands over steps 2 to 7, for the draft and the batch (`choose-
    Keep requirements to *what*; a *how* the user insisted on stays one, and one they only floated becomes a decision.
    **Hold each requirement as stated unless you can propose something better, never something worse**: an alternative that gives up any part of what was asked (a live read turned into a nightly copy, a named store into a local one) is worse, however much simpler, even where a house pick favours it.
    A conflict with a house pick is raised, never settled inside a proposed decision: a better alternative waits for the user, and with nobody present the requirement is built as stated and the alternative goes under Ideas.
-5. **Draft every section from the skill that owns it** (listed in the skeleton, with the first milestones), pointing at that skill rather than restating it, since a copy drifts.
+5. **Draft every section from the skill that owns it** (listed in the skeleton, with the first milestones), pointing at that skill rather than restating it.
    Each Verification line is a check `write-tests` would accept.
-   Size the work from the inputs' size and frequency: where speed or memory matters, the budget is a requirement with a timed check; where it plainly doesn't, a decision says so, so nobody optimises it.
+   Size the work from the inputs' size and frequency: where speed or memory matters, the budget is a requirement with a timed check; where it plainly doesn't, a decision says so.
 6. **Settle each gap from precedent, and leave as a question only what `make-decisions` escalates**, each with a recommended answer, so the user can reply "yes" or by number.
    Cite the nearest answered decision in one line, and record what was assumed in place of an answer under Assumptions, with what changes if it is wrong; a requirement Claude inferred rather than heard is an assumption too, so the Brief stays the user's.
    A house pick is a default: where research shows it fits this project badly, choose otherwise and record a proposed decision naming the skill and section it overrides, which approval of the plan signs; later, ask first (Keep it current).
@@ -106,14 +106,14 @@ Any other session hands over steps 2 to 7, for the draft and the batch (`choose-
 8. **Have the plan challenged before it is shown or built**, since a planner rereading its own draft keeps its frame: start the `plan-checker` agent with the draft, the brief in the user's words and where the inputs are, never your reasoning.
    - **Answer every finding in the plan**, by a change or the reason it stands; what only the user can settle joins the batch, and with nobody present each answer is *(proposed)*.
      One round is enough, unless an answer replaces the frame or a structural choice.
-   - **Record it on Verification's Challenge line.** A plan without that line is challenged whole, whoever drafted it; one with it, only in what a later change touches.
+   - **Record it on Verification's Challenge line.** An unapproved plan without that line is challenged whole, whoever drafted it; any other, only in what a later change touches.
    - **Skip it only for a fix planned in the conversation**, saying there that it was skipped and why.
      Work that is not code takes it only for the step that earns it, and an edit that leaves every requirement, decision and milestone as it was, a tick included, needs none.
 9. **Ask once, in one batch**: the questions with their recommendations, as multiple choice where the options are few; the proposed decisions, assumptions and ideas listed by ID, each decision with its alternatives, cost and source; the decisions settled by precedent as one counted line (`make-decisions`); what the challenge changed or left open; and a line on what Claude would push back on in the brief.
-   Each line stands alone, since the user reviews a list of calls, not a document, and approval signs only what the batch shows; ask again only where an answer opened a question the first couldn't have asked.
+   Each line stands alone, since approval signs only what the batch shows; ask again only where an answer opened a question the first couldn't have asked.
 10. **Fold the answers in.** Each confirmed assumption or answered question moves into Requirements or Decisions; each overridden one changes the sections it touched.
 11. **Call the plan complete when every question is answered** — an assumption the user's reply leaves alone counts as confirmed, and a question only the build can settle stays under Open — then present it in plan mode, and on approval write `PLAN.md` and commit it.
-12. **Invoke `build-project` before the first line of code** and build through it; sessions that went from this skill straight to the code ran no review.
+12. **Invoke `build-project` before the first line of code**; sessions that went from this skill straight to the code ran no review.
 
 ## Plan with no user present
 
@@ -145,5 +145,5 @@ Skill feedback is not an outward action: it is recorded as the session's feedbac
 Cut text, never records: each decision becomes one line (the choice, the alternative it beat, its cost and a pointer to the evidence), test logs and long reasoning move to the pull request or skill they belong to, a figure stated in several decisions moves to one table, and finished milestones collapse to a line.
 In any trim every ID and each decision's substance stay; a cut that would change one is raised like any other change.
 - **Keep the next steps in the plan.** Where work continues past the milestones, a `Next` list of five to ten lines under Milestones holds what comes next, in order, for a fresh session.
-- **Update it with the code.** Tick the milestone, move out of Not yet what the user signed off building, record the build's assumptions, its calls as proposed decisions and its ideas, and commit `PLAN.md` with the change that made it true; a plan left behind becomes a second, wrong README.
+- **Update it with the code.** Tick the milestone, move out of Not yet what the user signed off building, record the build's assumptions, its calls as proposed decisions and its ideas, and commit `PLAN.md` with the change that made it true.
 A proposed decision that only fills a gap the skills leave is built on and raised in the milestone report.

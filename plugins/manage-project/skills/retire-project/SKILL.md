@@ -31,7 +31,7 @@ Three mistakes account for most bad teardowns: a store deleted before its data w
 
 **Every step is an outward action**, so none runs in autonomous mode or a scheduled run; such a run writes the checklist into its report for the user and stops.
 
-- **One go-ahead covers the reversible steps together** — disabling a schedule, pausing a service, taking down a served page (redeploying restores it), archiving a repository.
+- **One go-ahead covers the reversible steps together** — disabling a schedule, pausing a service, taking down a served page whose address and data are kept (redeploying restores it), archiving a repository.
 - **Each irreversible step needs its own confirmation when it is reached**, naming the thing and what it holds — deleting a store, a bucket, a repository, an account or a service account, or revoking a credential — since none can be taken back, and a yes to "the teardown" is not a yes to each.
 An account the owner uses for anything else is never closed; only the project's resources on it are removed.
 

@@ -21,11 +21,12 @@ Three mistakes account for most weak reviews: reading code instead of running it
 
 ## Get a cold read
 
-**Before anything is sent, served or called finished, and so before the reply that hands it over, have a new `manage-project:reviewer` agent read it**, code or not, whoever asked for it and however small; fresh readers found 17 bugs in one build whose tests passed.
+**Before work somebody will rely on (a project, full-path milestone, letter, claim or page) is sent, served or called finished, and so before the reply that hands it over, have a new `manage-project:reviewer` agent read it**, code or not, whoever asked for it; a chat answer or lone small fix needs none. Fresh readers found 17 bugs in one build whose tests passed.
 
-- **Give it the finished work, the plan or the request in the user's words, and the sources**, never your conclusions; an agent handed your findings tends to confirm them.
+- **Give it the finished work, the plan or the request in the user's words, and the sources**, never your conclusions, which it would tend to confirm.
 - **Scale it to the work**: minutes for a one-page letter, the checks below for a project.
 - **Start it even when told to "do the work yourself"**, which forbids passing the work on whole, not a second reader.
+- **Only the main session starts a `reviewer`, `plan-checker` or `evaluator`**: a subagent does its own work and returns it marked as not yet read.
 - **Put the rules themselves in the brief where it may not read the skills' directories**, and report a read that never saw the standard as partial.
 - **Give a whole project a second reader after its checks**, except on `build-project`'s small path: on the model `choose-model`'s ladder gives a cold read, it gets the files and the standard, not the findings, and says what breaks the plan or the skills.
 - **Verify each finding, a reader's or your own, by re-running its evidence** — open the line, run the command, redo the sum — before fixing or reporting it, since an agent's mistakes read as confidently as its catches; `/code-review` and `claude-security` have already had theirs confirmed.
@@ -43,7 +44,7 @@ Without one, take the goal from the README and the conversation, skip Check agai
 - **Record each finding** with an ID, its evidence (a file and line, or a command and its output) and the requirement, rule or source it breaks, quoted.
 One that cites none ("a dataclass would read better") is a preference: label it so, or drop it.
 - **A challenge is neither defect nor preference**: a house pick or recorded decision that evidence — a measurement, current docs, a comparable tool — shows fits this project badly.
-Report it with the evidence and a proposed change; without this class a review only ever confirms the skills.
+Report it with the evidence and a proposed change.
 
 ## Check against the plan
 
@@ -92,7 +93,7 @@ Create records the project predates, as that section says.
 
 Rank the findings by what they would change — a wrong answer before a missing test, a missing test before a style breach.
 Separate defects from judgement calls and challenges, list the checks skipped and why, and back every pass and every fix as `build-project`'s Close it says.
-For a letter or a page, two lines of the reply will do: what was found and changed, and what the user must still settle.
+For a letter or a page, two lines of the reply will do: what was found and changed, and what the user must settle.
 
 ## Fix
 
@@ -100,11 +101,11 @@ Fix the defects yourself, or on a full-path build through a new `builder` (`buil
 A challenge, a change to a requirement or decision in `PLAN.md`, and a call `make-decisions` escalates wait for the user's reply to the report.
 
 - **A bug gets a regression test** that fails before the fix and passes after.
-- **Commit each fix on its own** (see `use-git`), so one can be reverted alone.
-- **Re-run every check at the end**, since one fix can break what another check passed.
+- **Commit each fix on its own** (see `use-git`).
+- **Re-run every check at the end.**
 
-**Then have the fixes looked at again, before anything is called done**, a letter's as much as code's, and whoever wrote the review: give a new `reviewer` agent the fixes and the findings they answer, never your account of them, since a fix brings faults of its own.
-**One look ends it, unless it finds a fault that matters**, one that would change a result or what a reader does: fix that, and have that fix looked at too.
+**Then have the fixes looked at again, before anything is called done**, a letter's as much as code's, and whoever wrote the review: give a new `reviewer` agent the fixes and the findings they answer, never your account of them.
+**That second look is the last, unless it finds a fault that changes the result**: fix that, have a third read it, and report what still fails.
 Anything smaller is fixed and named in the report.
 
 Last, bring `PLAN.md` and the README up to date, and report what changed in behaviour, the calls made while fixing, and what was left, and why.

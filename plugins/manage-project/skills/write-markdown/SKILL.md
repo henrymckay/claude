@@ -27,16 +27,16 @@ Three mistakes account for most weak Markdown: filler that restates what the con
 
 ### Words
 
-- **Leave every line you keep true.** Check each command, path and name against the project and correct a stale one in the file, in the same edit; one only reported in the reply is still there for the next reader to run.
-Ask only where the project does not show the right one.
+- **Leave every line you keep true.** Check each command, path and name against the project, in the part you edit or, when asked to shorten or rewrite, the whole file, and correct a stale one there in the same edit; one only reported still misleads the next reader.
+Where the mismatch may be the project's own bug, say so and leave the file; where the project does not show the right one, ask.
 - **Every word earns its place.** Cut filler, lead-ins and anything the context already establishes.
   - "in order to" → "to"; drop "It covers:" before a list that plainly elaborates the line above it.
   - In a Claude Code repo, "reinstall any Claude Code plugins" → "reinstall any plugins".
 - **Match the density of the neighbours.** You can pass "every word earns its place" sentence by sentence and still write a section three times the length of those around it.
 Read the comparable sections first and write to their scale; push depth to where it can be long (a linked page, a reference file) and leave a pointer.
-Re-read the result in place, where excess length is obvious at a glance.
+Re-read the result in place.
 - **Write instructions imperatively.** "Install the CLI", not "The CLI can be installed".
-Once a passage gives instructions, every sentence in it is one — a step that slips into narration breaks the parallelism that makes a sequence scannable.
+Once a passage gives instructions, every sentence in it is one — a step that slips into narration breaks the sequence.
 A sentence stating what something *is* stays declarative: "`CLAUDE.md` holds the project's rules".
 - **Be concrete.** A short example beats a paragraph describing one; it teaches a human and gives a model a pattern to copy.
 - **Expand an acronym on first use** — "MRO (Method Resolution Order)" — unless it is more familiar than its expansion (`API`, `CLI`, `HTTP`, `URL`).

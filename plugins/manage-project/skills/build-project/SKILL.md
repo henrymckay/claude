@@ -42,11 +42,9 @@ Go from one milestone to the next without asking; stop only when:
 An app that keeps what its one user enters on that user's machine passes whatever the data's class, since the steps the small path drops guard a boundary it never crosses.
 The test reads the plan, never the prompt; a milestone that adds any of these moves the rest of the build to the full path.
 
-- **Small path** — one session's work: it builds every milestone and makes every fix itself, on its own model, and starts no agent but the judges.
+- **Small path** — one session builds every milestone and makes every fix, on its own model, and starts no agent but the judges and the security review's.
 Each milestone gets failing tests first and every gate check but 6 to 8, the `evaluator` judging any page or screen; after the last comes Finish the build, with one fresh `reviewer`.
 - **Full path** — a `builder` agent builds each milestone, and the handing session takes it through the whole gate.
-
-The small path keeps only what makes an unwatched "finished" worth reading: a small build under the longer method cost four to seven times plain Claude's for the same result.
 
 ## Run it with nobody present
 
@@ -70,7 +68,7 @@ A fresh `builder` fixes what they and the final review find and re-runs the suit
 ## Start a milestone
 
 - **Read the milestone's requirements and the sections they point at**, then invoke each skill its brief names and any other the code falls under.
-- **Write its checks as failing tests first** — each Verification line the milestone covers, through `write-tests` — since a test written after the code tends to assert what the code does, not what the plan asked for.
+- **Write its checks as failing tests first** — each Verification line the milestone covers, through `write-tests` — since a test written after the code tends to assert what it does, not what was asked.
 - **Build only what its requirements need.** Structure for a later milestone or anything in Not yet waits; a seam later work will need is noted under Ideas, not built.
 
 ## Build it
@@ -85,7 +83,7 @@ A better way noticed goes under Ideas with its case, not into the code.
 
 ## Gate it
 
-Pass every check of the path before ticking the milestone: a drift caught here is a one-file fix, and later one through everything built on top.
+Pass every check of the path before ticking the milestone, since a drift caught later is fixed through everything built on top.
 Read each check by what the project ships (`plan-project`'s `references/skeleton.md`): for a library the real surface is its public API from a fresh interpreter; for a content repo the suite is the docs' lint and link check, the real run is using the content, and simplify is a read for duplication.
 
 The full path runs all ten, in order; the small path skips 6 to 8:
@@ -100,43 +98,44 @@ The full path runs all ten, in order; the small path skips 6 to 8:
 6. **`/simplify` on the milestone's diff**, then re-run the suite.
 7. **A fresh `reviewer` reads the diff** against the plan; fix each confirmed bug with a regression test, and have the fixes looked at again (`review-project`, Fix).
    Only findings, or "no findings" said outright, show that it ran.
-8. **The security review passes**, wherever `secure-project`'s Review it calls for it.
+8. **The security review passes**, wherever `secure-project`'s Review it calls for it, its fixes looked at again too.
 9. **The diff, fixes included, reads true to the plan** — names from Terms, nothing beyond the milestone's requirements, no second copy of an existing helper, every decision honoured.
 10. **The full-size run passes**, and any performance requirement the milestone covers is met, measured on input of the size Inputs gives.
 
 ### Check a derived figure
 
-Code and tests written from one misreading of a rule pass together, so hold each figure worked out by a rule that someone will act on — an amount, a rate, a date, a score, not a value passed through or a count of the run — against something outside the project.
+Code and tests written from one misreading pass together, so hold each figure worked out by a rule and acted on — an amount, a rate, a date, a score, not a value passed through or a count of the run — against something outside the project.
 
-- **Use the source the plan's Verification names, or find one**: a worked example or table from the rule's publisher or the user, a reference tool, someone else's implementation; never your memory, the builder's own expected values, an earlier run or a reader's agreement.
-- **With only the rule's text to go on, the `reviewer` works a case from it before opening the code.**
-- **The session running the gate compares at least one case per rule**; a difference beyond the source's own rounding fails the gate.
+- **Use the source the plan's Verification names, or look one up**: a worked example or table from the rule's publisher or the user, a reference tool, someone else's implementation; never the builder's own expected values, an earlier run or a reader's agreement.
+- **Where none can be reached, correct the code from a published value you know well**, once a second form of the rule or a worked case bears it out: a known fault never waits for a page that will not load.
+- **With only the rule's text to go on, a `reviewer` works a case from it before opening the code**: check 7's on the full path, the final review's on the small one, the Verification line saying "case due" until then.
+- **The session running the gate compares at least one case per rule**; a difference beyond the source's own rounding fails it.
 - **Ticking is one edit in two places: the box, and a line per rule under Verification** with the source, its value and the project's, which the report repeats.
 Write that line even where the box stays empty, since the next session reads the plan, not the reply.
-- **Where no source can be found, the milestone still passes**, its line saying "not independently checked" and the reading it rests on.
+- **Without an outside source the milestone still passes**, its line and the reply saying that the value came from memory and where to confirm it, or "not independently checked" and the reading it rests on.
 
 ### Evaluate the running surface
 
 **Hand a page or screen to a fresh `evaluator` agent before it is shown, put to use or ticked**, on either path, planned or not, however small: a builder grading its own page passes what it meant to build.
-It gets the page, how to reach it and `design-interface`'s criteria, never the builder's account; read `references/evaluate.md` before the first round for the whole brief, the screenshot script, and judging a command or an API.
+It gets the page and how to reach it, never the builder's account; read `references/evaluate.md` before the first round for the brief, the screenshot script and judging a command or an API.
 
-- **Fix the failures, then evaluate again with a fresh evaluator**, at most three rounds, two on the small path; what still fails goes under the plan's Questions with the evaluator's evidence and proposed change, and the milestone is ticked, since an unmet criterion is open polish, not a failed gate, unless it breaks a requirement.
-- **Report each round's cost**, from its own row in `costs.csv`.
+- **Fix the failures, then evaluate again with a fresh evaluator**, at most three rounds, two on the small path or with no plan; what still fails goes under the plan's Questions, or in the reply, with the evaluator's evidence and proposed change, and the milestone is ticked unless the failure breaks a requirement.
+- **Report each round's cost**, from its own row in `costs.csv`; a page with no plan keeps none.
 - **A fix that would loosen another rule is reported, not made** (`design-interface`, Set the bar).
 
 ## Close it
 
-- **Bring `PLAN.md` up to date** as `plan-project` says, **and the README wherever the milestone changed what a user runs, sets or sees**, committing both on the milestone's branch with the change that made them true; a README left for the final review misleads its readers until then.
+- **Bring `PLAN.md` up to date** as `plan-project` says, **and the README wherever the milestone changed what a user runs, sets or sees**, committing both on the milestone's branch with the change that made them true, not at the final review.
 - **Bring `DEPENDENCIES.md` and `verification.csv` up to date in the milestone's commits** (Keep the records).
 The session that started the milestone's agents commits their rows of `costs.csv` once they return; on the small path one `session` row covers every milestone, since the script cannot split it.
 - **File any skill gap the milestone hit** before ticking it, as the session's skill-feedback rule says (`maintain-plugin` prints it; without that plugin, in the report), never in the project's plan.
 - **Keep the state in the repo, not the conversation.** After a compaction or a break a fresh session resumes from the ticked milestones, Open and the commits.
 - **Report the milestone** — what now works, one line each for every decision proposed, idea noticed and assumption made, and the decisions settled by precedent as a count (`make-decisions`).
-- **Name, for every check a report claims, the command that ran it and what it printed** — the suite's pass count and coverage, the real run's rows; a check not run is reported as not run, never as "should pass", since the next milestone builds on what the report claims.
+- **Name, for every check a report claims, the command that ran it and what it printed** — the suite's pass count and coverage, the real run's rows; a check not run is reported as not run, never as "should pass".
 
 ## Keep the records
 
-**A project keeps three records at its root beside `PLAN.md`, which names them under its title, each written as the work happens, never reconstructed at the end**, when an account opened three milestones back is forgotten:
+**A project keeps three records at its root beside `PLAN.md`, which names them under its title, each written as the work happens, never reconstructed at the end**:
 
 - **`DEPENDENCIES.md`** — everything outside the code the project depends on, what each account costs to run, and how each thing is removed (`retire-project`).
 Start it from the plan's Inputs and Runs on at the first milestone, and add each entry in the commit that first uses or creates the thing; a step the owner takes by hand is an entry too.
@@ -153,10 +152,10 @@ After the last milestone, before the final report and in this order, autonomous 
 
 1. **Have the build reviewed by an agent that did not write it**, even where the session runs on Opus; it is not finished until this has run.
 On the full path, invoke `review-project` against the plan.
-On the small path, run the dependency audit and the scan of the history for secrets (`secure-project`, Review it), then give one fresh `reviewer` the work, the plan and its sources, to look for security faults by that section too and judge any surface no `evaluator` saw by `design-interface`'s criteria, and have the fixes looked at again (`review-project`, Fix).
-2. **Run the acceptance run**: every line of the plan's Verification on the final commit, the Acceptance line's commands included, after the review's fixes so it proves what ships; a full-size line that already passed on that commit is recorded from that run rather than repeated.
+On the small path, run `secure-project`'s Review it whole, the security review of the whole project included; then give one fresh `reviewer` the work, the plan and its sources, to judge too any surface no `evaluator` saw by `design-interface`'s criteria; and have the fixes of both looked at again (`review-project`, Fix).
+2. **Run the acceptance run**: every line of the plan's Verification on the final commit, the Acceptance line's commands included, after the review's fixes so it proves what ships; a full-size line that already passed on that commit is recorded from that run.
 Each line goes into `verification.csv` with the stage `acceptance`, and the report lists each as Close it says, any not run with its reason, and both coverage levels with any uncovered branch named; without the list the build is not reported complete.
 
 **Open the report with the path taken and every step that did not run, and why**, a build with no review called unreviewed.
-Next comes what the user can open: the command that starts the surface and its address, the folder of the last round's screenshots, and the deployed address once the user has allowed the deploy; then the batch, escalations first (`plan-project`, Plan with no user present).
+Next comes what the user can open: the command that starts the surface and its address, the folder of the last round's screenshots, and the deployed address once the deploy is allowed; then the batch, escalations first (`plan-project`, Plan with no user present).
 **Report what the build cost** from `costs.csv`, per stage and per model, and point at each record, naming anything `DEPENDENCIES.md` gained since the plan.

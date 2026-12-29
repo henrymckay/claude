@@ -14,7 +14,7 @@ description: >-
 
 How to settle a question the skills and the plan leave open, so the user reads only the calls that need them and the next session finds the rest.
 It fills `plan-project`'s Decisions, Assumptions and Questions wherever a skill would ask, assume or propose; `review-plugin` makes a decision that recurs a skill's default.
-Three mistakes account for most failures: telling a call only in the reply; asking what an earlier answer settles or one edit would undo, so the batch outgrows its reader; and deciding by taste, no precedent named, so nobody can check the call.
+Three mistakes account for most failures: telling a call only in the reply; asking what an earlier answer settles or one edit would undo; and deciding by taste, no precedent named.
 
 **In an existing project, ask first.** Where a repo already has its own way of recording decisions, such as an architecture decision log, check with the user whether to keep it or apply this skill, and prefer this skill unless they choose to keep theirs.
 No call waits for that answer: it goes in the file the work came from.
@@ -22,12 +22,13 @@ No call waits for that answer: it goes in the file the work came from.
 ## Escalate only these
 
 **A call that is cheap to undo is Claude's own**: one edit, with a re-run where there is code, reverses it, and nothing has been sent, spent or deleted on it.
-How to treat a blank, a duplicate or two sources that disagree is usually one: make it even with no precedent, or where it changes the figure.
+Which of two sources rules, or how blanks and duplicates are counted, is usually one: make it even with no precedent, or where it changes the figure.
+**A fact only the user knows is never one**: who paid, a date or an income is asked for or left marked open, never filled in.
 
 The user decides, however cheap to undo:
 
 - **Irreversible** — deleting data, rewriting pushed history, a schema change a reader cannot survive, anything published.
-- **Outward-facing** — what `plan-project`, Plan with no user present, lists, with its one exception, or anything else Claude would put before another person; a file the user passes on is not one.
+- **Outward-facing** — what `plan-project`, Plan with no user present, lists, with its one exception, or anything else Claude would put before another person; a file the user passes on is not one, but where it goes out in the user's name the reply names each fact, amount or commitment Claude chose for them.
 - **Costly** — money, a paid tier, or work that would take longer to undo than the milestone took to build.
 - **Security** — a data class looser than private, a credential for an account with money in it beyond read-only, private data sent to an outside service (`secure-project`).
 - **A change to the Brief** — the user's alone; a requirement a house pick would weaken is one, and is built as stated.
@@ -45,10 +46,10 @@ Look for an answer already given, nearest first:
 1. **A signed-off decision in this plan.**
 2. **A skill's house pick and the reason it gives.**
 3. **A signed-off decision in a neighbouring project's `PLAN.md`** — one this project reads from or feeds, or another of the user's repositories on this machine.
-4. **The principles below**, last because a principle fits more cases and so settles fewer for certain.
+4. **The principles below**, last because they settle least for certain.
 
 **A precedent settles the call only where its reason holds here**: name the property the reason turns on, check the new case has it, and otherwise search on.
-A proposed decision in another plan is a hint, never a precedent, since nobody has agreed to it.
+A proposed decision in another plan is a hint, never a precedent.
 
 - **Wrong** — "Q4: should the saved filters live in a JSON file, SQLite or Postgres?"
 - **Right** — no question; D9 below.
@@ -56,7 +57,7 @@ A proposed decision in another plan is a hint, never a precedent, since nobody h
 ## Record it in one line
 
 **A call is made by writing it down**: its line goes into the plan or notes the work came from, whatever that file is called, before anything is built on it.
-The next session reads that file and never this chat, so it may choose the other way.
+The next session reads that file, never this chat.
 
 ```markdown
 - **D9 Saved filters in SQLite** over a JSON file — `store-data`, Pick the engine (small single-writer state whose fields change together) *(by precedent)*.
@@ -72,6 +73,7 @@ The next session reads that file and never this chat, so it may choose the other
 ## Report the rest as a count
 
 **The batch lists the escalations and the proposed decisions**, since approval signs only what it shows, then one line for the rest: "Decided by precedent: 11 (D12 to D22), each citing its source in the plan."
+One that changes a result is named too, not only counted.
 A milestone report and a review report end the same way, giving each proposed decision as a choice made, not a question.
 
 ## The principles
@@ -90,7 +92,7 @@ Where no single precedent fits, the reasons the house picks repeat are the prece
 ## Decide from the general case
 
 A brief fixes things the domain does not: one currency, user, period, source or language.
-A design that writes each into its names and keys is redone whole when the first one changes, so shape for the general case and build the specific one: the other half of earning it, not an exception.
+A design that writes each into its names and keys is redone whole when the first one changes, so shape for the general case and build the specific one.
 
 **State a choice that shapes the design in its general form before settling it:**
 
@@ -105,5 +107,5 @@ A new interface, module or seam between parts fails it too, and goes under Ideas
 - **Wrong** — a column `amount_gbp`, summed as `total_gbp`; the first euro account renames it, every function and every test.
 - **Right** — `amount` in minor units beside a `currency` column, every row `GBP`, totals grouped by it, nothing converting; the euro account adds rows, and its conversion is the only new code.
 
-**Write the general form into the decision**, so a later project finds it by its class rather than its surface: "D4 Amounts carry their currency (an amount of money; axis held open: currency; built: GBP only) over a pounds column — …".
-Where the axis crosses components, such as a period shared by a pipeline, an API and a screen, hold it open in the contract between them (`design-pipeline`, `design-interface`), since one that fixes it alone forces the others to.
+**Write the general form into the decision**, so a later project finds it by its class: "D4 Amounts carry their currency (an amount of money; axis held open: currency; built: GBP only) over a pounds column — …".
+Where the axis crosses components, such as a period shared by a pipeline, an API and a screen, hold it open in the contract between them (`design-pipeline`, `design-interface`).

@@ -7,11 +7,10 @@ The criteria themselves are `design-interface`'s, Look at it running for a scree
 ## Brief the evaluator
 
 The session that ran the milestone's gate starts it, new each round, and waits for its report (`choose-model`, Hold a stage on its model), with the `Monitor` tool rather than a sleep loop where it started in the background.
-Give it only what a stranger opening the product would have plus the standard, never the builder's account, since an evaluator told what to expect tends to find it:
+Give it only what a stranger opening the product would have, never the builder's account, since an evaluator told what to expect tends to find it:
 
 - **What it is and where it is used**, in one line from the plan's Goal or, with no plan, the user's request, and the screen list or interface from the plan's Interface.
 - **How to reach it** — the launch command and its port, the file to open, or the command to run — where the screenshots go (`evaluation/round-<n>/` in the project, git-ignored), and the script below, saved as `evaluation/shoot.py`.
-- **The criteria**, pasted in, since the evaluator may not have `design-interface` loaded.
 
 ## Screenshot a screen
 
@@ -112,8 +111,8 @@ A command-line tool is judged from a session the evaluator runs in a scratch fol
 An API is judged from its docs page, screenshotted as above, and from a request to each route with good and bad parameters, and a range past its page limit.
 A message is judged from the preview of each kind, run against a fixed case, never from a real send, which is an outward action.
 A README is judged from a fresh clone in a scratch folder, its quick start run as written.
-The session's transcript is the evidence, saved beside the screenshots; the criteria to paste into the brief are the Judge it list of `design-interface`'s reference for that surface.
+The session's transcript is the evidence, saved beside the screenshots.
 
 ## Report the rounds
 
-Each round's report gives the criteria passed and failed, what the builder changed, and the round's cost from its row in `costs.csv`; `SKILL.md` says what happens after the last.
+Each round's report gives the criteria passed and failed, what the builder changed, and, where there is a plan, the round's cost from its row in `costs.csv`; `SKILL.md` says what happens after the last.
