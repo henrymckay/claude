@@ -1,19 +1,18 @@
 # Evaluate the running surface
 
-How `SKILL.md`'s evaluator step runs: the brief the evaluator gets, the screenshots it takes, and what it hands back.
+How `SKILL.md`'s Evaluate the running surface is done: the brief the `evaluator` agent gets, the screenshots it takes, and what it hands back.
 The criteria themselves are `design-interface`'s, Look at it running for a screen and the Judge it list of the surface's reference for a message, a command line, an API, a README or a report.
 
 ## Brief the evaluator
 
-Spawn it fresh, on `sonnet` at medium effort (`choose-model`), with only what a stranger opening the product would have plus the standard, never the builder's account, since an evaluator told what to expect tends to find it:
+The session that ran the milestone's gate starts it, new each round, and waits for its report (`choose-model`, Hold a stage on its model), with the `Monitor` tool rather than a sleep loop where it started in the background.
+Give it only what a stranger opening the product would have plus the standard, never the builder's account, since an evaluator told what to expect tends to find it:
 
-- **What it is**, in one line from the plan's Goal, and the screen list or interface from the plan's Interface.
-- **How to start it** — the launch command and its port, or the command to run — where the screenshots go (`evaluation/round-<n>/` in the project, git-ignored), and the script below, saved as `evaluation/shoot.py`.
+- **What it is and where it is used**, in one line from the plan's Goal or, with no plan, the user's request, and the screen list or interface from the plan's Interface.
+- **How to reach it** — the launch command and its port, the file to open, or the command to run — where the screenshots go (`evaluation/round-<n>/` in the project, git-ignored), and the script below, saved as `evaluation/shoot.py`.
 - **The criteria**, pasted in, since the evaluator may not have `design-interface` loaded.
 - **What to return**: one line per criterion, `pass` or `fail`, with its evidence — the screenshot file, the command and what it printed, the measured time — and for each fail the smallest change that would pass it; nothing else.
 - **What it may not do**: edit the project, take any outward action, or stop the server it did not start.
-
-**Wait for its report before going on.** Ask for the foreground (the Agent tool's `run_in_background: false`, where the tool offers it), since a background subagent's result arrives only as a later notification, which a milestone subagent cannot wait on; where it starts in the background anyway, wait with the `Monitor` tool on its completion rather than a sleep loop, and never close the milestone without its report.
 
 ## Screenshot a screen
 
@@ -33,7 +32,7 @@ import sys
 import playwright.sync_api
 
 _SIZES = {"desktop": (1440, 900), "phone": (390, 844)}
-_READY = "html[data-ready='1']"
+_READY = os.environ.get("READY", "html[data-ready='1']")
 _SCHEMES = ("light", "dark")
 
 
@@ -91,6 +90,7 @@ if __name__ == "__main__":
     shoot(sys.argv[1], pathlib.Path(sys.argv[2]))
 ```
 
+- **For a page with no `data-ready`**, such as a single file opened by hand, set `READY=html` and pass its `file://` address, or the script waits 30 seconds for the signal and fails.
 - **The scheme comes from the browser's `color_scheme`**, which the page follows by default (`design-interface`, Light and dark), so the script never clicks the toggle.
 - **The sideways-scroll check compares `scrollWidth` with the window's width**, since a full-page screenshot hides a page wider than 390 px.
 
@@ -117,4 +117,4 @@ The session's transcript is the evidence, saved beside the screenshots; the crit
 
 ## Report the rounds
 
-Each round's report gives the criteria passed and failed, what the builder changed, and the round's cost, from the Agent tool's usage line for the evaluator and the fixing builder; `SKILL.md` says what happens after the third.
+Each round's report gives the criteria passed and failed, what the builder changed, and the round's cost from its row in `costs.csv`; `SKILL.md` says what happens after the last.
