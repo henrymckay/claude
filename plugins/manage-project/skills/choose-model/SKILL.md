@@ -2,9 +2,9 @@
 name: choose-model
 description: >-
   How to pick the model, effort and mode for each stage of work, with an eye
-  on cost — the ladder (Opus to plan, review and edit skills; Sonnet to build;
-  Haiku to grade), holding a stage on its model through a subagent, a ledger
-  of what each cost, and current prices. Load it before spawning a subagent or
+  on cost — the ladder (Opus to plan and review, Sonnet to build, Haiku to
+  grade), what to hand a subagent and what to keep in the session, a ledger of
+  what each cost, and current prices. Load it before spawning a subagent or
   starting a stage of work. Use whenever asked which model to use or what a
   build cost — even if the user just says "this is expensive" or "use a
   cheaper model".
@@ -12,92 +12,99 @@ description: >-
 
 # Choose the model
 
-Which model, effort and mode each stage of work runs on, chosen for the stage rather than left at whatever the session started with.
-`plan-project` and `review-project` run on Opus at high effort, each raising itself there, and `build-project` hands each milestone to Sonnet at medium; this skill says why and how.
-Three mistakes account for most wasted spend: running every stage on the largest model, running a plan or a review on the cheapest, and trusting a skill's frontmatter or the user's `/model` to hold a stage on its rung, when the first is not served and the second is forgotten.
+Which model, effort and mode each stage of work runs on, chosen for the stage, not left at whatever the session started with.
+The preset agents in `agents/` carry their own; this skill covers every other stage, and handing work over.
+Three mistakes waste most: every stage on the largest model, a plan or a review on the cheapest, and a subagent for work small enough to do in the session.
 
 **In an existing project, ask first.** Where a repo already pins a model in its settings, check with the user whether to keep it or apply the ladder, and prefer the ladder unless they choose to keep theirs.
 
 ## The ladder
 
-| Stage | Model | Effort | Why |
-|---|---|---|---|
-| Planning, reviewing, editing skills, ruling on a challenge | `opus` (`fable` for the hardest design) | high | One wrong call here is rebuilt across every milestone; the cost is paid once |
-| A sweep's independent review (`review-plugin`, Review it from outside) | the best available, `fable` today | the highest it offers | Read-only and run once a sweep; a reviewer on the builder's own model and effort finds what the builder already looked for |
-| Build milestones | `sonnet` | medium | The plan has made the decisions; the gate catches what the model misses |
-| Cold reads, evaluators, gap probes, stand-alone web research | `sonnet` | medium | Many of them run; each returns conclusions, not files; a plan's own research stays with the planning subagent, since it shapes the draft |
-| Graders, hooks, trigger evals | `haiku` | low | A yes/no over a short text, run on every turn or every case |
+**A stage with a preset agent runs on what its file sets**: `plan-checker`, `builder`, `reviewer` and `evaluator` here, and `maintain-plugin`'s for work on skills.
 
-A model one rung up is earned by a stage that keeps failing its gate on the cheaper one, recorded under Decisions with the gate that failed; a rung down is never earned for planning or review.
+| Any other stage | Model | Effort | Why |
+|---|---|---|---|
+| Planning, editing skills, ruling on a challenge | `opus` (`fable` for the hardest design) | high | One wrong call is rebuilt across every milestone; the cost is paid once |
+| Cold reads, gap probes, stand-alone web research | `sonnet` | medium | Many run, each returning conclusions; a plan's own research stays with the planning, which it shapes |
+| Trigger tests | the building model, `sonnet` | medium | A skill that fires for a stronger model can stay silent there |
+| Graders and hooks | `haiku` | low | A yes/no over a short text, run every turn or case |
+
+A stage earns one rung up, through the Agent tool's `model`, by failing its gate repeatedly on the cheaper one, recorded under Decisions with that gate; planning and review never earn a rung down.
 
 ## Set the model from inside Claude
 
-- **A skill's frontmatter sets the turn's effort, not reliably its model**: `model` and `effort` are documented to apply from the skill's invocation to the end of that turn, but only the effort is relied on (Hold a stage on its model, Claude Code 2.1.322); a skill that forks (`context: fork`) applies both to a subagent that sees none of the conversation.
-- **The frontmatter's effort outranks the Agent tool's for the rest of the turn**, inside a subagent too: a review handed over at `high` that loaded `build-project` to read one section ran 157 of its 184 Opus responses at `medium`, from that load to the turn's end (2.1.325, transcript `effort` per response).
-So a skill names an effort in its frontmatter only to raise it, never to lower it, since any stage may load it to read a section; the Agent tool's `effort` sets a lower rung.
-- **A subagent takes its own model and effort** from the Agent tool's `model` (`sonnet`, `opus`, `haiku`, `fable`) and `effort` parameters, which outrank the agent's definition, `CLAUDE_CODE_SUBAGENT_MODEL` and the session's model.
-- **`opusplan` is the session mode when no project skill is driving**: Opus in plan mode, Sonnet once the plan is approved, switching at the plan-mode boundary.
-- **The background model runs the hooks and prompt-type checks**; pin it with `ANTHROPIC_DEFAULT_HAIKU_MODEL` in the `env` block of `settings.json` when a hook must run on a specific model.
+- **A subagent runs on the first set** of the Agent tool's `model` (`sonnet`, `opus`, `haiku`, `fable`), its agent's file, `CLAUDE_CODE_SUBAGENT_MODEL` and the session's model; its effort is the tool's, then its file's, with `CLAUDE_CODE_EFFORT_LEVEL` above both (docs, sub-agents, 2026-12-29).
+- **A skill's frontmatter sets the turn's effort, not its model**: a `model` there changed only what the session was *told*, headless and interactive, while its default served every message (2.1.322).
+A forking skill (`context: fork`) applies both, to a subagent that sees none of the conversation.
+- **That effort outranks the Agent tool's for the rest of the turn**, inside a subagent too: a review started at `high` that loaded `build-project`, then set to `medium`, ran 157 of its 184 responses at `medium` (2.1.325).
+So a skill names an effort only to raise it, and even `high` lowers a session set above it; a role's effort goes in its agent's file, a lower rung in the Agent tool's `effort`.
+- **`opusplan` is the session mode when no project skill is driving**: Opus in plan mode, Sonnet once the plan is approved.
+- **The background model runs hooks and prompt-type checks**; where a hook needs a specific one, pin it with `ANTHROPIC_DEFAULT_HAIKU_MODEL` in `settings.json`'s `env` block.
 
 ## Hold a stage on its model
 
-A session cannot tell which model is serving it: a skill whose frontmatter names a model changes the model the session is *told* it is on, while in measured runs, headless and interactive, every message was still served by the session's default.
-So a stage never trusts the reported model, the frontmatter or the user's `/model`; it places itself.
+A session cannot tell which model serves it, so never trust the reported model, a skill's frontmatter or the user's `/model` to hold a stage: hand it to a subagent, unless it is small.
 
-- **Hand the stage to a foreground subagent every time**, with the Agent tool's `model` and `effort` set from the ladder and `run_in_background: false` where the tool offers it, since Claude Code starts a subagent in the background by default: a build one milestone at a time, a review whole, a plan's gathering, research and draft.
-The Agent tool's `model` is the one setting that decides which model serves the work.
-- **Never end a turn while a stage's subagent is running, above all in a headless run**: where it started in the background anyway, wait for its result before the turn ends, as print mode does when asked (code.claude.com/docs/en/sub-agents).
-After the last turn `claude -p` waits for background work only until it has sat idle for `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS`, ten minutes by default, then stops waiting and drops the partial result, so a milestone left running is cut off mid-work and repeated (code.claude.com/docs/en/headless and env-vars, 2026-11-19).
-Whoever starts a long headless run may set that variable to `0`, which waits indefinitely, or `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1`, which keeps every subagent in the foreground but removes background commands too; either is a backstop to the rule, not a substitute.
-- **Hand it over however small the prompt says the work is.** "This should take minutes" changes the size of the stage, never its model: a short stage on the right model costs cents more, and sessions told a task was quick otherwise planned on Sonnet.
-The exceptions are the short plan in the conversation for a fix or a small change (`plan-project`, When to plan), which is no planning stage; a plan in a session whose start-up model is already Opus, since no house skill names a model to misreport and `plan-project`'s frontmatter holds the turn at high effort; and `build-project`'s small path, chosen from the plan's counts, never the prompt's word.
-A review is never an exception, since its worth is a fresh reader.
-- **Keep in the main session only what needs the user or the conversation** — the questions, the sign-off, a stop, the report — so its own model is paid for a handful of messages, not the stage.
-- **Brief the subagent as the stage's own**: say it is the subagent the stage was handed to and must do the work itself, without which it would load the skill and try to hand the stage on again, and give it the repo, the unit of work, the stage's skill by name and the user's words verbatim, since it sees none of the conversation.
-- **Run every step that spawns an agent from the session that handed the stage over** — an evaluator, a cold read, research fanned out, a command that starts reviewers such as `/code-review` — since whether a subagent can start one depends on where it runs: Claude Code allows three layers below the main session by default, but a cloud session sets `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=1`, which withholds the Agent tool from every subagent (code.claude.com/docs/en/sub-agents; seen in a cloud session, 2026-11-23).
-The brief says which steps those are and to return before them; the handing session runs them after the hand-back and has a subagent fix what they find, and the stage is done only then.
-A builder that judged its own work in their place, as one did in an unattended build, has skipped them.
-- **Check what comes back against the repo** — the suite, the commits, the plan's headings — before relaying it or handing over the next unit; a subagent reports a failed gate in the same register as a passed one.
+**Small work stays in the session**: handing over a small build cost four times plain Claude for the same result (2026-12).
+So the short plan for a fix or a small change (`plan-project`, When to plan) and a build on `build-project`'s small path stay, as does any plan where the session's start-up model is already Opus.
+Judge size from the plan's counts, never the prompt's word: sessions told "this should take minutes" otherwise planned on Sonnet.
+A review never stays, since its worth is a fresh reader.
+
+**Everything else is handed over**, the main session keeping only the questions, the sign-off, a stop and the report, so its model is paid for a few messages:
+
+- **Start a preset agent by its scoped name** (`manage-project:reviewer`) without the Agent tool's `model` or `effort`, since either overrides its file.
+For a stage without one, set both from the ladder; where preset agents cannot be started, give a general subagent the file's text, model, effort and skills.
+- **Run it in the foreground**, with `run_in_background: false` where the tool offers it, since the default is the background: a build one milestone at a time, a review whole, a plan's gathering, research and draft.
+- **Never end a turn while it is running, above all in a headless run**: after the last turn `claude -p` waits ten idle minutes for background work, then drops the partial result, so a milestone is cut off and repeated (docs, headless).
+`CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` waits indefinitely, and `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` keeps subagents in the foreground but removes background commands too: backstops, not substitutes.
+An interactive session cannot wait while fork mode is on, the default (`CLAUDE_CODE_FORK_SUBAGENT=0` turns it off): report, tick and build nothing on the stage until its notification arrives.
+- **Brief it with** the repo, the unit of work, the stage's skill by name and the user's words verbatim, since it sees none of the conversation; tell a general subagent to do the work itself, or it hands the stage on again.
+- **Start every agent from the main session** — an evaluator, a cold read, research fanned out, `/code-review` or another command that starts reviewers: Claude Code allows three layers of subagents by default, but a cloud session sets `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=1`, which withholds the Agent tool from them all (docs, sub-agents; seen 2026-11-23).
+The brief says to return before those steps; the main session runs them, has a subagent fix what they find, and only then is the stage done.
+- **Check what comes back against the repo** — the suite, the commits, the plan's headings — before relaying it or handing over more; a failed gate is reported in the same register as a passed one.
 
 ## Spend tokens well within a stage
 
-Every request re-sends the whole conversation, so whatever a stage leaves in its context is paid for again on every later turn, at the cache-read price while the cache is warm and full price once it expires.
-In one four-milestone build (2026-11-18, Sonnet milestones) cache reads and writes were three quarters or more of each milestone's dollars and output a quarter or less, so a stage's bill follows how much context it carries, more than how much it writes.
+Every request re-sends the whole conversation, at the cache-read price while the cache is warm and full price after, so a bill follows the context carried more than the output: caching was three quarters or more of each milestone's dollars in one build (2026-11-18, four milestones, Sonnet).
 
-- **Delegate what would flood the context, and nothing smaller**: a fresh subagent starts with only its brief and returns a summary, so it pays for itself on reading and research whose output would otherwise stay in the session; a lookup of a few calls is cheaper inline.
-- **Brief a fresh subagent rather than fork a long session**: a fork inherits the whole conversation and carries it on each of its turns.
-- **Cap output at its source** — a count, a tail, a filter, a file read in part — rather than printing a whole log or page to skim.
-- **Mind the cache's lifetime**: a write costs 1.25 times the input price for five minutes or twice for an hour, and Claude Code caches a subscription's main conversation for an hour and subagents for five minutes (code.claude.com/docs/en/prompt-caching, 2026-11-18); the first request after a longer gap pays full price for the whole context, so a large session left idle pays for it again.
-- **End a long stage before its context is mostly stale tool output, its state already written down**: `PLAN.md` and the commits for a build, memory for facts that outlast the project, never both, brought up to date at the end of each milestone or task, so a compaction loses nothing the record lacks; this plugin's `PreCompact` hook asks the summary to keep, marked, whatever is still unrecorded.
+- **Delegate what would flood the context, and nothing smaller**: a fresh subagent returns a summary of long reading or research; a lookup of a few calls is cheaper inline.
+- **Brief a fresh subagent rather than fork a long session**: a fork carries the whole conversation on every turn.
+- **Cap output at its source**: a count, a tail, a filter or part of a file, never a whole log or page to skim.
+- **Mind the cache's lifetime**: a write costs 1.25 times the input price for five minutes or twice for an hour; a subscription's main conversation gets the hour, subagents five minutes (docs, prompt-caching, 2026-12-29), and the first request after a longer gap pays full price.
+- **End a long stage before its context is mostly stale tool output**, its state written down as each milestone or task ends: `PLAN.md` and the commits for a build, memory for facts that outlast the project, never both.
 
 ## Record what a stage cost
 
-**Record each stage's cost as the stage closes, in the project's `costs.csv`**, one row per stage and model, so one build can be set against another and the ladder judged on evidence: the plan, each milestone, each review, and the coordinating session's own row at the end.
-**Total it with this skill's `scripts/costs.py`, never by hand**, run in the project's directory, whose newest session it reads, with the path from the skill's base directory: `uv run --script <base>/scripts/costs.py --agent <id> --stage M2 --no-header >> costs.csv` after the stage's subagent returns, its id from the Agent tool's result, nested subagents counted in; `--agent session` totals the coordinating session's own messages, no `--agent` totals every stage at once, and leaving out `--no-header` prints the header line a new ledger starts with.
-It reads the session transcript, where each assistant message records the `model` that served it and the `effort` it ran at — the only evidence a stage ran where the ladder puts it — and its `usage`, and each subagent's file under the session's `subagents/` folder, counting nested subagents such as evaluators in the stage that spawned them and a restarted one wherever its file lies, so an interrupted build still totals.
-A response is written as one record per content block, each repeating its usage, so a hand sum over records counts it several times; the script counts each response once, as `scripts/test_costs.py` pins on a made-up session.
-The columns, alphabetical as `store-data` keeps a stored table: `agents`, `cache_read`, `cache_write`, `dollars` (list price, from Know the prices), `effort`, `input`, `model`, `output`, `session`, `stage`, `started`, `wall_minutes`.
-A row whose responses ran at more than one effort shows each with its count (`medium:157/high:27`); report such a row as a stage off its rung and find the skill load that moved it.
-The format is internal and changes between releases, so where a total looks wrong, check the fields the script reads before trusting it; on four real sessions its dollars came within 6% of Claude Code's own running total, which also counts the background model's calls (2.1.325).
-The script is plain Python, so any Python from 3.12 runs it where `uv` is absent.
+**Add to the project's `costs.csv` as each stage closes**, a row per stage and model, so the ladder is judged on evidence: the plan, each milestone, each evaluator and review, and last the main session.
+**Total it with `scripts/costs.py`, never by hand**, in the project's directory, whose newest session it reads, once the subagent returns: `uv run --script <base>/scripts/costs.py --agent <id> --stage M2 --no-header >> costs.csv`, `<base>` being this skill's directory and the id coming from the Agent tool's result.
+
+- **`--agent session`** totals the main session's own messages, no `--agent` every stage at once, and leaving out `--no-header` prints a new ledger's header.
+- **An agent the main session started gets its own row**, an evaluator included; one a subagent started counts in that subagent's, and a restarted one wherever its file lies, so an interrupted build still totals.
+- **The columns**, alphabetical as `store-data` keeps a stored table: `agents`, `cache_read`, `cache_write`, `dollars` (list price, from Know the prices), `effort`, `input`, `model`, `output`, `session`, `stage`, `started`, `wall_minutes`.
+A ledger with rows no transcript backs, such as an eval's own total, adds `source` after `session`, saying where each figure came from; the script does not print it, so fill it into the script's rows too.
+- **A row at more than one effort** shows each with its count (`medium:157/high:27`): report the stage as off its rung and find the skill load that moved it.
+- **The script reads the session transcript and its `subagents/` folder**, where each response's `model`, `effort` and `usage` are the only evidence a stage ran where the ladder puts it.
+It counts each response once, as `scripts/test_costs.py` pins, where a hand sum counts every content block.
+The format changes between releases, so check the fields it reads where a total looks wrong; on four real sessions its dollars came within 6% of Claude Code's own total, which also counts the background model's calls (2.1.325).
+- **Any Python from 3.12 runs it** where `uv` is absent.
 
 **Report it in the terms the user pays in**: on a subscription, its share of the plan's allowance (`/usage`), list-price dollars only a proxy; on the API, dollars.
 
 ## Leave to the user
 
-`/model`, `/effort`, `/fast` and `/compact` are the user's; a skill may ask for one in its report ("start the build session on Sonnet", "compact before the build, now the plan is approved") but never assumes it was done.
-`/fast` keeps the model and its quality, runs up to 2.5 times faster and bills at twice the rate, on Opus and Fable only; it earns its place while the user is waiting on an interactive session, never for background work.
-`effortLevel` in user settings is ignored by Opus 5.5 and later, so effort for a session is `/effort` or the skill's frontmatter.
+`/model`, `/effort`, `/fast` and `/compact` are the user's; a skill may ask for one in its report ("set `/effort high` before the next plan", "compact before the build, now the plan is approved") but never assumes it was done.
+`/fast` keeps the model and its quality, runs up to 2.5 times faster and bills at twice the rate, on Opus and Fable only: for a user waiting on an interactive session, never for background work.
+Opus 5.5 and later start at `medium` and ignore `effortLevel` in user settings, so a session's effort is what `/effort` sets.
 
 ## Know the prices
 
-Per million tokens on the API, read from platform.claude.com/docs/en/about-claude/pricing on 2026-11-18:
+Per million tokens on the API, read from platform.claude.com/docs/en/about-claude/pricing on 2026-12-29:
 
 | Model | Input | Output | Cache read |
 |---|---|---|---|
 | Fable 5.2 (`fable`) | $8 | $40 | $0.20 |
-| Opus 5.5 (`opus`) | $4 | $20 | $0.20 |
-| Sonnet 5.5 (`sonnet`) | $2 | $10 | $0.10 |
+| Opus 5.6 (`opus`) | $4 | $20 | $0.20 |
+| Sonnet 5.6 (`sonnet`) | $2 | $10 | $0.10 |
 | Haiku 5.5 (`haiku`), prompts to 100k | $0.10 | $0.50 | $0.01 |
 
 The `fable` alias resolves to the current Fable, so a session pinned to an older full model ID pays more for less; a subscription shares its allowance across models, so the ladder stretches it rather than the bill.
