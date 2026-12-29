@@ -66,3 +66,4 @@ agents,cache_read,cache_write,dollars,effort,input,model,output,session,source,s
 0,8493683,141819,3.51,medium,131,claude-opus-5-5,33612,0c5bb306-ca6d-5314-afec-2256501ac332,"costs.py on the builder's transcript, taken before the report was written, so short of the whole",sweep 23: builder,2026-12-28,14.8
 1,1659571,305307,1.16,medium,22,claude-sonnet-5-6,23032,0c5bb306-ca6d-5314-afec-2256501ac332,costs.py on the builder's transcript,sweep 23: cold read,2026-12-28,2.4
 35,,,4.24,,,,,0c5bb306-ca6d-5314-afec-2256501ac332,claude plugin eval's per-case totals,"sweep 23: trigger suites, builder",2026-12-28,
+12,,,3.34,,,claude-opus-5-6,,e52c6353-144a-462c-9b0f-e4ffc0cf810a,claude plugin eval's per-case totals,rebuild step 1: trigger check on the changed start-up lines,2026-12-29,
