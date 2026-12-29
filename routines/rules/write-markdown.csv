@@ -1,0 +1,73 @@
+id,section,rule,exceptions,why,kind,also in
+WM1,"Frontmatter, description","Write clear Markdown for its reader: READMEs, docs, changelogs, issues and pull requests for humans; `SKILL.md`, `CLAUDE.md`, agent instructions and prompts for an LLM.",,not stated,rule,WM6
+WM2,"Frontmatter, description",Load the skill before the first line of any Markdown.,Even before reading the project it documents.,not stated,rule,manage-project hooks/context.md
+WM3,"Frontmatter, description",Load it for a `PLAN.md` or a pull request body too.,,not stated,rule,PP8
+WM4,"Frontmatter, description",Use the skill whenever writing or editing Markdown.,,not stated,rule,
+WM5,"Frontmatter, description","Load the skill even if the user just says ""write a README"", ""document this"" or ""tidy up this CLAUDE.md"".",,not stated,rule,
+WM6,Write Markdown (opening),"Decide the audience first, apply the universal rules, then the audience's own set.",,"Humans skim and LLMs read every token; polish that helps a human wastes a model's context, and density that suits a model loses a human.",rule,
+WM7,Write Markdown (opening),"Treat READMEs, docs, guides, changelogs, and issue and PR descriptions as human-facing.",,not stated,rule,
+WM8,Write Markdown (opening),"Treat `SKILL.md`, `CLAUDE.md`, agent instructions, prompts and anything a model consumes as context as LLM-facing.",,not stated,rule,
+WM9,Write Markdown (opening),`write-skills` layers on this skill for authoring a skill.,,not stated,pointer,"write-skills, opening"
+WM10,Write Markdown (opening),Do not write filler that restates what the context already fixes.,,One of the three mistakes that account for most weak Markdown.,rule,WM15
+WM11,Write Markdown (opening),Do not write prose where a heading or list would carry the structure.,,One of the three mistakes that account for most weak Markdown.,rule,WM46
+WM12,Write Markdown (opening),Do not aim polish at the wrong reader.,,One of the three mistakes that account for most weak Markdown.,rule,WM6; WM63
+WM13,Write Markdown (opening),"In an existing project whose repo has an established house style, check with the user whether to match it or apply this skill.",,not stated,rule,"write-skills, Open consistently (Caveat); PP20; MD17"
+WM14,Write Markdown (opening),Prefer this skill over the repo's own style.,Unless the user chooses to match.,not stated,default,
+WM15,"Universal principles, Words","Make every word earn its place: cut filler, lead-ins and anything the context already establishes.","E.g. ""in order to"" becomes ""to""; drop ""It covers:"" before a list that plainly elaborates the line above; in a Claude Code repo, ""any Claude Code plugins"" becomes ""any plugins"".",not stated,rule,WM10; PP179
+WM16,"Universal principles, Words",Match the density of the neighbours: read the comparable sections first and write to their scale.,,"You can pass ""every word earns its place"" sentence by sentence and still write a section three times the length of those around it.",rule,"review-plugin, Take an inventory (a skill that grew while its neighbours held steady)"
+WM17,"Universal principles, Words","Push depth to where it can be long, a linked page or a reference file, and leave a pointer.",,not stated,rule,WM60
+WM18,"Universal principles, Words",Re-read the result in place.,,Excess length is obvious there at a glance.,rule,
+WM19,"Universal principles, Words","Write instructions imperatively: ""Install the CLI"", not ""The CLI can be installed"".",,not stated,rule,WM27; WM68
+WM20,"Universal principles, Words","Once a passage gives instructions, make every sentence in it one.",A sentence stating what something is stays declarative.,A step that slips into narration breaks the parallelism that makes a sequence scannable.,rule,
+WM21,"Universal principles, Words",Be concrete: a short example beats a paragraph describing one.,,It teaches a human and gives a model a pattern to copy.,rule,"write-skills, Structure the body (Keep examples general)"
+WM22,"Universal principles, Words","Expand an acronym on first use, as ""MRO (Method Resolution Order)"".","Unless it is more familiar than its expansion (`API`, `CLI`, `HTTP`, `URL`).",not stated,rule,
+WM23,"Universal principles, Words","Use British spelling (organise, colour, behaviour).",Code keeps its own (`serialize`).,not stated,rule,
+WM24,"Universal principles, Structure",Take nesting past `###` as a sign the doc should split.,"Usually, not always.",not stated,default,
+WM25,"Universal principles, Structure","Name a heading in the fewest exact words: ""Toolchain"", not ""Toolchain summary"".",,not stated,rule,"write-skills, Structure the body (Use punchy section headings)"
+WM26,"Universal principles, Structure","Write headings in sentence case, capitalising only the first word, proper nouns and code as spelled.","""Name `.pipe()` steps"", never ""Name The Steps"".",not stated,rule,"write-skills, Structure the body (Use punchy section headings)"
+WM27,"Universal principles, Structure","Use imperative headings for task sections, the `#` title of a how-to doc included: ""Set up on a new machine"", not ""Setup notes"".","Catalogue sections and docs that name a thing keep nouns (""Requirements"", a README's project name).",not stated,rule,"write-skills, Structure the body (Use punchy section headings); write-skills, Name it"
+WM28,"Universal principles, Structure","Put one statement in each bullet; if it says two things, split it or add a sub-bullet.",LLM-facing text need not fragment dense reasoning into sub-bullets for looks.,not stated,rule,WM47; WM63
+WM29,"Universal principles, Structure",Alphabetise a list with no inherent order.,"Keep a meaningful order (steps, priority, dependency) where one exists.",Every item then has a predictable place.,rule,"store-data, Shape a stored table (column order)"
+WM30,"Universal principles, Structure",Prefer lists to tables.,"Keep tables for genuine comparison, where every column holds a parallel value worth aligning (`pandas` to `polars`, a feature across options).",A table whose later columns only describe the first is a list in disguise.,default,
+WM31,"Universal principles, Formatting","Write one sentence per line (semantic line breaks), never hard-wrapped at a column.",,"It renders the same, but a reworded sentence becomes a one-line diff; hard-wrapping reflows the whole paragraph.",rule,
+WM32,"Universal principles, Formatting",Set a top-level bullet's continuation sentences flush left; indent a nested or numbered item's.,,"Unindented, those would leave the item.",rule,
+WM33,"Universal principles, Formatting",Keep a bold label on the line with the first sentence.,,not stated,rule,
+WM34,"Universal principles, Formatting","Bold the few words a scanner must not miss, never a whole sentence.",,not stated,rule,WM65
+WM35,"Universal principles, Formatting",Use italics for a term being defined or light stress.,,not stated,rule,
+WM36,"Universal principles, Formatting",Avoid underline.,,It needs raw HTML and reads as a link.,rule,
+WM37,"Universal principles, Formatting","Set filenames, commands, flags, identifiers, and package or tool names in monospace, whether or not they are linked.","Leave plain only proper nouns that aren't the package: a company (Posit), a service (Redis), a formal product name (Shiny for Python).",not stated,rule,
+WM38,"Universal principles, Formatting","Inside backticks use the code spelling, not the brand: `polars`, `numpy`, `fastapi`.",,not stated,rule,
+WM39,"Universal principles, Formatting","Set a name in prose that refers to the package as code too: ""`fastapi` validates the body"".",,not stated,rule,
+WM40,"Universal principles, Code blocks","Make runnable blocks copy-pasteable: commands exactly as typed, single spaces, no column alignment, no explanatory comments, with the explanation in prose.",Teaching examples may keep teaching comments.,not stated,rule,
+WM41,"Universal principles, Code blocks",Separate a flag from its value with a space (`--import-mode importlib`).,Use `=` only where a space would misparse.,not stated,rule,
+WM42,"Universal principles, Code blocks","Hold an example to its language's conventions; in Python, `write-python`, down to what `ruff` accepts.",,"A reader copies examples, so one that fails the project's linter teaches the habit the project rejects.",rule,"write-skills, Structure the body (Run what the skill claims)"
+WM43,For humans,Optimise human-facing text for the scan.,,"Humans skim, jump to headings and copy code.",rule,WM6
+WM44,For humans,"Follow the emoji anchors, full stops and dropped Oxford comma for consistency, but do not argue from them; they are house preference.",The other human rules have an observable effect: a buried point goes unread.,not stated,rule,"write-skills, Structure the body (label a preference)"
+WM45,For humans,Put content where its reader looks.,Don't strand a maintainer's warning in the setup path a new user reads.,not stated,rule,
+WM46,For humans,Default to sections of bullets.,Keep prose for ideas that need connected sentences.,not stated,default,WM11
+WM47,For humans,"Put one idea in each sentence, splitting compound sentences instead of joining clauses with commas, ""and"", dashes, semicolons or parentheses.","Human-facing only; em-dashes, semicolons and parentheticals are fine for an LLM.",not stated,rule,WM28; WM63
+WM48,For humans,"Inside a bullet, don't bolt on an aside or inline list with a colon or dash; use sub-bullets.","A lead-in line ending in "":"" before a real list is fine.",not stated,rule,
+WM49,For humans,"Use no first person, even in a personal repo: ""Personal conventions"", not ""My conventions"".",,The reader is whoever opens it next.,rule,
+WM50,For humans,"Link the first mention of a tool, library or standard, and the repo's own files and skills.",,The repo's own are the links most often missing.,rule,
+WM51,For humans,"Anchor a link on the one or two words naming its destination, never ""click here"" or a bare URL.",,not stated,rule,
+WM52,For humans,"Use GitHub alert callouts for asides: `[!NOTE]` info, `[!TIP]` advice, `[!IMPORTANT]` key point, `[!WARNING]` or `[!CAUTION]` for a hazard.","Rather than a ""don't"" buried in prose.",not stated,rule,
+WM53,For humans,"Keep it accessible: real headings rather than bold lines, alt text on images, and never colour or emoji alone carrying meaning.",,Screen readers navigate by headings.,rule,
+WM54,For humans,Start sections and key bullets with an emoji anchor.,Sparingly; human-facing only.,not stated,default,WM44; WM63
+WM55,For humans,End every bullet with a full stop.,Human-facing only; skipped for an LLM.,not stated,default,WM44; WM63
+WM56,For humans,"Use no Oxford comma: ""uv, ruff and pytest"".",Unless it prevents a real ambiguity.,not stated,default,WM44
+WM57,For humans,Apply the human rules to docstrings too: an imperative summary line and the why rather than a restatement of the name.,Docstrings are reStructuredText formatted per `write-python`.,not stated,rule,"CONTRADICTS write-python, Docstrings (a summary line and its fields are the whole docstring, and design reasoning goes elsewhere; its Comments section does send a genuine why there)"
+WM58,For LLMs,"Optimise LLM-facing text for clarity per token, not visual appeal.",,A model reads every token and doesn't skim.,rule,WM6
+WM59,For LLMs,Explain the why; it is the one place to spend words rather than save them.,,A model follows a rule more reliably when it knows the reason.,rule,"write-skills, Structure the body (Make the why an observable consequence)"
+WM60,For LLMs,"Disclose progressively: keep the entry file lean and push depth into files that load only when needed, such as a skill's `references/`.",,not stated,rule,"WM17; write-skills, Split the principle from the language"
+WM61,For LLMs,Lead with triggering and scope: make a skill's `description` specific about what and when.,,It decides whether the skill is invoked.,rule,"write-skills, Write the description"
+WM62,For LLMs,"Write a skill's `description` as plain prose, with no backticks, bold or links.",,"It is matched as text and rendered nowhere, so they are literal noise.",rule,"write-skills, Write the description"
+WM63,For LLMs,"For an LLM, skip emojis, badges, collapsible sections and full stops for consistency's sake.",,Density is fine; polish is waste.,rule,WM54; WM55
+WM64,For LLMs,"For an LLM, don't fragment dense reasoning into sub-bullets for looks.",,"Em-dashes, semicolons and parentheticals parse fine.",rule,WM28; WM47
+WM65,For LLMs,"Use bold to mark where a rule starts, not to force compliance.",,Bold as a label aids parsing; bold as a lever barely registers.,rule,WM34
+WM66,For LLMs,"State importance in words, such as ""mandatory, not advisory"".",,not stated,rule,"write-skills, opening (against capitalised laws)"
+WM67,For LLMs,"Cut meta-preamble such as ""this file contains…"" from a `CLAUDE.md`.",,The model knows the file holds the user's instructions.,rule,
+WM68,For LLMs,Phrase every line of a `CLAUDE.md` as a command.,,not stated,rule,WM19
+WM69,For LLMs,"Cut default behaviour from a `CLAUDE.md`, keeping only what deviates from the model's defaults or is specific to the user.","""Be concise"" and ""match the surrounding code"" are wasted lines.",It is loaded every session.,rule,"write-skills, Structure the body (Cut what Claude does unprompted); review-plugin, Check the instruction files; review-project, Check documentation and safety; review-plugin, Check each skill"
+WM70,For LLMs,Give an always-on file a word budget.,"A `CLAUDE.md`, a plugin's context file, anything printed every session.",It grows a sentence per fix and nobody restructures it.,rule,"review-plugin, Check the instruction files; PP184"
+WM71,For LLMs,Make each addition to an always-on file say in its commit what it removed.,,not stated,rule,
+WM72,For LLMs,Rewrite an always-on file near its budget whole rather than patching it.,,not stated,rule,"review-plugin, Check the instruction files; review-plugin, Take an inventory"

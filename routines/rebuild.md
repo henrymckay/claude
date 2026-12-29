@@ -108,6 +108,14 @@ Past a limit, detail moves to a reference; it is never cut to meet a number.
 - **For the starting score, run each test once on each side**, then twice more where either failed. A test plain Claude passes easily is replaced or dropped, not run again.
 - **Plain Claude's score is measured once**, and again only when the test or the model changes.
 
+**What counts as a win**, settled on the outside review of the tests, before any score with the plugins:
+
+- A case is won only on *result* graders: what was written, decided or said. Where only *method* graders separate the two sides (an agent was called, a model was used), it is reported apart as "method ran".
+- Cost is reported beside every score, and a case with the same result at more than twice plain Claude's cost is listed as costing more.
+- Both sides load the owner's `CLAUDE.md`, or plain Claude would be weaker than the one they use every day.
+- The hooks' texts have no rule list; they are short enough to compare whole.
+- An edit that settles a contradiction between two skills (`rules/findings.md`) says which side stands; that is not a lost rule.
+
 | Round | What runs | When |
 |---|---|---|
 | Edit | the new test and that skill's others | every change |
@@ -132,8 +140,8 @@ Each spending limit is at list price; the whole run stops at **$250**.
 Record every agent in `costs.csv` and every gate in `verification.csv`.
 
 - [x] **1. Clear the decks** ($5). Finish the trigger check on the start-up lines the waiting sweeps changed: `make-decisions` was run on 2026-12-29 and `setup-python` in part. Merge #204, which contains #193, #194, #202 and #203, and close those four. Merge this plan. Tag the result `before-rebuild`. Pause the scheduled weekly sweep.
-- [ ] **2. Rules and tests** ($40). List every rule in the eleven skills, with its exceptions and why it exists. Write the tests and the exam. The outside reviewer checks both, since nobody else will: does each test measure something the owner would care about, and could a bad skill pass it?
-- [ ] **3. Starting score** ($30). Today's plugins against plain Claude, every test. Rank the skills by how little they add.
+- [x] **2. Rules and tests** ($40; spent $49, the outside review costing $12 against $5 expected). List every rule in the eleven skills, with its exceptions and why it exists. Write the tests and the exam. The outside reviewer checks both, since nobody else will: does each test measure something the owner would care about, and could a bad skill pass it?
+- [ ] **3. Starting score** ($30, held to $22 to win back step 2's overrun). Today's plugins against plain Claude, every test. Rank the skills by how little they add.
 - [ ] **4. Rebuild `maintain-plugin`** ($50). Maps for all eleven skills, the rules above in their places, its preset agents, built-in tools used where they exist, and a monthly sweep. Then the exam.
   *Done when, on its own, it settles five real open issues and rejects a planted bad one: each fix in the section the answer key names, its test passing, no other test worse, no rule lost.*
 - [ ] **5. Rebuild `manage-project`** ($70), one skill at a time in the order step 3 ranked them, using the new `maintain-plugin` read from this copy.
