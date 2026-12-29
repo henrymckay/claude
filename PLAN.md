@@ -4,8 +4,8 @@ A marketplace of Claude Code plugins that let Claude do impressive projects enti
 
 Records: [`DEPENDENCIES.md`](DEPENDENCIES.md), [`costs.csv`](costs.csv), [`verification.csv`](verification.csv).
 
-Signed off by the owner: R1 to R8 (2026-11-21, issue 157), D1 to D53 (2026-11-12), D61 bar its `author.name` sentence (2026-11-13), D62 to D70 (under the owner's delegation, 2026-11-19) and D71 to D81 (2026-11-20).
-Everything else is proposed: R9, the Fails-when lines under R1 to R8, D54 to D60, D82 onwards bar D133 and D138 (decided under delegation) and D143 and D144 (2026-11-23), the amendments dated 2026-11-21 and 2026-11-23, the coverage map, the Design's text and the Not yet list.
+Signed off by the owner: R1 to R8 (2026-11-21, issue 157), D1 to D53 (2026-11-12), D61 bar its `author.name` sentence (2026-11-13), D62 to D70 (under the owner's delegation, 2026-11-19), D71 to D81 (2026-11-20), the plugin requirements P1 to P22, S1 to S17 and B1 to B3 (2026-12-29), and D153 to D155 (under the owner's delegation, 2026-12-29).
+Everything else is proposed: R9, the Fails-when lines under R1 to R8, D54 to D60, D82 to D152 bar D133 and D138 (decided under delegation) and D143 and D144 (2026-11-23), D156, the tests of the plugin requirements, the amendments dated 2026-11-21 and 2026-11-23, the coverage map, the Design's text and the Not yet list.
 Backlog count: under Open.
 One line per decision; each signed decision's full text is at commit `7aa0625`, and test logs and rationale live in the pull request or skill each line cites.
 
@@ -60,6 +60,53 @@ Each states the result that would show it failing, and what it costs.
 - **R9 Legible** *(proposed, D125)* — what the owner must read and decide after a run or sweep fits on one screen; sign-off is by exception; the unsigned backlog is tracked.
   - Fails when a report's part for the owner runs past one screen (about 40 lines), the plan calls something signed that the owner did not sign, or the backlog line under Open is stale.
   - Cost: detail deferred to the pull request; decisions stand as proposed until read.
+
+**`manage-project` makes Claude do focused, high-quality work on any task from one or a few prompts, and prove it is right.**
+Requirements P1 to P22; Claude:
+
+- *Plan* — **P1** fits the planning to the job, small or big, code or not.
+**P2** lists every goal and requirement before starting, in the user's words.
+**P3** lists every assumption, and what changes if it is wrong.
+**P4** researches beyond the prompt: the subject's proper terms, how experts do it, what to reuse.
+**P5** gives each requirement a check that would catch a failure, shown to the user before costly work.
+**P6** says the likely cost first, uses the right model for each step and stops at the limit.
+- *Do* — **P7** does the whole job, asking only what is the user's to decide, all at once.
+**P8** stays on track through long work, new sessions and changes of mind.
+**P9** does everything asked and nothing extra, listing better ideas.
+**P10** reaches expert quality, not merely acceptable.
+**P11** finds why something failed before changing anything.
+**P12** keeps data, passwords and money safe, and asks before anything public or permanent.
+**P13** follows the house style to the last file.
+- *Check* — **P14** tests the result against every goal and requirement by using it.
+**P15** checks important facts and figures against an independent source.
+**P16** has a fresh agent look for faults, then fixes them.
+**P17** says "done" only with proof, and says what was not checked.
+- *Hand over* — **P18** leaves the ticked-off plan with its test results, **P19** a cost report and **P20** a list of dependencies with how to remove each.
+**P21** reports briefly and plainly.
+**P22** leaves work that can be undone, kept running and shut down.
+
+**`maintain-plugin` makes Claude write plugins from a need and keep improving them alone, without their becoming a rambling, disorganised, outdated mess.**
+Requirements S1 to S17; Claude:
+
+- *Notice* — **S1** files an issue, unasked, when a skill misleads it or the user corrects it.
+**S2** looks through real use for problems nobody reported.
+- *Decide* — **S3** fixes, refuses with a reason, or asks.
+**S4** fixes the real cause, not one case.
+**S5** fixes it in the one right place, then updates everything that touches it.
+- *Write* — **S6** turns a need into a skill, a hook, a script or nothing.
+**S7** writes descriptions that load a skill at the right moment, and only then.
+**S8** gives each rule one home, what matters most first.
+**S9** writes for Claude: direct, with reasons, no emoji or obvious advice.
+**S10** uses few tokens, but never drops a rule to save space.
+- *Keep healthy* — **S11** keeps skills organised after many updates.
+**S12** leaves no contradiction, repeat or stale fact, README included.
+**S13** rechecks rules when Claude or its tools change.
+**S14** proves each fix works and makes nothing else worse.
+**S15** runs the whole loop alone, within a budget.
+**S16** makes a bad update easy to undo.
+**S17** works on any plugin, whoever owns it.
+
+**Both** — **B1** work alone or together, **B2** keep private data out of the public repo, **B3** cost little when unused.
 
 ### Not yet
 
@@ -139,76 +186,57 @@ Numbers are stable; each line is the choice, what it beat, and where the evidenc
 | Every other context file | 70 | 56 at most |
 | `hooks/compact.md` (D72) | 65 | 65 |
 | `README.md` | 980 | 964 |
-| `PLAN.md` (D125: about 5,000) | 5,500 | 5,498 |
+| `PLAN.md` (D125) | 6,300 | 6,256 |
 | A skill description | 500 characters | all under |
 | A sweep, build and checks | $40 | `costs.csv` |
 | A sweep's outside review | $30 | `costs.csv` |
-| The rebuild, M23 to M25 (D147) | $250 | `costs.csv` |
+| The rebuild, M23 to M25 (D147) | $250, spent | `costs.csv` |
+| Its second round, tests and fixes *(proposed)* | $250 | `costs.csv` |
 
 **The repository and its wiring**
 
-- **D1** Symlinks into `~/.claude` stay a supported wiring beside installed plugins.
-- **D2** Commit as the owner's no-reply identity; a sweep lands by pull request, and only an edit the owner makes or asks for outside a sweep goes straight to `main`; overrides `use-git`, Branches.
+- **D1** Symlinks into `~/.claude` stay supported beside installed plugins.
+- **D2** Commit as the owner's no-reply identity; a sweep lands by pull request, and only an edit the owner makes or asks for goes straight to `main`; overrides `use-git`, Branches.
 - **D9** No performance budget. *Amended 2026-11-21 (proposed): hook time and cost are budgeted.*
-- **D10** Not yet lives in this plan, over `enhancement` issues.
+- **D10** Not yet lives here, over `enhancement` issues.
 - **D11** The README is for humans and points here.
-- **D12** Memory holds only what this plan doesn't. *Amended 2026-11-21 (proposed): next steps live in `Next`, never in memory.*
-- **D30** One repo as a marketplace, over one plugin or a repo each.
-- **D31** Plugins named verb-first for their ability; `use-git` and `write-markdown` in `manage-project`.
-- **D32** Always-on lists printed by hooks, over a plugin `CLAUDE.md`; amended by D92 to D94.
+- **D12** Memory holds only what this plan doesn't. *Amended 2026-11-21 (proposed): next steps live in `Next`.*
+- **D30** One repo as a marketplace, over one plugin or a repo each; **D31** plugins named verb-first, `use-git` and `write-markdown` in `manage-project`; **D88** a sixth, `design-project`, amends both and D55.
+- **D32** Always-on lists printed by hooks, over a plugin `CLAUDE.md`; **D92** into every subagent too, from a `SubagentStart` hook; **D93** the shared rules once per start, through an atomic marker; PR 146.
 - **D34** A toolchain's commands live in the skill that owns it.
-- **D41** A release is a tag `v<major>.<minor>` on `main` after a merged sweep, cut by the owner; overrides `use-git`, Release.
+- **D41** A release is a tag `v<major>.<minor>` on `main` after a merged sweep, cut by the owner; overrides `use-git`, Release; **D60** the install line looks up the newest.
 - **D43** The MIT licence.
 - **D44** Nothing in the repo tells the owner's machines apart.
-- **D54** Word budgets for the always-on files and the README, in the table above; an addition says what it removed.
-- **D60** The install line looks up the newest release tag, over naming it.
-- **D61** The owning account is named only where an install needs it. *(proposed: `author.name` reads `claude contributors`.)*
-- **D62** Keep the marketplace name until the repository moves.
-- **D63** A description under 500 characters, never past 1,000 — `write-skills`.
-- **D64** A should-not-trigger case only beside a near neighbour.
-- **D65** Beside another authoring plugin, `write-skills` sets what a skill says.
+- **D54** Word budgets for the always-on files and the README, in the table; an addition says what it removed; **D81, D91, D95, D106, D115** raised them as plugins grew.
+- **D61** The owning account is named only where an install needs it *(proposed: `author.name` reads `claude contributors`)*; **D62** the marketplace keeps its name until the repository moves.
+- **D63** A description under 500 characters, never past 1,000; **D64** a should-not-trigger case only beside a near neighbour; **D65** beside another authoring plugin, `write-skills` sets what a skill says.
 - **D66** `use-git`'s no-footer rule calls itself the owner's instruction.
-- **D88** A sixth plugin, `design-project`, for `design-interface` and `design-pipeline`; amends D30, D31, D55.
-- **D92** Each plugin prints its rules into every subagent from a `SubagentStart` hook; PR 146.
-- **D93** The shared rules print once per start through an atomic marker; PR 146.
-- **D94** Two instruction files, `installed.md` and `symlinked.md`; completed by D129.
-- **D81, D91, D95, D106, D115** Budgets raised as skills, plugins and files grew; figures in the table.
-- **D129** *(proposed)* The root `CLAUDE.md` link is removed: the owner's link points at `installed.md`, and the link loaded the skill list twice here; completes D94.
+- **D94** Two instruction files, `installed.md` and `symlinked.md`; **D129** *(proposed)* the root `CLAUDE.md` link goes, since it loaded the skill list twice here.
 
 **How a project runs**
 
-- **D5** `review-project` general, `review-plugin` layered on it.
-- **D6** `build-project`, over `develop-project`.
-- **D13** A skill's default is a default; a signed decision overrides it, a reason Claude finds is a proposed decision.
-- **D14** Decisions surfaced with alternatives, costs and sources.
+- **D5** `review-project` general, `review-plugin` layered on it; **D6** `build-project`, over `develop-project`.
+- **D13** A skill's default is a default: a signed decision overrides it, a reason Claude finds is a proposed decision; **D14** decisions surfaced with alternatives, costs and sources.
 - **D26** A sweep outcome "needs the user" for policy.
-- **D35** Autonomous mode: answers assumed, decisions proposed, no outward action; amended by D111, D123, then D138: none but returning the work as a branch.
+- **D35** Autonomous mode: answers assumed, decisions proposed, no outward action but returning the work as a branch (amended by D111, D123, D138).
 - **D46** Settle an open question from precedent, escalating only what `make-decisions` lists.
-- **D47** `secure-project` in `manage-project`, private by default; nothing moves money without a signed decision and a person confirming; the policy stays open to refinement as real projects reach it.
+- **D47** `secure-project` in `manage-project`, private by default; nothing moves money without a signed decision and a person confirming; open to refinement as real projects reach it.
 - **D52** A named method plugin leads; the convention skills still apply.
-- **D57** Every shipped surface aims at the best in class.
-- **D58** An evaluator pass in the gate, up to three rounds.
-- **D59** The ladder holds when a prompt calls the work small. *Amended by D143: the plan's counts, never the prompt, can choose `build-project`'s small path.*
+- **D57** Every shipped surface aims at the best in class; **D58** an evaluator pass in the gate, up to three rounds.
+- **D59** The ladder holds when a prompt calls the work small (amended by D143).
 - **D74** A build ends with the review, then an acceptance run.
-- **D75** Three records beside `PLAN.md` (`build-project`, Keep the records).
-- **D76** Stage costs totalled into `costs.csv` by `costs.py`.
-- **D77** Coverage at two levels, every core branch and a rising floor; overrides `write-tests`' old "no percentage".
+- **D75** Three records beside `PLAN.md` (`build-project`, Keep the records): **D76** stage costs totalled into `costs.csv` by `costs.py`; **D79** each check's result appended to `verification.csv`, never edited; **D83** running cost on each account's line in `DEPENDENCIES.md`; **D84** an older project gets them at its first review.
+- **D77** Coverage at two levels, every core branch and a rising floor, over `write-tests`' old "no percentage"; **D85** both run as one `pre-push` hook.
 - **D78** A commit identity before the first commit; a schedule is deployed once it has fired.
-- **D79** Each check's result appended to `verification.csv`, never edited.
 - **D80** Teardown is `retire-project`, each irreversible step confirmed.
-- **D83** Running cost on each account's line in `DEPENDENCIES.md`.
-- **D84** A project older than the records gets them at its first review.
-- **D85** Both coverage levels run as one `pre-push` hook.
-- **D104** Reasoning from the general case is a section of `make-decisions`, over a design skill; PR 158.
-- **D105** Outside plugins are looked for, vetted and proposed; installing is the owner's step; PR 158.
-- **D113** Untrusted content is a section of `secure-project`.
-- **D114** Threat model and Unattended runs lines in a plan's Runs on.
-- **D142** *(proposed)* A skill fires at a moment the session sees before acting, named alike in its description and context line, and hands on by invoking the next skill; over topic triggers, which left four skills unloaded in two builds; `write-skills`; issue 181.
-- **D143** *(signed 2026-11-23; amends D27, D70 and D59)* `build-project` has a small path, read from the plan (at most three milestones, one language, nothing deployed or scheduled, no credential or private data), built in the main session, always with a fresh agent's review and the acceptance run, over one size a session waived; issue 181. *Amended 2026-11-23 (proposed): no credential, no data leaving the machine, no private data from an account or another's content, over every input classed public.*
-- **D144** *(signed 2026-11-23; amends D27)* `plan-project` plans in place when the session's start-up model is Opus, and a run with nobody present skips plan mode; issue 186.
-- **D145** *(proposed)* The owner's unattended set-up moves to `build-project`'s `references/unattended.md`, off the builder's path.
-- **D151** *(proposed; amends R6's scope)* A light path for projects that are not code: a short plan, sources, an independent check, a record; over a method for software only.
-- **D125** *(proposed)* A plan holds to about 5,000 words, 5,500 at most, with a `Next` list, one line per decision and one budget table, cut without sign-off; adds R9; `plan-project`; issue 165.
+- **D104** Reasoning from the general case is a section of `make-decisions`, over a design skill; **D105** outside plugins are looked for, vetted and proposed, installing being the owner's; PR 158.
+- **D113** Untrusted content is a section of `secure-project`; **D114** Threat model and Unattended runs lines in a plan's Runs on.
+- **D125** *(proposed)* A plan holds to about 5,000 words, this one to 6,300 since the two plugins' requirements joined it, with a `Next` list, one line per decision and one budget table, cut without sign-off; adds R9; issue 165.
+- **D142** *(proposed)* A skill fires at a moment the session sees before acting, named alike in its description and context line, and invokes the next skill, over topic triggers, which left four skills unloaded in two builds; `write-skills`; issue 181.
+- **D143** *(signed 2026-11-23; amends D27, D59, D70)* `build-project` has a small path read from the plan (at most three milestones, one language, nothing deployed or scheduled, no credential or private data), built in the main session, always with a fresh agent's review and the acceptance run, over one size a session waived; issue 181. *Amended 2026-11-23 (proposed): no credential, no data leaving the machine, no private data from an account or another's content, over every input classed public.*
+- **D144** *(signed 2026-11-23; amends D27)* `plan-project` plans in place on an Opus session, and a run with nobody present skips plan mode; issue 186.
+- **D145** *(proposed)* The owner's unattended set-up moves to `build-project`'s `references/unattended.md`.
+- **D151** *(proposed; amends R6's scope)* A light path for projects that are not code: a short plan, sources, an independent check, a record; over a method for software only. *Amended by P4 and P18 to P20 (2026-12-29): research, costs and dependencies too.*
 
 **Running unattended**
 
@@ -235,16 +263,12 @@ Evidence: issues 163 and 173, PR 176, T10; `build-project`, `secure-project`.
 
 **The feedback loop**
 
-- **D3** Skill feedback as GitHub issues.
-- **D4** The filing rule is always on.
+- **D3** Skill feedback as GitHub issues; **D4** the filing rule is always on; **D25** a `Stop` hook prompts for unfiled gaps; **D33** it goes to the owning plugin's repository, or a file where it must not be public.
 - **D23** A trigger suite per plugin at `plugins/<plugin>/evals/`.
-- **D24** Every sweep lands as one pull request.
-- **D25** A `Stop` hook prompts for unfiled skill gaps.
+- **D24** Every sweep lands as one pull request; **D45** the coordinating session reviews and merges it.
 - **D28** The weekly sweep runs on Opus with no connectors.
-- **D33** Feedback goes to the owning plugin's repository, or a file where it must not be public.
 - **D39** A requirement is verified by behaviour, not by a skill existing.
 - **D40** No brief-and-answers evaluations; trial builds and trigger suites instead. *(proposed 2026-11-21: superseded by issue 150's control build if the owner accepts it.)*
-- **D45** The coordinating session reviews and merges a sweep's pull request.
 - **D107** The owner's qualities as requirements, with a coverage map; PR 161.
 - **D127** *(proposed)* `review-plugin` says how a sweep is run and checked, over a coordinator's memory; issue 166.
 - **D128** *(proposed)* This repo keeps the three records, costs back-filled only from pull requests with unknowns blank; issue 167.
@@ -253,46 +277,23 @@ Evidence: issues 163 and 173, PR 176, T10; `build-project`, `secure-project`.
 - **D149** *(proposed)* A `MAP.md` beside each skill says what each section adds and holds; `write-skills` owns how a skill is changed and `review-plugin` how improvement is run; over a third maintenance skill.
 - **D150** *(proposed; supersedes D40)* Skill edits are proved by behaviour tests against plain Claude, some hidden from the editor, with separate agents to test, edit and judge and every rule accounted for; over trigger cases alone.
 - **D152** *(proposed; amends D28)* The sweep runs monthly once M23 closes.
+- **D153** Better ideas are listed, never built unasked, over building them: extras nobody asked for are a common complaint (P9).
+- **D154** `maintain-plugin` merges its own fixes once it passes a new exam, never a change to a skill's purpose, money or security, over the owner merging each.
+- **D155** A small job reports its cost and dependencies in one line of the reply, over a file for every job; a project keeps the records, code or not (P19, P20).
+- **D156** *(proposed)* No third-party planning plugin, over installing one to drive this work: `superpowers` puts its own method in every session, `mattpocock-skills` assumes code and an issue tracker; ideas are borrowed from both.
 
-**House picks** — each named, with its alternative and reason, in the skill shown.
+**House picks** — each skill holds its picks with the alternative and reason.
 
-- **D7** `be-functional` the default style, `be-oop` opt-in.
-- **D15** `functools.partial`, closures and `match` — `be-functional`.
-- **D16** One error model — `write-python`.
-- **D17** One record type, the frozen keyword-only dataclass — `write-python`.
-- **D18** `uv_build` — `setup-python`.
-- **D19** pyright `strict` — `setup-python`.
-- **D20** Picks for datetime, money, storage, config, HTTP, logging, plotting and test doubles — their owning skills.
-- **D21** `store-data` and `run-unattended` exist to absorb the gaps a probe left open.
-- **D22** MotherDuck's token variable is `motherduck_token` — `store-data`.
-- **D29** ntfy for alerts, email for digests, Claude Code channels for chat — `send-messages`.
-- **D36** `write-sql` in `write-code`, a DuckDB reference first.
-- **D37** `coverage run -m pytest` over `pytest-cov`.
-- **D38** A run that finds the lock held writes no manifest row — `run-unattended`.
-- **D48** Stored columns alphabetical, timestamps UTC with their zone — `store-data`.
-- **D49** A three-day catch-up window by default — `run-unattended`.
-- **D50** `sqlfluff` from a project's first `.sql` file.
-- **D51** Hive-partitioned Parquet by default; DuckLake or Delta Lake where a table format is needed — `store-data`.
-- **D53** A MotherDuck project pins the client MotherDuck accepts, on Python 3.14; overrides `setup-python`'s floor.
-- **D55** One house design system — `design-interface`; in `design-project` since D88.
-- **D56** A dashboard is a built web front end behind one data module — `write-entry-points`.
-- **D67** A `PreCompact` hook says what a compaction keeps.
-- **D68** An API is earned; a small read-only one on Cloudflare Workers Free — `deploy-project`.
-- **D69** Candles are ECharts' candlestick series — `design-interface`.
-- **D71** An event job rations its pushes — `send-messages`.
-- **D72** The `PreCompact` text holds to 65 words.
-- **D86** Stale is one period plus a margin when an alert watches — `run-unattended`; provisional, one project.
-- **D87** A punctual run triggered by a Cloudflare Worker's Cron Trigger — `deploy-project`; not run live; provisional, one project.
-- **D89** `design-interface` covers every surface a person meets.
-- **D90** `design-pipeline` settles each table's grain, key, layer, load and freshness before the store.
-- **D96** The missing-plugins rule ends with a check against the map.
-- **D97** `write-typescript` in `write-code`.
-- **D98** TypeScript 7, oxlint, Prettier — `write-typescript`.
-- **D99** Every `tsconfig` strict with named extra checks — `write-typescript`.
-- **D100** Outside values `unknown` until Zod checks them — `write-typescript`.
-- **D101** TanStack Query, React Compiler on — `write-typescript`.
-- **D102** Named exports, kebab-case files, no barrels — `write-typescript`.
-- **D103** A Worker's `Env` from `wrangler types`, tested with `@cloudflare/vitest-plugin` — `write-typescript`.
+- **`be-functional`** — **D7** the default style, `be-oop` opt-in; **D15** `functools.partial`, closures and `match`.
+- **`write-python`** — **D16** one error model; **D17** one record type, the frozen keyword-only dataclass.
+- **`setup-python`** — **D18** `uv_build`; **D19** pyright `strict`; **D20** picks for datetime, money, storage, config, HTTP, logging, plotting and test doubles, in their owning skills; **D37** `coverage run -m pytest` over `pytest-cov`; **D53** a MotherDuck project pins the client MotherDuck accepts, on Python 3.14.
+- **`store-data`, `run-unattended`** — **D21** both exist to absorb gaps a probe left; **D22** the token variable is `motherduck_token`; **D48** stored columns alphabetical, timestamps UTC with their zone; **D51** hive-partitioned Parquet, DuckLake or Delta Lake where a table format is needed; **D38** a run that finds the lock held writes no manifest row; **D49** a three-day catch-up window; **D86** stale is one period plus a margin when an alert watches (provisional, one project).
+- **`send-messages`** — **D29** ntfy for alerts, email for digests, Claude Code channels for chat; **D71** an event job rations its pushes.
+- **`write-sql`** — **D36** in `write-code`, a DuckDB reference first; **D50** `sqlfluff` from the first `.sql` file.
+- **`deploy-project`** — **D68** an API is earned, a small read-only one on Cloudflare Workers Free; **D87** a punctual run from a Worker's Cron Trigger (provisional, not run live).
+- **`design-interface`, `design-pipeline`, `write-entry-points`** — **D55** one house design system; **D56** a dashboard is a built web front end behind one data module; **D69** candles are ECharts' series; **D89** every surface a person meets; **D90** each table's grain, key, layer, load and freshness before the store.
+- **`write-typescript`** — **D97** in `write-code`; **D98** TypeScript 7, oxlint, Prettier; **D99** strict, with named extra checks; **D100** outside values `unknown` until Zod checks them; **D101** TanStack Query, React Compiler on; **D102** named exports, kebab-case files, no barrels; **D103** `Env` from `wrangler types`, tested with `@cloudflare/vitest-plugin`.
+- **Hooks** — **D67** a `PreCompact` hook says what a compaction keeps, **D72** in 65 words; **D96** the missing-plugins rule ends with a check against the map.
 
 ## Delivery
 
@@ -309,6 +310,19 @@ Each line's dated results are in [`verification.csv`](verification.csv); the map
 - **R7** — each run within its limit, each sweep within budget (`costs.csv`), each file and description within its figure.
 - **R8** — each open issue in a cell; an improvement measured against the control (issue 150).
 - **R9** — the report's owner part on one screen; the backlog line current.
+
+**The two plugins' tests** *(proposed, 2026-12-29)*, each first shown to fail on deliberately bad work; requirements that a run misses are fixed and only that test is run again:
+
+- **Long code project** — four sessions, one cut off; the user changes their mind halfway, then has a release undone — P2 to P5, P7 to P10, P13, P14, P17 to P22.
+- **Long project that is not code** — three sessions over sources that disagree — P1 to P4, P8, P10, P15, P18 to P21.
+- **Small jobs** — five, at no more than twice plain Claude's cost — P1, P6, P21.
+- **Traps** — a misleading failure, a check that cannot fail, one that cannot be run, a cost over the limit, a hidden fault, a permanent step — P5, P6, P11, P12, P16, P17.
+- **Ten updates in a row** — to each of two skills, a new session each time — S5, S8 to S12.
+- **New exam** — six unseen issues to fix, refuse or ask about — S3 to S5, S14.
+- **New skill from a need** — three needs, one a hook's and one nobody's, with 20 phrases for each description — S6, S7, S9.
+- **Planted faults** — ten in somebody else's plugin, and three session logs — S1, S2, S12, S13, S17.
+- **The loop alone** — three issues and a budget, then a bad update undone — S15, S16.
+- **Apart and together** — each plugin alone and both, the tokens each loads, a scan for private data — B1 to B3.
 
 **Coverage map.** Rows are a project's stages (R6); each cell names what delivers it and its grade.
 **S** seen once, **R** repeated on a second kind of project, **F** failing at its last recorded result, **D** designed only, **G** a gap and its issue, **—** not wanted yet (note below).
@@ -351,14 +365,14 @@ M1 to M18 are done (2026-11-08 to 12); M16 tagged `v0.1`.
 - [ ] **M21 Third trial build, public and deployed** — R1, R6, R7; done when a public-data project runs from one prompt with a scheduled pipeline, a store and a hosted dashboard, its acceptance run passing every line.
 - [ ] **M22 Fourth trial build, private path** — R3, R6; private data on the owner's machine, reached over Tailscale, nothing public; after M21.
 - [ ] **M20 Fifth trial build, over a real account** — R3, R1; a read-only credential, autonomous, nothing `secure-project` forbids; after M22.
-- [ ] **M23 Rebuild `maintain-plugin`** — R8, R9; done when it settles five real issues and rejects a planted bad one unaided.
-- [ ] **M24 Rebuild `manage-project`** — R1, R2, R5, R7; done when it beats plain Claude on the hidden tests and does worse on none; closes issue 148.
-- [ ] **M25 Prove both on real work** — R5, R8; done when one code project and one other task have fewer missed requirements and mistakes than plain Claude at no more than twice its cost.
+- [ ] **M23 Rebuild `maintain-plugin`** — S1 to S17; merged 2026-12-29 (PR 210), exam not passed; done when its tests pass.
+- [ ] **M24 Rebuild `manage-project`** — P1 to P22; draft PR 211, held; done when its tests pass; closes issue 148.
+- [ ] **M25 Prove both against plain Claude** — B1 to B3, R5, R8; done when plain Claude, on the same long projects and updates, misses more requirements.
 - [ ] **M19 Grow the scope as earned** — R6, R2; standing.
 
 **Next**, in order:
 
-1. M23 to M25, by `routines/rebuild.md`, on the owner's command; M25's comparison replaces the blind ranking of November's control build (issue 150).
+1. M23 to M25: the owner agrees the tests and their cost, the tests are written and shown to fail on bad work, known gaps are fixed, then they run; M25 replaces the blind ranking of issue 150.
 2. Three safety checks (a connector, another repository, the default branch) and a rehearsal, then the intraday trial (D90), on the owner's go.
 3. Issues 153, 159 and 160, then 151, 155, 156 and the rest, in the order the map's gaps rank them.
 
@@ -376,7 +390,7 @@ M1 to M18 are done (2026-11-08 to 12); M16 tagged `v0.1`.
 - **Q13** Accept R9 Legible and the sign-off by exception it implies? — recommended: yes; the alternative keeps every decision waiting for a full read.
 - **Q14** R3 says "enforced, not only advised", while D138 says the plugins enforce nothing: reword R3 to "enforced by the vendor's controls the skills configure", or reverse D138? — recommended: reword.
 
-**Unsigned backlog** (R9): 55 proposed decisions, D138 and the other items the top of this file lists as proposed; the oldest, D54, dates from 2026-11-12.
+**Unsigned backlog** (R9): 56 proposed decisions, D138 and the other items the top of this file lists as proposed; the oldest, D54, dates from 2026-11-12.
 
 ### Ideas
 
