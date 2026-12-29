@@ -91,3 +91,4 @@ agents,cache_read,cache_write,dollars,effort,input,model,output,session,source,s
 1,1782942,162431,1.67,xhigh,34,claude-opus-5-6,24942,e52c6353-144a-462c-9b0f-e4ffc0cf810a,costs.py on the agent's transcript,"rebuild step 4: reviewer, maintain-plugin, two rounds",2026-12-29,8.6
 1,1372125,290353,2.45,xhigh,28,claude-opus-5-6,36008,e52c6353-144a-462c-9b0f-e4ffc0cf810a,costs.py on the agent's transcript,"rebuild step 4: rule keeper, maintain-plugin old against new, two rounds",2026-12-29,13.8
 ,,,1.04,,,claude-opus-5-6,,e52c6353-144a-462c-9b0f-e4ffc0cf810a,claude plugin eval's totals,rebuild step 4: maintain-plugin's hidden test,2026-12-29,
+1,175331,72554,0.44,xhigh,8,claude-opus-5-6,2251,e52c6353-144a-462c-9b0f-e4ffc0cf810a,costs.py on the agent's transcript,"rebuild step 4: exam grader, cut off by the usage limit before a verdict",2026-12-29,0.7
