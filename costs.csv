@@ -107,3 +107,4 @@ agents,cache_read,cache_write,dollars,effort,input,model,output,session,source,s
 18,,,3.83,,,claude-opus-5-6,,f8546d5d-e87d-415d-b61f-2d93a916f2e8,claude plugin eval's totals,rebuild step 5: plain runs while writing the new tests,2026-12-29,
 1,2132393,151977,2.20,xhigh,38,claude-opus-5-6,50763,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 5: editor, make-decisions and write-markdown",2026-12-29,6.7
 1,2407523,163936,2.36,xhigh,40,claude-opus-5-6,53067,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 5: editor, review-project, use-git and retire-project",2026-12-29,6.9
+1,2120538,183431,2.40,xhigh,34,claude-opus-5-6,53160,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 5: editor, build-project",2026-12-29,7.5
