@@ -21,7 +21,7 @@ Three mistakes account for most weak reviews: reading code instead of running it
 
 ## Get a cold read
 
-**Before anything is sent, served or called finished, and so before the reply that hands it over, have a new `reviewer` agent read it**, code or not, whoever asked for it and however small; fresh readers found 17 bugs in one build whose tests passed.
+**Before anything is sent, served or called finished, and so before the reply that hands it over, have a new `manage-project:reviewer` agent read it**, code or not, whoever asked for it and however small; fresh readers found 17 bugs in one build whose tests passed.
 
 - **Give it the finished work, the plan or the request in the user's words, and the sources**, never your conclusions; an agent handed your findings tends to confirm them.
 - **Scale it to the work**: minutes for a one-page letter, the checks below for a project.
@@ -33,7 +33,7 @@ Three mistakes account for most weak reviews: reading code instead of running it
 ## Set the standard
 
 **Hand a project's checks, from here to Check documentation and safety, to a `reviewer` agent** (`choose-model`, Hold a stage on its model), with the repository, the plan and this file's path.
-It changes nothing and starts no agent, so the session that called it runs `/code-review`, the security review and the second reader, writes what a check changes (an untick, a record's row), and makes the fixes or hands them on, saying whether the run is autonomous.
+It changes nothing and starts no agent, so the session that called it runs `/code-review`, the security review and the second reader, writes what a check changes (an untick, a record's row), and sees to the fixes (Fix).
 
 Judge against the plan and the skills, never taste.
 
@@ -63,7 +63,7 @@ Without a budget, time the real surface and flag only what is slow at its real i
 ## Check the tests
 
 - **Measure branch coverage** with the toolchain's own command (`setup-python`, Libraries), check the report shows the package's import lines as run before trusting its number, and hold it to `write-tests`' two levels (Coverage and speed).
-- **Read *which* branches are uncovered**; a high percentage over tests that assert nothing is a finding, not a pass.
+- **Read *which* branches are uncovered**; a high percentage over tests that assert nothing is a finding.
 - **Hold the suite to `write-tests`** — above all that each fixture can exhibit the failure its test looks for, and every overridden library default is pinned by its effect.
 
 ## Check against the skills
@@ -96,7 +96,7 @@ For a letter or a page, two lines of the reply will do: what was found and chang
 
 ## Fix
 
-Fix the defects without waiting, in ranked order, and settle each judgement call that has a precedent or is small, recording it as `make-decisions` says.
+Fix the defects yourself, or on a full-path build through a new `builder` (`build-project`), without waiting, in ranked order, and settle each judgement call that has a precedent or is small, recording it as `make-decisions` says.
 A challenge, a change to a requirement or decision in `PLAN.md`, and a call `make-decisions` escalates wait for the user's reply to the report.
 
 - **A bug gets a regression test** that fails before the fix and passes after.

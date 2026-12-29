@@ -87,6 +87,7 @@ Records: [`DEPENDENCIES.md`](DEPENDENCIES.md), [`costs.csv`](costs.csv), [`verif
 - **R1** — <the test that proves it, by name, or a real run with an expected count>.
 - **R2** — <a timed run on full-size input, within its budget>.
 - **R3** — <for an endpoint, a request and its expected body; for a screen, the output it renders and a check that it renders it>.
+- **R4** — <for a figure worked out by a rule, the source outside the project it is held against, such as the publisher's worked example or table, and the case compared; the build adds how it came out>.
 - **Way back** — <the last good version put back after a deploy, and a restore run from a backup, each with what shows that it worked>.
 - **Acceptance** — <what no single line shows: the project installed from a fresh clone as the README says, the suite at `write-tests`' coverage levels, and the real path run end to end on the finished project>.
 - **Challenge** — <the date, what `plan-checker` found and the IDs that answer it; or why it was skipped>.

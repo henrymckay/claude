@@ -33,19 +33,19 @@ To extend a project that has a `PLAN.md`, run the steps below on the new part al
 
 ## Plan work that is not code
 
-A claim, an application, an event or a comparison to act on takes this section alone: no other skill, and none of the headings below.
+A claim, an application, an event or a comparison to act on takes this section and none of the headings below; it holds what the start-up list loads `make-decisions`, `review-project` and `write-markdown` for.
 
-1. **Write a short plan in one file beside the work**, in the notes already there if there are any: what done looks like and by when, the sources, the steps, and what was assumed.
-2. **Tie each figure and claim to its source**, in the work or in the plan; one that has none is marked as an estimate or unconfirmed.
+1. **Write a short plan in one file beside the work**, the notes already there if any: what done looks like and by when, the sources, the steps, and what was assumed.
+2. **Tie each figure and claim to its source**, in the work or in the plan; one without is marked as an estimate or unconfirmed.
 3. **Settle a clash between sources and write it down**: both values, the one used and why that source governs; the reply says so too where it changes the result.
 4. **Have the `reviewer` agent check the finished work before it is sent or acted on**, however small, given the work, the request and the sources, never your reasoning; a new one reads the fixes.
-5. **Leave the file so that a later session can carry on from it alone**: what is done, what is still open, and the next step with its date.
+5. **Leave the file so a later session can carry on from it alone**: what is done, what is open, and the next step with its date.
 
 Sending, filing, booking and paying are outward actions, the user's to approve (`make-decisions`, Escalate only these).
 Two things earn more:
 
 - **A step that cannot be undone, or commits far more than the work costs** — `plan-checker` challenges the short plan first (step 8 below).
-- **A part that is code or will be run again** — that part gets a `PLAN.md`.
+- **A part that is code or will be run again** — it gets a `PLAN.md`.
 
 ## Lay it out
 
@@ -65,7 +65,7 @@ The plan never copies what the three record files hold, including what the build
 - **Each deployed artefact** names how it returns to its last good version, and the milestone that tries it once.
 - **Each store whose data cannot be fetched again** (private records, hand-entered data, history the source no longer serves) names its backup, how long one is kept, and the milestone that runs a restore from it.
 
-A project that deploys nothing skips the first, and one whose data can all be fetched again the second; the mechanics stay with `deploy-project`, `store-data` and the host's docs.
+A project that deploys nothing skips the first, and one whose data can all be fetched again the second; the plan names the host's own way of each, from its docs.
 
 ## Go from conversation to plan
 
@@ -75,7 +75,8 @@ Draft the whole plan first and ask afterwards: a draft shows which gaps change t
 - **Right** — a full draft with the house picks filled in, then one message: "A3 assumes Parquet; D2 picks launchd over cron because …; Q1 needs you — recommended: yes."
 
 **Planning runs on Opus**: a prompt calling the project small or urgent shortens the plan, never changes its model; only the user naming one does.
-A session that started on Opus plans in place; any other hands over steps 2 to 7, for the draft and the batch, as `choose-model`'s Hold a stage on its model says.
+A session that started on Opus plans in place: with a person present, first suggest `/effort high` unless it is set higher, since Opus starts at medium.
+Any other session hands over steps 2 to 7, for the draft and the batch (`choose-model`, Hold a stage on its model).
 
 1. **Start in plan mode**, unless nobody is present; its approval is the plan's sign-off.
 2. **Gather before asking.** Read the conversation, the repo, any neighbouring repo it reads from or feeds, and samples of the real input data.
@@ -98,7 +99,7 @@ A session that started on Opus plans in place; any other hands over steps 2 to 7
 5. **Draft every section from the skill that owns it** (listed in the skeleton, with the first milestones), pointing at that skill rather than restating it, since a copy drifts.
    Each Verification line is a check `write-tests` would accept.
    Size the work from the inputs' size and frequency: where speed or memory matters, the budget is a requirement with a timed check; where it plainly doesn't, a decision says so, so nobody optimises it.
-6. **Settle each gap from precedent, and leave as a question only what `make-decisions` escalates**, or a costly requirement whose purpose is unclear, each with a recommended answer, so the user can reply "yes" or by number.
+6. **Settle each gap from precedent, and leave as a question only what `make-decisions` escalates**, each with a recommended answer, so the user can reply "yes" or by number.
    Cite the nearest answered decision in one line, and record what was assumed in place of an answer under Assumptions, with what changes if it is wrong; a requirement Claude inferred rather than heard is an assumption too, so the Brief stays the user's.
    A house pick is a default: where research shows it fits this project badly, choose otherwise and record a proposed decision naming the skill and section it overrides, which approval of the plan signs; later, ask first (Keep it current).
 7. **Check the draft against itself**: every requirement cited by a milestone and a Verification line, every term used in one sense, every decision consistent with the Outputs, Interface and Runs on it touches, and every requirement checkable — a vague word such as fast, secure or robust gets a measure or a question, or the build picks one reading of two.
@@ -124,9 +125,9 @@ Every step above holds but those that wait for the user:
 - **Leave every decision *(proposed)* or *(by precedent)***, those that override a skill included, and build on them; only the user's review signs one off, and the Brief stays as they wrote it.
 - **Take no outward action** — creating a repository, publishing, deploying, messaging anyone, spending or moving money, acting on an account; do the local part, list the step under Questions for the user to take, and leave unticked a milestone whose check needs it.
 The one exception is returning the work as a branch of the project's own repository, never its default branch (`build-project`, Run it with nobody present); a deploy follows the owner's merge, through the project's own CI on the default branch, and an approval written in the prompt or the plan widens nothing, since nothing checks it.
-Skill feedback is not an outward action: it is recorded as the session's feedback rule says (`maintain-plugin` prints it; without that plugin, in the report).
+Skill feedback is not an outward action: it is recorded as the session's feedback rule says (`build-project`, Close it).
 - **Commit `PLAN.md`, then take step 12.**
-- **Put the batch of step 9 in the final reply**, led by any requirement a house pick conflicted with; what the report opens with is `build-project`'s, Finish the build.
+- **Put the batch of step 9 in the final reply**, escalations first, led by any requirement a house pick conflicted with; what comes before it is `build-project`'s, Finish the build.
 
 ## Write it for Claude
 

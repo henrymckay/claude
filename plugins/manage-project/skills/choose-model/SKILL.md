@@ -24,7 +24,7 @@ Three mistakes waste most: every stage on the largest model, a plan or a review 
 
 | Any other stage | Model | Effort | Why |
 |---|---|---|---|
-| Planning, editing skills, ruling on a challenge | `opus` (`fable` for the hardest design) | high | One wrong call is rebuilt across every milestone; the cost is paid once |
+| Planning, ruling on a challenge | `opus` (`fable` for the hardest design) | high | One wrong call is rebuilt across every milestone; the cost is paid once |
 | Cold reads, gap probes, stand-alone web research | `sonnet` | medium | Many run, each returning conclusions; a plan's own research stays with the planning, which it shapes |
 | Trigger tests | the building model, `sonnet` | medium | A skill that fires for a stronger model can stay silent there |
 | Graders and hooks | `haiku` | low | A yes/no over a short text, run every turn or case |
@@ -34,7 +34,7 @@ A stage earns one rung up, through the Agent tool's `model`, by failing its gate
 ## Set the model from inside Claude
 
 - **A subagent runs on the first set** of the Agent tool's `model` (`sonnet`, `opus`, `haiku`, `fable`), its agent's file, `CLAUDE_CODE_SUBAGENT_MODEL` and the session's model; its effort is the tool's, then its file's, with `CLAUDE_CODE_EFFORT_LEVEL` above both (docs, sub-agents, 2026-12-29).
-- **A skill's frontmatter sets the turn's effort, not its model**: a `model` there changed only what the session was *told*, headless and interactive, while its default served every message (2.1.322).
+- **A skill's frontmatter sets the turn's effort, not its model**: the docs have a `model` there hold only for a turn the user starts with `/<skill>`, not one where Claude loads it (docs, skills, 2026-12-29), and in measured runs, headless and interactive, it changed only what the session was *told*, while its default served every message (2.1.322).
 A forking skill (`context: fork`) applies both, to a subagent that sees none of the conversation.
 - **That effort outranks the Agent tool's for the rest of the turn**, inside a subagent too: a review started at `high` that loaded `build-project`, then set to `medium`, ran 157 of its 184 responses at `medium` (2.1.325).
 So a skill names an effort only to raise it, and even `high` lowers a session set above it; a role's effort goes in its agent's file, a lower rung in the Agent tool's `effort`.
@@ -45,9 +45,8 @@ So a skill names an effort only to raise it, and even `high` lowers a session se
 
 A session cannot tell which model serves it, so never trust the reported model, a skill's frontmatter or the user's `/model` to hold a stage: hand it to a subagent, unless it is small.
 
-**Small work stays in the session**: handing over a small build cost four times plain Claude for the same result (2026-12).
-So the short plan for a fix or a small change (`plan-project`, When to plan) and a build on `build-project`'s small path stay, as does any plan where the session's start-up model is already Opus.
-Judge size from the plan's counts, never the prompt's word: sessions told "this should take minutes" otherwise planned on Sonnet.
+**Small work stays in the session**, since handing it over costs more for the same result: the short plan for a fix or a small change (`plan-project`, When to plan) and a build on `build-project`'s small path (Pick the path).
+So does the plan of a session that started on Opus (`plan-project`, Go from conversation to plan).
 A review never stays, since its worth is a fresh reader.
 
 **Everything else is handed over**, the main session keeping only the questions, the sign-off, a stop and the report, so its model is paid for a few messages:
@@ -60,7 +59,7 @@ For a stage without one, set both from the ladder; where preset agents cannot be
 An interactive session cannot wait while fork mode is on, the default (`CLAUDE_CODE_FORK_SUBAGENT=0` turns it off): report, tick and build nothing on the stage until its notification arrives.
 - **Brief it with** the repo, the unit of work, the stage's skill by name and the user's words verbatim, since it sees none of the conversation; tell a general subagent to do the work itself, or it hands the stage on again.
 - **Start every agent from the main session** — an evaluator, a cold read, research fanned out, `/code-review` or another command that starts reviewers: Claude Code allows three layers of subagents by default, but a cloud session sets `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=1`, which withholds the Agent tool from them all (docs, sub-agents; seen 2026-11-23).
-The brief says to return before those steps; the main session runs them, has a subagent fix what they find, and only then is the stage done.
+The brief says to return before those steps; the main session runs them and sees what they find fixed (`build-project`, Hand each milestone to a subagent; `review-project`, Fix), and only then is the stage done.
 - **Check what comes back against the repo** — the suite, the commits, the plan's headings — before relaying it or handing over more; a failed gate is reported in the same register as a passed one.
 
 ## Spend tokens well within a stage

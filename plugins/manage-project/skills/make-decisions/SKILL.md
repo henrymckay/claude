@@ -1,21 +1,20 @@
 ---
 name: make-decisions
 description: >-
-  How Claude settles a question no skill or plan decision answers: by
-  precedent, written in the plan at once, asking only about what is
-  irreversible, outward-facing, costly, security-touching, a change to the
-  brief or design without precedent. Load it before asking the user a
-  question, choosing between sources that disagree, recording an assumption,
-  proposing a decision or judging how general to build — even if the user
-  says "decide it yourself", "stop asking me" or "what would we normally
-  do".
+  How to settle a question no skill or plan answers: by precedent, written in
+  the plan at once, asking only about what is irreversible, outward-facing,
+  costly or security-touching, any change to the brief and a design choice
+  without precedent. Load it before asking the user a question, choosing
+  between sources that disagree, recording an assumption, proposing a decision
+  or judging how general to build — even if the user says "decide it
+  yourself", "stop asking me" or "what would we normally do".
 ---
 
 # Make decisions
 
 How to settle a question the skills and the plan leave open, so the user reads only the calls that need them and the next session finds the rest.
 It fills `plan-project`'s Decisions, Assumptions and Questions wherever a skill would ask, assume or propose; `review-plugin` makes a decision that recurs a skill's default.
-Three mistakes account for most of what goes wrong: telling a call only in the reply; asking what an earlier answer settles or one edit would undo, so the batch outgrows its reader; and deciding by taste, no precedent named, so nobody can check the call.
+Three mistakes account for most failures: telling a call only in the reply; asking what an earlier answer settles or one edit would undo, so the batch outgrows its reader; and deciding by taste, no precedent named, so nobody can check the call.
 
 **In an existing project, ask first.** Where a repo already has its own way of recording decisions, such as an architecture decision log, check with the user whether to keep it or apply this skill, and prefer this skill unless they choose to keep theirs.
 No call waits for that answer: it goes in the file the work came from.
@@ -23,7 +22,7 @@ No call waits for that answer: it goes in the file the work came from.
 ## Escalate only these
 
 **A call that is cheap to undo is Claude's own**: one edit, with a re-run where there is code, reverses it, and nothing has been sent, spent or deleted on it.
-How to treat a blank, a duplicate or two sources that disagree is usually one: make it even with no precedent, and even where it changes the figure.
+How to treat a blank, a duplicate or two sources that disagree is usually one: make it even with no precedent, or where it changes the figure.
 
 The user decides, however cheap to undo:
 
@@ -32,12 +31,12 @@ The user decides, however cheap to undo:
 - **Costly** — money, a paid tier, or work that would take longer to undo than the milestone took to build.
 - **Security** — a data class looser than private, a credential for an account with money in it beyond read-only, private data sent to an outside service (`secure-project`).
 - **A change to the Brief** — the user's alone; a requirement a house pick would weaken is one, and is built as stated.
-- **A costly requirement whose purpose is unclear** — ask what it is for and name its cost; the user may drop it.
+- **A costly requirement whose purpose is unclear** — before building around it, ask what it is for and name its cost; the user may drop it.
 - **An override of a skill once the plan is approved** — while planning, propose it, since the approval signs it.
-- **A choice that shapes the design, with no precedent or with precedents that disagree** — a key, an interface or a layer that later work builds on; on anything smaller, pick one.
+- **A choice that shapes the design, with no precedent or with precedents that disagree** — a key, interface or layer that later work builds on; on anything smaller, pick one.
 
-Each escalation goes into the batch as a question with a recommended answer; in autonomous mode it becomes an assumption on that answer, as `plan-project` says, and leads the final reply, except a security escalation, which takes the more private answer and waits (`secure-project`).
-What another skill keeps for the user's own yes waits too: an outward action, a deletion or a rewrite (`retire-project`, Ask before each step; `use-git`, Push), a skill report (`review-plugin`).
+Each escalation goes into the batch as a question with a recommended answer; in autonomous mode it becomes an assumption on that answer and leads the final report's batch (`build-project`, Finish the build), except a security escalation, which takes the more private answer and waits (`secure-project`).
+What needs the user's yes in another skill waits too: an outward action, a deletion or a rewrite (`retire-project`, Ask before each step; `use-git`, Push), a change to a skill (`review-plugin`), though a skill report never does (`plan-project`, Plan with no user present).
 
 ## Find the precedent
 

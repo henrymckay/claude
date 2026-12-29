@@ -1,6 +1,7 @@
 # Evaluate the running surface
 
-How `SKILL.md`'s Evaluate the running surface is done: the brief the `evaluator` agent gets, the screenshots it takes, and what it hands back.
+How `SKILL.md`'s Evaluate the running surface is done: the brief the `evaluator` agent gets, and how it takes screenshots, measures and judges.
+What it returns and may not do are in `agents/evaluator.md`.
 The criteria themselves are `design-interface`'s, Look at it running for a screen and the Judge it list of the surface's reference for a message, a command line, an API, a README or a report.
 
 ## Brief the evaluator
@@ -11,8 +12,6 @@ Give it only what a stranger opening the product would have plus the standard, n
 - **What it is and where it is used**, in one line from the plan's Goal or, with no plan, the user's request, and the screen list or interface from the plan's Interface.
 - **How to reach it** — the launch command and its port, the file to open, or the command to run — where the screenshots go (`evaluation/round-<n>/` in the project, git-ignored), and the script below, saved as `evaluation/shoot.py`.
 - **The criteria**, pasted in, since the evaluator may not have `design-interface` loaded.
-- **What to return**: one line per criterion, `pass` or `fail`, with its evidence — the screenshot file, the command and what it printed, the measured time — and for each fail the smallest change that would pass it; nothing else.
-- **What it may not do**: edit the project, take any outward action, or stop the server it did not start.
 
 ## Screenshot a screen
 

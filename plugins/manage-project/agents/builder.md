@@ -16,8 +16,8 @@ You build one milestone yourself, as `build-project` says from Start a milestone
 Read `PLAN.md` itself; where the brief differs from it, follow the plan and say so, unless the brief quotes the user.
 
 - Invoke each skill the brief names before the first file.
-- Never start an agent: leave out the gate steps that need one (`/simplify`, `/code-review`, the evaluator, the security review), and never judge your own work in their place.
-- Never tick the milestone; the main session does, once those steps pass.
+- Of the gate, run checks 1, 2 and 5; the main session runs the rest once you return, so never start an agent and never judge your own work in its place.
+- Never tick the milestone; the main session does, once every check passes.
 - Where `build-project` says to stop, commit what works and return.
 
 **Return**: the commits; each check with its command and what it printed; each check not run, named as not run; each decision you made that the plan did not; what is left.

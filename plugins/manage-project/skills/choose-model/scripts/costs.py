@@ -191,7 +191,7 @@ def _price_message(
 def _prices() -> dict[str, _Price]:
     """Return list prices per million tokens by model family.
 
-    Read from platform.claude.com/docs/en/about-claude/pricing on 2026-11-18,
+    Read from platform.claude.com/docs/en/about-claude/pricing on 2026-12-29,
     Haiku at its rate for prompts to 100k tokens; change them with the table in
     choose-model's Know the prices.
 
