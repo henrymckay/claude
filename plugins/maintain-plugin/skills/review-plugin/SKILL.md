@@ -118,7 +118,7 @@ Leave the issue open with a recommended answer, and never decide it unattended; 
 A sweep runs monthly, or when asked: the open issues, the inventory, every Check section below and `review-project`'s own checks, the outside review, then the pull request.
 **Run every check in every sweep, whatever the brief names**: one briefed as "settle these issues" that stops there leaves the drift no issue reported, such as a README still describing a removed folder.
 
-- **Take an issue only while what is left of the plan's budget would still cover every check below, the review and the pull request**; one settled in full costs an estimated $6 to $10, and the rest wait for the next sweep.
+- **Take an issue only while the plan's remaining budget still covers every check below, the review and the pull request**; one settled in full costs an estimated $6 to $10, and the rest wait for the next sweep.
 Over budget, take no new issue, but finish the checks and the re-run, and report why; the outside review has its own figure.
 - **Hold the checks on Opus** (`choose-model`, Hold a stage on its model), in a subagent briefed as the sweep's own that returns findings for the editors.
 - **Brief the cold read** (`review-project`, Get a cold read), on `sonnet` and spawned by the coordinating session, with `write-skills` and `write-markdown` as the standard, asking for duplicates, contradictions, dead pointers and description gaps.
