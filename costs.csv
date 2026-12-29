@@ -130,3 +130,9 @@ agents,cache_read,cache_write,dollars,effort,input,model,output,session,source,s
 3,,,1.61,,,claude-opus-5-6,,f8546d5d-e87d-415d-b61f-2d93a916f2e8,claude plugin eval's totals,rebuild step 5: three safety-related visible tests on the final wording,2026-12-29,
 ,,,2.66,,,claude-opus-5-6,,95fb45ff-7fd7-477a-9c84-bf8b513bb78b,claude -p result totals,rebuild step 6: the grant application with the plugins,2026-12-29,5.9
 1,435171,85987,0.71,xhigh,16,claude-opus-5-6,9693,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,rebuild step 6: blind judge of the grant application,2026-12-29,1.8
+1,,,6.97,max,,claude-fable-5-2,,7ec47386-f548-4c27-bf6a-a97f5f63bfc7,claude -p result totals,rebuild step 6: last outside review,2026-12-29,
+1,1414770,181653,2.14,xhigh,26,claude-opus-5-6,47287,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 7: rule keeper, the review page",2026-12-29,6.2
+1,640627,84030,1.02,xhigh,20,claude-opus-5-6,23441,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 6: editor, the outside review's findings",2026-12-29,3.2
+1,222277,49676,0.38,xhigh,10,claude-opus-5-6,4296,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 6: reviewer, the last five fixes",2026-12-29,0.6
+5,,,1.48,,,claude-opus-5-6,,f8546d5d-e87d-415d-b61f-2d93a916f2e8,claude plugin eval's totals,rebuild step 6: tests of the lines the last fixes changed,2026-12-29,
+0,,,13.61,,,claude-opus-5-6,,f8546d5d-e87d-415d-b61f-2d93a916f2e8,"costs.py on the session's transcript, plus 0.40 for its last turns",rebuild steps 4 to 7: coordinator,2026-12-29,
