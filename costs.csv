@@ -81,3 +81,25 @@ agents,cache_read,cache_write,dollars,effort,input,model,output,session,source,s
 0,7745445,233340,4.48,xhigh,90,claude-opus-5-6,53401,e52c6353-144a-462c-9b0f-e4ffc0cf810a,costs.py on the session's transcript up to the close of step 2,rebuild steps 1 and 2: coordinator,2026-12-29,76.0
 ,,,5.86,,,claude-opus-5-6,,e52c6353-144a-462c-9b0f-e4ffc0cf810a,claude plugin eval's totals,"rebuild step 3: plain Claude on every test, two rounds",2026-12-29,
 ,,,19.66,,,claude-opus-5-6,,e52c6353-144a-462c-9b0f-e4ffc0cf810a,claude plugin eval's totals,"rebuild step 3: today's plugins on every test and the exam, two rounds",2026-12-29,
+1,2383868,217036,2.61,xhigh,32,claude-opus-5-6,52494,e52c6353-144a-462c-9b0f-e4ffc0cf810a,costs.py on the agent's transcript,rebuild step 4: maps of the nine manage-project skills,2026-12-29,6.9
+1,2556796,192863,2.39,xhigh,42,claude-opus-5-6,45858,e52c6353-144a-462c-9b0f-e4ffc0cf810a,costs.py on the agent's transcript,"rebuild step 4: test writer, exam and hidden tests reworked",2026-12-29,10.0
+,,,7.26,,,claude-opus-5-6,,e52c6353-144a-462c-9b0f-e4ffc0cf810a,"claude plugin eval's totals, as the test writer reported",rebuild step 4: runs while reworking the exam and a hidden test,2026-12-29,
+,,,0.18,,,claude-opus-5-6,,e52c6353-144a-462c-9b0f-e4ffc0cf810a,claude plugin eval's totals,rebuild steps 4 and 5: probes of a plugin's preset agents,2026-12-29,
+,,,3.34,,,claude-opus-5-6,,e52c6353-144a-462c-9b0f-e4ffc0cf810a,claude plugin eval's totals,"rebuild step 4: maintain-plugin's visible tests, first round",2026-12-29,
+,,,2.59,,,claude-opus-5-6,,e52c6353-144a-462c-9b0f-e4ffc0cf810a,claude plugin eval's totals,"rebuild step 4: maintain-plugin's visible tests, second round",2026-12-29,
+1,8917595,614241,7.09,xhigh,82,claude-opus-5-6,111508,e52c6353-144a-462c-9b0f-e4ffc0cf810a,costs.py on the agent's transcript,"rebuild step 4: editor, maintain-plugin, three rounds",2026-12-29,27.5
+1,1782942,162431,1.67,xhigh,34,claude-opus-5-6,24942,e52c6353-144a-462c-9b0f-e4ffc0cf810a,costs.py on the agent's transcript,"rebuild step 4: reviewer, maintain-plugin, two rounds",2026-12-29,8.6
+1,1372125,290353,2.45,xhigh,28,claude-opus-5-6,36008,e52c6353-144a-462c-9b0f-e4ffc0cf810a,costs.py on the agent's transcript,"rebuild step 4: rule keeper, maintain-plugin old against new, two rounds",2026-12-29,13.8
+,,,1.04,,,claude-opus-5-6,,e52c6353-144a-462c-9b0f-e4ffc0cf810a,claude plugin eval's totals,rebuild step 4: maintain-plugin's hidden test,2026-12-29,
+1,175331,72554,0.44,xhigh,8,claude-opus-5-6,2251,e52c6353-144a-462c-9b0f-e4ffc0cf810a,costs.py on the agent's transcript,"rebuild step 4: exam grader, cut off by the usage limit before a verdict",2026-12-29,0.7
+,,,19.30,,,claude-opus-5-6,,9847d1f3-047e-4d07-a2ac-c2acc116be66,"the exam session's own report: 10.40 of evals, 8.90 of session and agents","rebuild step 4: the exam, six issues",2026-12-29,
+,,,1.46,,,claude-opus-5-6,,e52c6353-144a-462c-9b0f-e4ffc0cf810a,claude plugin eval's totals,"rebuild step 4: two exam cases cut off by the usage limit, no result",2026-12-29,
+,,,6.65,,,claude-opus-5-6,,e52c6353-144a-462c-9b0f-e4ffc0cf810a,"costs.py on this session, less the 4.48 already recorded","rebuild steps 3 and 4: coordinator, to the usage limit",2026-12-29,
+1,458304,103955,0.85,xhigh,14,claude-opus-5-6,11881,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,rebuild step 4: exam grader,2026-12-29,1.7
+3,,,2.47,,,claude-opus-5-6,,f8546d5d-e87d-415d-b61f-2d93a916f2e8,claude plugin eval's totals,"rebuild step 4: maintain-plugin's sweep case, three runs on the final wording",2026-12-29,
+4,,,2.06,,,claude-opus-5-6,,f8546d5d-e87d-415d-b61f-2d93a916f2e8,claude plugin eval's totals,"rebuild step 4: the exam's two cut-off cases, run again",2026-12-29,
+1,1288394,98992,1.43,xhigh,36,claude-opus-5-6,34034,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 4: editor, the rule on cutting, three passes",2026-12-29,6.3
+1,305995,83322,0.66,xhigh,10,claude-opus-5-6,9140,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 4: reviewer, the rule on cutting",2026-12-29,1.3
+1,313431,64605,0.48,high,12,claude-opus-5-6,4921,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 4: reviewer, second look at the rule on cutting",2026-12-29,0.7
+9,,,4.14,,,claude-opus-5-6,,f8546d5d-e87d-415d-b61f-2d93a916f2e8,claude plugin eval's totals,"rebuild step 4: tests of the rule on cutting, two rounds",2026-12-29,
+3,,,1.86,,,claude-opus-5-6,,f8546d5d-e87d-415d-b61f-2d93a916f2e8,claude plugin eval's totals,rebuild step 4: maintain-plugin's visible tests on the final wording,2026-12-29,

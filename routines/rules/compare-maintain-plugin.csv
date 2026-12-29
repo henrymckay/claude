@@ -1,0 +1,304 @@
+id,verdict,where now,note
+RP1,kept,"review-plugin, Frontmatter",
+RP2,kept,"review-plugin, Frontmatter",
+RP3,reworded,"review-plugin, Frontmatter","Meaning changed: widened. Adds ""or the first fix from its issues""; hooks/context.md now names the same moment."
+RP4,kept,"review-plugin, Frontmatter",
+RP5,reworded,"review-plugin, Frontmatter","Meaning changed: the description no longer promises the coverage map, trial builds or the list of checks; it now promises a failing test first, separate agents and when to merge or park."
+RP6,reworded,"review-plugin, Review the plugin","Meaning changed: widened. ""is improved from its issues, and checked for the drift that one-off edits leave in its skills, instruction files, wiring and memory""."
+RP7,kept,"review-plugin, Review the plugin",
+RP8,kept,"review-plugin, Review the plugin",
+RP9,kept,"review-plugin, Review the plugin",
+RP10,reworded,"review-plugin, Review the plugin; review-plugin, Run the sweep","Meaning changed: only in a sweep, ""though not a single issue"". Now named in the sweep's order: ""and `review-project`'s own checks""."
+RP11,kept,"review-plugin, Review the plugin",
+RP12,moved,"review-plugin/references/wiring.md, opening",
+RP13,moved,"review-plugin/references/wiring.md, opening",
+RP14,kept,"review-plugin, Review the plugin",
+RP15,kept,"review-plugin, Run the sweep","One issue on its own is exempt (""Asked to settle one issue, do that and report any other drift you see""). The budget rule beside it, ""start nothing new"" once the money is spent, can leave checks unrun; this rule names no such exception."
+RP16,moved,"review-plugin/references/trial-build.md, opening","Also in review-plugin, Test in rounds (table)."
+RP17,kept,"review-plugin, Review the plugin",Now asks for the old wording as well as the new.
+RP18,kept,"review-plugin, Review the plugin",Now asks for the old wording as well as the new; a fix that could not be run leaves the issue open.
+RP19,reworded,"review-plugin, Run the sweep","Meaning changed: the order is back (issues first), but issues are capped: ""Give issues at most half the plan's budget for a sweep ... the rest wait for the next""."
+RP20,kept,"review-plugin, Settle an issue",
+RP21,reworded,"review-plugin, Settle an issue","Meaning changed: widened. ""in the repository the user's `CLAUDE.md` names for skill feedback and in the `repository` of the plugin's `.claude-plugin/plugin.json`""."
+RP22,kept,"review-plugin, Settle an issue",
+RP23,kept,"review-plugin, Settle an issue","""the same way"" is implied: the file is read with the issues and each entry deleted once settled."
+RP24,kept,"review-plugin, Settle an issue (step 1)","""check its evidence against the files"", widened to the rule's reason and any neighbour that states the opposite."
+RP25,reworded,"review-plugin, Settle an issue","Meaning changed: five outcomes, not four: ""Each report ends one of five ways"". The new one is ""Not broken""."
+RP26,kept,"review-plugin, Settle an issue",
+RP27,kept,"review-plugin, Settle an issue (step 4)",
+RP28,reworded,"review-plugin/references/report-and-records.md, The commits","Meaning changed: only on a proven fix. ""The message carries `Fixes #<n>` where the fix is proven, and `Refs #<n>`, which leaves the issue open, where it is not."""
+RP29,kept,"review-plugin, Settle an issue","Old wording restored, with ""and prove that like any fix"". A case that passes three of three under the load the failure had ends ""Not broken"" instead."
+RP30,reworded,"review-plugin, Settle an issue","Meaning changed: widened. ""the request is wrong, undoes a rule whose reason still holds, or belongs in no skill; the closing comment says which and why""."
+RP31,merged,"review-plugin, Merge, park or stop","No loss; the parked list is wider: a skill's purpose, a security or money rule, a new skill, hook or script."
+RP32,merged,"review-plugin, Merge, park or stop","No loss: ""never decide it unattended; a smaller call goes ahead on its recommended answer and is left proposed""."
+RP33,merged,"review-plugin, Settle an issue (steps 2 and 5)","No loss: the case is run, or for ""a fault one command shows"" the command before and after. Where none can run: ""fix what the files show, call the fix unproven and leave the issue open""."
+RP34,reworded,"review-plugin, Settle an issue (step 2)","Meaning changed: ""where that is cheap"" is gone, so the old wording always runs first: ""Reproduce it as a failing test, before any edit"". Exempt: an owner's choice and a case that cannot run. A one-command fault stays cheap."
+RP35,kept,"review-plugin, Settle an issue",
+RP36,kept,"review-plugin, Settle an issue","Adds ""marked provisional where nobody has signed it""."
+RP37,moved,review-plugin/references/trial-build.md,
+RP38,moved,review-plugin/references/trial-build.md,
+RP39,moved,review-plugin/references/trial-build.md,
+RP40,moved,review-plugin/references/trial-build.md,
+RP41,moved,review-plugin/references/trial-build.md,
+RP42,moved,review-plugin/references/trial-build.md,
+RP43,moved,review-plugin/references/trial-build.md,
+RP44,moved,review-plugin/references/trial-build.md,
+RP45,moved,review-plugin/references/trial-build.md,
+RP46,moved,review-plugin/references/trial-build.md,
+RP47,moved,review-plugin/references/trial-build.md,
+RP48,moved,review-plugin/references/trial-build.md,
+RP49,moved,review-plugin/references/trial-build.md,
+RP50,moved,review-plugin/references/trial-build.md,
+RP51,moved,review-plugin/references/trial-build.md,Points to review-plugin/references/coverage-map.md.
+RP52,moved,review-plugin/references/coverage-map.md,
+RP53,moved,review-plugin/references/coverage-map.md,"Also pointed to from review-plugin, Check the instruction files."
+RP54,moved,review-plugin/references/coverage-map.md,
+RP55,moved,review-plugin/references/coverage-map.md,
+RP56,moved,review-plugin/references/coverage-map.md,
+RP57,moved,review-plugin/references/coverage-map.md,
+RP58,moved,review-plugin/references/coverage-map.md,
+RP59,moved,review-plugin/references/coverage-map.md,
+RP60,moved,review-plugin/references/coverage-map.md,
+RP61,moved,review-plugin/references/coverage-map.md,
+RP62,moved,review-plugin/references/coverage-map.md,
+RP63,moved,review-plugin/references/coverage-map.md,
+RP64,moved,review-plugin/references/coverage-map.md,
+RP65,moved,review-plugin/references/coverage-map.md,
+RP66,merged,"review-plugin, Run the sweep","The stated aim (another session runs it the same way) is gone; the ordered steps still command it. Adds a rhythm: ""monthly, or when asked""."
+RP67,reworded,"review-plugin, Give each job its own agent","Meaning changed: one builder became six agents: ""Nobody judges their own work, so each job has its own agent"". Four of them set `effort: xhigh`, while `choose-model`'s ladder still says high for reviewing and editing skills."
+RP68,reworded,"review-plugin, Give each job its own agent","Meaning unchanged: said of editors, ""each in a git worktree you make on a branch from `main`, never in the main checkout or a folder live sessions load the plugin from""; adds ""Merge each finished branch into the one the pull request is opened from."""
+RP69,reworded,"review-plugin, Give each job its own agent","Meaning changed: exception added. ""Run agents in the background while a person is present ... and in the foreground in a headless run""."
+RP70,reworded,"review-plugin, Run the sweep","Meaning changed: split. A checks subagent ""returns findings for the editors"", and editors settle the issues; no agent does both."
+RP71,reworded,"review-plugin, Run the sweep","Meaning changed: the coordinating session no longer re-runs the suites itself: ""a fresh test runner runs every suite, and you run `claude plugin validate --strict`, open each run's result file and each artefact the report cites""."
+RP72,kept,"review-plugin, Run the sweep",
+RP73,moved,"review-plugin/references/report-and-records.md, The report",
+RP74,kept,"review-plugin, Run the sweep",
+RP75,moved,"review-plugin/references/report-and-records.md, Findings from an automated review","Goes to the editor, with the test written by the test writer; agents/editor.md now lets the editor change a hook or manifest a finding is about."
+RP76,moved,"review-plugin/references/report-and-records.md, Findings from an automated review","Goes to the editor, with the test written by the test writer; agents/editor.md now lets the editor change a hook or manifest a finding is about."
+RP77,moved,"review-plugin/references/report-and-records.md, Findings from an automated review",
+RP78,moved,"review-plugin/references/report-and-records.md, Findings from an automated review",
+RP79,moved,"review-plugin/references/report-and-records.md, Findings from an automated review",Evidence kept; the issue number (173) is gone.
+RP80,moved,"review-plugin/references/outside-review.md, opening","Order in review-plugin, Run the sweep."
+RP81,moved,"review-plugin/references/report-and-records.md, The records",
+RP82,reworded,"review-plugin, Run the sweep; review-plugin/references/report-and-records.md, The report","Meaning changed: a limit is added to the reason: ""Once the whole is spent, finish the job in hand, start nothing new, and report why it went over and what was not reached; the outside review has its own figure."""
+RP83,moved,"review-plugin/references/report-and-records.md, The report",
+RP84,moved,"review-plugin/references/report-and-records.md, The report","Restored: ""each parked decision and each one taken unattended and left proposed, with its recommended answer""."
+RP85,moved,"review-plugin/references/report-and-records.md, The report",
+RP86,kept,"review-plugin, Review it from outside","""targeted"" is gone. agents/outside-reviewer.md fixes `fable` at `max`, which is the best available today only."
+RP87,moved,"review-plugin/references/outside-review.md, opening","Also in review-plugin, Give each job its own agent (table)."
+RP88,moved,"review-plugin/references/outside-review.md, opening",Also in agents/outside-reviewer.md.
+RP89,merged,"review-plugin, Give each job its own agent","No loss, wider: ""None of the six loads this skill""."
+RP90,moved,"review-plugin/references/outside-review.md, Two parts",
+RP91,moved,"review-plugin/references/outside-review.md, Two parts",
+RP92,moved,"review-plugin/references/outside-review.md, Two parts",
+RP93,moved,"review-plugin/references/outside-review.md, Two parts",
+RP94,moved,"review-plugin/references/outside-review.md, Two parts",
+RP95,moved,"review-plugin/references/outside-review.md, Two parts",
+RP96,moved,"review-plugin/references/outside-review.md, Two parts",
+RP97,moved,"review-plugin/references/outside-review.md, Two parts",
+RP98,moved,"review-plugin/references/outside-review.md, Two parts",
+RP99,moved,"review-plugin/references/outside-review.md, Two parts",
+RP100,moved,"review-plugin/references/outside-review.md, Question 8 needs a run",
+RP101,moved,"review-plugin/references/outside-review.md, Question 8 needs a run",
+RP102,moved,"review-plugin/references/outside-review.md, Question 8 needs a run",
+RP103,reworded,"review-plugin, Merge, park or stop","Meaning changed: widened from a sweep to every merge: ""A changed description or start-up line first has question 8 of `references/outside-review.md` run."""
+RP104,moved,"review-plugin/references/outside-review.md, What comes of it",Also in agents/outside-reviewer.md.
+RP105,moved,"review-plugin/references/outside-review.md, What comes of it",Also in agents/outside-reviewer.md.
+RP106,moved,"review-plugin/references/outside-review.md, What comes of it",Also in agents/outside-reviewer.md.
+RP107,moved,"review-plugin/references/outside-review.md, What comes of it",
+RP108,moved,"review-plugin/references/outside-review.md, What comes of it",
+RP109,moved,"review-plugin/references/outside-review.md, What comes of it","""never cut short"" in review-plugin, Give each job its own agent and ""its own figure"" in review-plugin, Run the sweep agree with it."
+RP110,moved,"review-plugin/references/outside-review.md, What comes of it",
+RP111,moved,"review-plugin/references/outside-review.md, What comes of it",
+RP112,kept,"review-plugin, Land it as one pull request",
+RP113,kept,"review-plugin, Merge, park or stop",
+RP114,kept,"review-plugin, Land it as one pull request",
+RP115,kept,"review-plugin, Land it as one pull request",
+RP116,kept,"review-plugin, Land it as one pull request",Adds a changed agent.
+RP117,kept,"review-plugin, Land it as one pull request",
+RP118,kept,"review-plugin, Land it as one pull request",
+RP119,kept,"review-plugin, Take an inventory",
+RP120,kept,"review-plugin, Take an inventory",
+RP121,kept,"review-plugin, Take an inventory",
+RP122,kept,"review-plugin, Take an inventory",
+RP123,kept,"review-plugin, Take an inventory","Restored: ""every count, description length and always-on cost with the last sweep's"". Neighbours are now ""the plugin's others""."
+RP124,kept,"review-plugin, Take an inventory",
+RP125,kept,"review-plugin, Take an inventory",
+RP126,kept,"review-plugin, Check each skill",
+RP127,kept,"review-plugin, Check each skill",
+RP128,kept,"review-plugin, Check each skill",
+RP129,kept,"review-plugin, Check across skills",
+RP130,kept,"review-plugin, Check across skills",
+RP131,kept,"review-plugin, Check across skills",
+RP132,kept,"review-plugin, Check across skills",
+RP133,kept,"review-plugin, Check across skills",
+RP134,kept,"review-plugin, Check across skills",
+RP135,kept,"review-plugin, Check across skills",
+RP136,kept,"review-plugin, Check across skills",
+RP137,kept,"review-plugin, Check the instruction files",
+RP138,kept,"review-plugin, Check the instruction files",
+RP139,kept,"review-plugin, Check the instruction files",
+RP140,kept,"review-plugin, Check the instruction files",
+RP141,moved,review-plugin/references/wiring.md,
+RP142,moved,review-plugin/references/wiring.md,
+RP143,moved,review-plugin/references/wiring.md,
+RP144,moved,review-plugin/references/wiring.md,
+RP145,moved,review-plugin/references/wiring.md,
+RP146,moved,review-plugin/references/wiring.md,
+RP147,moved,review-plugin/references/wiring.md,
+RP148,kept,"review-plugin, Check the instruction files",
+RP149,kept,"review-plugin, Check the instruction files",
+RP150,kept,"review-plugin, Check the instruction files","Pointer restored: ""kept as `write-markdown` says""."
+RP151,merged,"review-plugin, Check the instruction files","No loss: ""one over it is a finding, and so is a default Claude follows anyway"". The pointer to `write-markdown` is gone."
+RP152,kept,"review-plugin, Check the instruction files",
+RP153,kept,"review-plugin, Check the instruction files",
+RP154,kept,"review-plugin, Check the instruction files",
+RP155,kept,"review-plugin, Check the instruction files",
+RP156,kept,"review-plugin, Check the instruction files",
+RP157,moved,review-plugin/references/wiring.md,
+RP158,moved,review-plugin/references/wiring.md,
+RP159,moved,review-plugin/references/wiring.md,
+RP160,moved,review-plugin/references/wiring.md,
+RP161,moved,review-plugin/references/wiring.md,
+RP162,moved,review-plugin/references/wiring.md,
+RP163,moved,review-plugin/references/wiring.md,
+RP164,moved,review-plugin/references/wiring.md,
+RP165,moved,review-plugin/references/wiring.md,
+RP166,moved,review-plugin/references/wiring.md,
+RP167,moved,review-plugin/references/wiring.md,
+RP168,moved,review-plugin/references/wiring.md,
+RP169,moved,review-plugin/references/wiring.md,
+RP170,moved,review-plugin/references/wiring.md,
+RP171,moved,"review-plugin/references/behaviour-tests.md, Run the trigger suites",
+RP172,moved,"review-plugin/references/behaviour-tests.md, Run the trigger suites",
+RP173,moved,"review-plugin/references/behaviour-tests.md, Run the trigger suites",
+RP174,moved,"review-plugin/references/behaviour-tests.md, Run the trigger suites",
+RP175,moved,"review-plugin/references/behaviour-tests.md, Run the trigger suites",
+RP176,moved,"review-plugin/references/behaviour-tests.md, Run the trigger suites",
+RP177,moved,"review-plugin/references/behaviour-tests.md, Run the trigger suites",
+RP178,moved,"review-plugin/references/behaviour-tests.md, Run the trigger suites; Run it",
+RP179,moved,"review-plugin/references/behaviour-tests.md, Run it",
+RP180,moved,"review-plugin/references/behaviour-tests.md, Run it",
+RP181,moved,review-plugin/references/wiring.md,
+RP182,moved,review-plugin/references/wiring.md,
+RP183,kept,"review-plugin, Check memory",
+RP184,kept,"review-plugin, Check memory",
+RP185,kept,"review-plugin, Check each skill (The claims)",
+RP186,kept,"review-plugin, Check each skill (The claims)",
+RP187,reworded,"review-plugin, Run the sweep","Meaning changed: only the checks are held on Opus by a subagent (""Hold the checks on Opus""); each other job is held by its agent's file. routines/weekly-sweep.md step 1 runs the checks in the session itself."
+RP188,kept,"review-plugin, Run the sweep",
+RP189,reworded,"review-plugin, Run the sweep",Meaning unchanged: the condition (where the sweep was handed over) is gone because the checks always are.
+RP190,reworded,"review-plugin, Run the sweep; review-plugin/references/behaviour-tests.md, Pin the settings","Meaning unchanged: the cold read stays in the skill, the gap probe moved to the reference."
+RP191,moved,"review-plugin/references/behaviour-tests.md, Pin the settings",
+RP192,moved,"review-plugin/references/report-and-records.md, The commits",
+RP193,moved,"review-plugin/references/report-and-records.md, The commits",
+RP194,moved,"review-plugin/references/report-and-records.md, The report",
+RP195,moved,"review-plugin/references/report-and-records.md, The report",
+RP196,moved,"review-plugin/references/report-and-records.md, The report",
+RP197,moved,"review-plugin/references/report-and-records.md, The records",
+RP198,moved,"review-plugin/references/report-and-records.md, The records",
+RP199,moved,"review-plugin/references/report-and-records.md, The records",
+RP200,moved,"review-plugin/references/report-and-records.md, The records",
+RP201,moved,"review-plugin/references/report-and-records.md, The report",
+RP202,moved,"review-plugin/references/report-and-records.md, The report",
+WS1,kept,"write-skills, Frontmatter",
+WS2,kept,"write-skills, Frontmatter",
+WS3,kept,"write-skills, Frontmatter",
+WS4,reworded,"write-skills, Frontmatter","Meaning changed: ""within the listing's budget"" and the hand-offs are gone; the owning section, map, size and comparing old with new are added."
+WS5,kept,"write-skills, Write skills",
+WS6,kept,"write-skills, Write skills",
+WS7,kept,"write-skills, Write skills",Adds that `review-plugin` also runs the work around an edit.
+WS8,kept,"write-skills, Write skills",
+WS9,kept,"write-skills, Write skills",
+WS10,kept,"write-skills, Write skills",
+WS11,kept,"write-skills, Write skills",
+WS12,kept,"write-skills, Write skills",
+WS13,reworded,"write-skills, Write skills","Meaning changed: ""no rule without a failing test first"" is taken off the list of advice not to follow, which settles the contradiction with review-plugin, Settle an issue."
+WS14,kept,"write-skills, Name it",
+WS15,kept,"write-skills, Name it",
+WS16,kept,"write-skills, Name it",
+WS17,kept,"write-skills, Name it",
+WS18,kept,"write-skills, Name it",
+WS19,kept,"write-skills, Name it",
+WS20,kept,"write-skills, Name it",
+WS21,kept,"write-skills, Name it",
+WS22,kept,"write-skills, Name it",
+WS23,kept,"write-skills, Name it",
+WS24,kept,"write-skills, Name it",
+WS25,kept,"write-skills, Name it",
+WS26,reworded,"write-skills, Write the description","Meaning changed: corrected. ""it and the plugin's start-up line, where it has one, are all Claude sees when deciding whether to load the skill""."
+WS27,kept,"write-skills, Write the description",
+WS28,kept,"write-skills, Write the description",
+WS29,kept,"write-skills, Write the description",
+WS30,kept,"write-skills, Write the description",
+WS31,kept,"write-skills, Write the description",
+WS32,kept,"write-skills, Write the description",
+WS33,kept,"write-skills, Write the description",
+WS34,kept,"write-skills, Write the description",
+WS35,kept,"write-skills, Write the description",
+WS36,kept,"write-skills, Write the description",
+WS37,kept,"write-skills, Write the description",
+WS38,kept,"write-skills, Write the description",
+WS39,kept,"write-skills, Write the description",
+WS40,kept,"write-skills, Write the description",
+WS41,kept,"write-skills, Write the description",
+WS42,kept,"write-skills, Write the description",
+WS43,kept,"write-skills, Write the description",
+WS44,kept,"write-skills, Write the description",
+WS45,kept,"write-skills, Write the description",
+WS46,kept,"write-skills, Write the description",
+WS47,kept,"write-skills, Write the description",
+WS48,reworded,"write-skills, Write the description","Meaning unchanged: ""Other neighbours"" makes the exception for the boundary plain."
+WS49,kept,"write-skills, Open consistently",
+WS50,kept,"write-skills, Open consistently",
+WS51,kept,"write-skills, Open consistently",
+WS52,kept,"write-skills, Open consistently",
+WS53,kept,"write-skills, Open consistently",
+WS54,kept,"write-skills, Open consistently",
+WS55,reworded,"write-skills, Open consistently","Meaning changed: an exemption is added: ""or a review skill whose opening says what it does with another owner's work""."
+WS56,kept,"write-skills, Open consistently",
+WS57,kept,"write-skills, Open consistently",
+WS58,kept,"write-skills, Structure the body",
+WS59,reworded,"write-skills, Structure the body","Meaning changed: the main job now outranks dependency: ""Put the skill's main job first, then order by dependency"". A main job that uses terms defined later is now allowed, against the reason given."
+WS60,kept,"write-skills, Choose what goes in",Adds that a choice only the owner could have made goes in without a test.
+WS61,kept,"write-skills, Choose what goes in",Adds that a choice only the owner could have made goes in without a test.
+WS62,kept,"write-skills, Choose what goes in",Adds that a choice only the owner could have made goes in without a test.
+WS63,reworded,"write-skills, Choose what goes in","Meaning changed: widened. ""in this skill and across its neighbours""."
+WS64,kept,"write-skills, Structure the body",
+WS65,kept,"write-skills, Word each rule",
+WS66,kept,"write-skills, Word each rule",
+WS67,kept,"write-skills, Word each rule",
+WS68,kept,"write-skills, Word each rule",
+WS69,kept,"write-skills, Word each rule",
+WS70,kept,"write-skills, Choose what goes in",
+WS71,kept,"write-skills, Choose what goes in",
+WS72,kept,"write-skills, Choose what goes in",
+WS73,reworded,"write-skills, Choose what goes in","Meaning changed: recorded and raised is no longer enough with the user there: ""with the user present it waits for their answer, and with nobody present it is built on and left proposed""."
+WS74,kept,"write-skills, Word each rule",
+WS75,kept,"write-skills, Word each rule",
+WS76,kept,"write-skills, Word each rule",
+WS77,kept,"write-skills, Choose what goes in",
+WS78,kept,"write-skills, Word each rule",
+WS79,kept,"write-skills, Word each rule",
+WS80,kept,"write-skills, Choose what goes in",
+WS81,kept,"write-skills, Choose what goes in",
+WS82,merged,"write-skills, Choose what goes in (State each rule exactly once)","No loss: ""grep them before adding one, and if one already says it, extend that""."
+WS83,kept,"write-skills, Choose what goes in",
+WS84,kept,"write-skills, Choose what goes in",
+WS85,kept,"write-skills, Choose what goes in",
+WS86,kept,"write-skills, Structure the body",
+WS87,kept,"write-skills, Split off a reference",
+WS88,moved,"write-skills/references/split-by-language.md, By language",
+WS89,moved,"write-skills/references/split-by-language.md, By language",
+WS90,moved,"write-skills/references/split-by-language.md, By language",
+WS91,moved,"write-skills/references/split-by-language.md, By language",
+WS92,moved,"write-skills/references/split-by-language.md, By language",
+WS93,moved,"write-skills/references/split-by-language.md, By language",
+WS94,moved,"write-skills/references/split-by-language.md, By language",
+WS95,kept,"write-skills, Split off a reference",
+WS96,moved,"write-skills/references/split-by-language.md, By another axis",
+WS97,moved,"write-skills/references/split-by-language.md, By topic",
+WS98,moved,"write-skills/references/split-by-language.md, By topic",
+WS99,kept,"write-skills, Split off a reference",
+WS100,kept,"write-skills, Split off a reference",
+WS101,kept,"write-skills, Split off a reference",

@@ -96,7 +96,7 @@ Past a limit, detail moves to a reference; it is never cut to meet a number.
 3. **Edit that section as a whole**, merging with what is there rather than adding a line at the end.
 4. **Run the tests**: the new one, then all of that skill's.
 5. **Compare the rules.** The rule keeper marks each rule in the old version kept, moved, merged, reworded or dropped, and flags any change in meaning or lost exception.
-   A rule is dropped only when it is a duplicate, is out of date, or a test shows it makes no difference; "no test covers it" is not a reason.
+   A rule is dropped only when it is a duplicate, is out of date, or a test shows it makes no difference or does harm; "no test covers it" is not a reason.
 6. **Review**, then merge or send back.
 
 ## Test
@@ -142,8 +142,13 @@ Record every agent in `costs.csv` and every gate in `verification.csv`.
 - [x] **1. Clear the decks** ($5). Finish the trigger check on the start-up lines the waiting sweeps changed: `make-decisions` was run on 2026-12-29 and `setup-python` in part. Merge #204, which contains #193, #194, #202 and #203, and close those four. Merge this plan. Tag the result `before-rebuild`. Pause the scheduled weekly sweep.
 - [x] **2. Rules and tests** ($40; spent $49, the outside review costing $12 against $5 expected). List every rule in the eleven skills, with its exceptions and why it exists. Write the tests and the exam. The outside reviewer checks both, since nobody else will: does each test measure something the owner would care about, and could a bad skill pass it?
 - [x] **3. Starting score** ($30; spent $26). Scores and ranking: `scores.md`. Today's plugins against plain Claude, every test. Rank the skills by how little they add.
-- [ ] **4. Rebuild `maintain-plugin`** ($50). Maps for all eleven skills, the rules above in their places, its preset agents, built-in tools used where they exist, and a monthly sweep. Then the exam.
+- [x] **4. Rebuild `maintain-plugin`** ($50; spent $76, $19 of it on the exam). Maps for all eleven skills, the rules above in their places, its preset agents, built-in tools used where they exist, and a monthly sweep. Then the exam.
   *Done when, on its own, it settles five real open issues and rejects a planted bad one: each fix in the section the answer key names, its test passing, no other test worse, no rule lost.*
+  Closed on 2026-12-29 without its *done when*: `maintain-plugin` passes its visible and hidden tests, and no rule was lost, but it sat the exam once and did not pass.
+  An independent grader found 153, 195 and 900 right, 152 and 191 partly right and 156 wrong.
+  - The faults it traced to the plugin are fixed and reviewed: two rules on cutting that contradicted each other (`untested-is-not-useless`, 0 of 3 before, 3 of 3 after), an issue sent away whole when a skill in scope owned part of it, and a good rule parked with its disputed extras.
+  - So `maintain-plugin` edits nothing for real yet: step 5 follows Change a skill above, with this file's agents.
+  - The exam's fix for issue 153 goes into `build-project`'s turn in step 5, with the faults the grader found in it put right.
 - [ ] **5. Rebuild `manage-project`** ($70), one skill at a time in the order step 3 ranked them, using the new `maintain-plugin` read from this copy.
   - Start with a small test that a plugin's agent really gets the model, effort and skills its file names.
   - Move the rules that rely on a missed trigger into the agents and `plan-project`: `choose-model`'s ladder, `make-decisions`' principles.
@@ -154,6 +159,23 @@ Record every agent in `costs.csv` and every gate in `verification.csv`.
 - [ ] **6. Real work** ($55). One small code project and one task that is not code, on public or made-up data, each done twice: with the plugins, and with plain Claude and a paragraph of method. A reviewer who does not know which is which counts missed requirements and mistakes. Then the last outside review.
   *Done when the plugins have fewer of both on both tasks, at no more than twice plain Claude's cost.*
 - [ ] **7. Hand over.** Move anything lasting from this file into `maintain-plugin`, bring `PLAN.md` and `README.md` up to date, delete `rebuild.md` and `rebuild.json`, and write the report and its review page.
+
+## The money left
+
+Set on 2026-12-29, before step 5, with $109 left of the $250.
+
+| Part | Limit | What it buys |
+|---|---|---|
+| Step 4, closing | $10 | the cut-off runs, the exam's grade, one fix to `maintain-plugin` it led to |
+| Step 5 | $48 | new tests $6; six editors side by side $14; rule comparison and reviews $8; test runs $20 |
+| Step 6, both projects | $14 | two projects, each done twice, and a blind judge |
+| Step 6, last outside review | $11 | Fable at `max`, one pass |
+| Step 7 | $5 | the review page and the report |
+| Coordinator | $10 | this session |
+| Held back | $11 | a second round where step 5 or 6 needs one, then unspent |
+
+Cut first, in this order, if step 5 runs over: `secure-project`'s move to references, `retire-project` and `use-git`, a third round of fixing.
+The last outside review, the report and the review page are never cut.
 
 ## Decide without the owner
 
