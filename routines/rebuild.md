@@ -156,9 +156,17 @@ Record every agent in `costs.csv` and every gate in `verification.csv`.
   - Add a light path for projects that are not code: a short plan, the sources, an independent check of the result, a record.
   - Remove the `effort: high` lines that lower a session set higher (issue 168).
   *Done when it beats plain Claude on the hidden tests and does worse on none.*
+  **Where it stands**, 2026-12-29: built, reviewed and pushed as pull request 211, unmerged until the owner has read the report. Its *done when* is not met: no hidden test went worse than plain Claude's, but the lead is one run of one test, `coach-for-the-outing`, too thin to call a win.
+  - `question-the-plan-has-answered` failed 3 of 3 while hidden, as plain Claude does; it is visible now, and a new hidden test is owed in its place.
+  - `secure-project` was not rebuilt, and no debugging skill was written: plain Claude passed all three designs of a test for one.
 - [ ] **6. Real work** ($55). One small code project and one task that is not code, on public or made-up data, each done twice: with the plugins, and with plain Claude and a paragraph of method. A reviewer who does not know which is which counts missed requirements and mistakes. Then the last outside review.
   *Done when the plugins have fewer of both on both tasks, at no more than twice plain Claude's cost.*
-- [ ] **7. Hand over.** Move anything lasting from this file into `maintain-plugin`, bring `PLAN.md` and `README.md` up to date, delete `rebuild.md` and `rebuild.json`, and write the report and its review page.
+  **Where it stands**, 2026-12-29, stopped by the $250:
+  - The grant application: both sides met all 20 requirements; the plugins made one light mistake and plain Claude none, at $2.66 against $2.71. Not passed.
+  - The teachers' pay tool: plain Claude's side is done ($5.12); the plugins' side was not run. Next: `REF=rebuild/step-5 ~/Git/claude-hidden-tests/real-work/go.sh with code tutors-south`, about $6, then a blind judge with `real-work/code/key.md`, about $1.50.
+  - The last outside review, *merge after fixing*, is answered and its fixes are tested; its proposals are in the report.
+- [ ] **7. Hand over**, once step 6 closes; the report and `rebuild-review.md` are written.
+  Still to do: Move anything lasting from this file into `maintain-plugin`, bring `PLAN.md` and `README.md` up to date, delete `rebuild.md` and `rebuild.json`, and write the report and its review page.
 
 ## The money left
 

@@ -6,7 +6,7 @@ description: >-
   configuration, data assets and tests live, and outside services called
   through one paced, retried client. Load it before laying out an
   application's packages or deciding where a module, adapter, constant or
-  secret belongs — even if the user just says "structure this app" or "where
+  setting belongs — even if the user just says "structure this app" or "where
   does this go".
 ---
 
@@ -16,7 +16,7 @@ How to organise a non-trivial application — its layers, the boundaries between
 It sits above `write-python`'s in-code conventions and `be-functional`'s core/shell split; the drivers are built out in `write-entry-points`, storage in `store-data`, and scaffolding and tooling live in `setup-python`.
 Three mistakes account for most of what goes wrong: an import that points from the core outward, an adapter that hands on the library's own type instead of yours, and a lookup table left in code because it looked too small for a file.
 
-**In an existing project, ask first.** Where a repo already has an established layout, check with the user whether to match it or apply this skill, and prefer this skill unless they choose to match.
+**In an existing project, keep its layout** when adding to it, and apply this skill when starting, rewriting or restyling one, or when the user asks.
 
 ## Code
 

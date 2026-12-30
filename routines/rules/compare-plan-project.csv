@@ -1,0 +1,198 @@
+id,fate,where,note
+PP1,dropped,"choose-model, Set the model from inside Claude; choose-model, The ladder","No `effort` in the frontmatter now; choose-model says a skill naming `high` lowers a session set above it. LOST: nothing raises an Opus session that plans in place, and choose-model says Opus starts at medium."
+PP2,reworded,"plan-project, Frontmatter, description","Adds the fresh agent's challenge and the short plan for work that is not code; research, precedent, autonomous mode and the hand-off are left to the body."
+PP3,kept,"plan-project, Frontmatter, description",
+PP4,kept,"plan-project, Frontmatter, description",
+PP5,kept,"plan-project, Frontmatter, description",
+PP6,kept,"plan-project, Frontmatter, description",
+PP7,kept,"plan-project, Plan the project (opening)",
+PP8,kept,"plan-project, Plan the project (opening)",
+PP9,kept,"plan-project, Plan the project (opening)",
+PP10,kept,"plan-project, Plan the project (opening)",
+PP11,merged,"plan-project, Go from conversation to plan, step 3 (Aim at the best in class); plan-project, references/skeleton.md: Draft each section from its owner",Duplicate of PP113; gone from the opening.
+PP12,merged,"plan-project, references/skeleton.md: Draft each section from its owner",Duplicate of PP125; gone from the opening.
+PP13,merged,"plan-project, Go from conversation to plan, step 5","Said once, with its reason (a copy drifts)."
+PP14,kept,"plan-project, Plan the project (opening)",
+PP15,kept,"plan-project, Plan the project (opening)",
+PP16,kept,"plan-project, Plan the project (opening)",
+PP17,kept,"plan-project, Plan the project (opening)",
+PP18,kept,"plan-project, Plan the project (opening)",
+PP19,kept,"plan-project, Plan the project (opening)",
+PP20,kept,"plan-project, Plan the project (opening)",
+PP21,kept,"plan-project, Plan the project (opening)",
+PP22,kept,"plan-project, When to plan",
+PP23,kept,"plan-project, When to plan",
+PP24,reworded,"plan-project, When to plan","Same rule; ""short plan in the conversation"" and the tiny-project exception now sit together."
+PP25,kept,"plan-project, When to plan",
+PP26,reworded,"plan-project, When to plan","Kept for a brainstorming or design skill; ""another plugin's method is driving"" dropped, which settles the contradiction with hooks/context.md (the skill stands down there)."
+PP27,kept,"plan-project, When to plan",
+PP28,kept,"plan-project, When to plan",
+PP29,kept,"plan-project, When to plan",
+PP30,dropped,"plan-project, When to plan","Reversed: every requirement keeps its number. Settles the contradiction with verification.csv, whose rows are keyed by it."
+PP31,reworded,"plan-project, When to plan",Widened to requirements; the reason adds verification.csv.
+PP32,reworded,"plan-project, When to plan",Widened to requirements.
+PP33,kept,"plan-project, When to plan",
+PP34,kept,"plan-project, When to plan",
+PP35,kept,"plan-project, Lay it out; plan-project, references/skeleton.md: The skeleton",
+PP36,kept,"plan-project, Lay it out; plan-project, references/skeleton.md: The skeleton",
+PP37,reworded,"plan-project, Lay it out; plan-project, references/skeleton.md: The skeleton",Same headings and order; a Way back line joins Runs on and Verification.
+PP38,kept,"plan-project, Lay it out; plan-project, references/skeleton.md: The skeleton",
+PP39,kept,"plan-project, Lay it out; plan-project, references/skeleton.md: The skeleton",
+PP40,moved,"plan-project, references/skeleton.md: The skeleton",Template line moved word for word.
+PP41,moved,"plan-project, references/skeleton.md: The skeleton",Template line moved word for word.
+PP42,moved,"plan-project, references/skeleton.md: The skeleton",Template line moved word for word.
+PP43,moved,"plan-project, references/skeleton.md: The skeleton",Template line moved word for word; SKILL.md says each requirement has its cost.
+PP44,moved,"plan-project, references/skeleton.md: The skeleton",Template line moved word for word.
+PP45,moved,"plan-project, references/skeleton.md: The skeleton",Template line moved word for word.
+PP46,moved,"plan-project, references/skeleton.md: The skeleton",Template line moved word for word.
+PP47,moved,"plan-project, references/skeleton.md: The skeleton",Template line moved word for word.
+PP48,moved,"plan-project, references/skeleton.md: The skeleton",Template line moved word for word.
+PP49,moved,"plan-project, references/skeleton.md: The skeleton",Template line moved word for word.
+PP50,moved,"plan-project, references/skeleton.md: The skeleton",Template line moved word for word.
+PP51,moved,"plan-project, references/skeleton.md: The skeleton",Template line moved word for word.
+PP52,moved,"plan-project, references/skeleton.md: The skeleton",Template line moved word for word.
+PP53,moved,"plan-project, references/skeleton.md: The skeleton",Template line moved word for word.
+PP54,moved,"plan-project, references/skeleton.md: The skeleton",Template line moved word for word.
+PP55,moved,"plan-project, references/skeleton.md: The skeleton",Template line moved word for word; a Way back line now precedes it.
+PP56,moved,"plan-project, references/skeleton.md: The skeleton",Template line moved word for word.
+PP57,moved,"plan-project, references/skeleton.md: The skeleton",Template line moved word for word.
+PP58,moved,"plan-project, references/skeleton.md: The skeleton",Template line moved word for word.
+PP59,moved,"plan-project, references/skeleton.md: The skeleton","Template line moved word for word; the short form is also in SKILL.md, Lay it out."
+PP60,moved,"plan-project, references/skeleton.md: The skeleton",Template line moved word for word.
+PP61,moved,"plan-project, references/skeleton.md: The skeleton",Template line moved word for word.
+PP62,moved,"plan-project, references/skeleton.md: The skeleton",Template line moved word for word.
+PP63,moved,"plan-project, references/skeleton.md: The skeleton",Template line moved word for word; a Challenge line now follows it.
+PP64,moved,"plan-project, references/skeleton.md: The skeleton","Template line moved word for word; the form is also in SKILL.md, Lay it out."
+PP65,moved,"plan-project, references/skeleton.md: The skeleton",Template line moved word for word.
+PP66,moved,"plan-project, references/skeleton.md: The skeleton",Template line moved word for word.
+PP67,moved,"plan-project, references/skeleton.md: The skeleton",Template line moved word for word.
+PP68,reworded,"plan-project, Lay it out","Folded into the heading list, one owner per group."
+PP69,moved,"plan-project, references/skeleton.md: Read the Design by what the project ships",Moved out of SKILL.md with every part intact.
+PP70,moved,"plan-project, references/skeleton.md: Read the Design by what the project ships",Moved out of SKILL.md with every part intact.
+PP71,moved,"plan-project, references/skeleton.md: Read the Design by what the project ships",Moved out of SKILL.md with every part intact.
+PP72,moved,"plan-project, references/skeleton.md: Fill in the parts",Moved out of SKILL.md with every part intact.
+PP73,moved,"plan-project, references/skeleton.md: Fill in the parts",Moved out of SKILL.md with every part intact.
+PP74,moved,"plan-project, references/skeleton.md: Fill in the parts",Moved out of SKILL.md with every part intact.
+PP75,moved,"plan-project, references/skeleton.md: Fill in the parts",Moved out of SKILL.md with every part intact.
+PP76,merged,"plan-project, Lay it out",Joined with PP78 in one line.
+PP77,merged,"plan-project, Lay it out; build-project, Keep the records",The three files are named; the reason (each found from the others) is gone.
+PP78,kept,"plan-project, Lay it out",
+PP79,moved,"plan-project, references/skeleton.md: Fill in the parts",Moved out of SKILL.md with every part intact.
+PP80,moved,"plan-project, references/skeleton.md: Fill in the parts",Moved out of SKILL.md with every part intact.
+PP81,kept,"plan-project, Go from conversation to plan",
+PP82,kept,"plan-project, Go from conversation to plan",
+PP83,reworded,"plan-project, Go from conversation to plan; choose-model, The ladder; agents/plan-checker.md","Opus stays, ""only the user naming one changes it"" stays; ""at high effort"" is only in the ladder. Still contradicts the ladder's `fable` for the hardest design."
+PP84,reworded,"plan-project, Go from conversation to plan",Plans in place still; the reason (the frontmatter sets the effort) is gone and nothing replaces it. See PP1.
+PP85,merged,"plan-project, Go from conversation to plan; choose-model, Hold a stage on its model","Steps 2 to 7 after the renumbering, the same work as before; foreground, model and effort come from choose-model."
+PP86,merged,"plan-project, Go from conversation to plan; choose-model, Hold a stage on its model (Brief it with)",Draft and batch stay here; the brief's contents are choose-model's.
+PP87,merged,"choose-model, Hold a stage on its model","The main session keeps the questions, the sign-off, a stop and the report."
+PP88,merged,"choose-model, Hold a stage on its model (Brief it with)",Now said by the brief: tell a general subagent to do the work itself.
+PP89,kept,"plan-project, Go from conversation to plan",
+PP90,merged,"plan-project, When to plan",Joined to PP24's exception.
+PP91,kept,"plan-project, Go from conversation to plan, step 1",
+PP92,kept,"plan-project, Go from conversation to plan, step 2",
+PP93,kept,"plan-project, Go from conversation to plan, step 2",
+PP94,kept,"plan-project, Go from conversation to plan, step 2",
+PP95,kept,"plan-project, Go from conversation to plan, step 3",
+PP96,kept,"plan-project, Go from conversation to plan, step 3",
+PP97,kept,"plan-project, Go from conversation to plan, step 3",
+PP98,reworded,"plan-project, Go from conversation to plan, step 3","Same rule; the two examples (no search, a page that will not load) are gone."
+PP99,kept,"plan-project, Go from conversation to plan, step 3",
+PP100,kept,"plan-project, Go from conversation to plan, step 3",
+PP101,kept,"plan-project, Go from conversation to plan, step 3",
+PP102,kept,"plan-project, Go from conversation to plan, step 3",
+PP103,moved,"plan-project, references/research.md",Moved out of SKILL.md with every part intact.
+PP104,moved,"plan-project, references/research.md",Moved out of SKILL.md with every part intact.
+PP105,moved,"plan-project, references/research.md",Moved out of SKILL.md with every part intact.
+PP106,moved,"plan-project, references/research.md",Moved whole; SKILL.md step 3 repeats that installing is the user's step.
+PP107,moved,"plan-project, references/research.md",Moved out of SKILL.md with every part intact.
+PP108,moved,"plan-project, references/research.md",Moved out of SKILL.md with every part intact.
+PP109,moved,"plan-project, references/research.md",Moved out of SKILL.md with every part intact.
+PP110,moved,"plan-project, references/research.md",Moved out of SKILL.md with every part intact.
+PP111,kept,"plan-project, Go from conversation to plan, step 3",
+PP112,kept,"plan-project, Go from conversation to plan, step 3",
+PP113,kept,"plan-project, Go from conversation to plan, step 3",
+PP114,kept,"plan-project, Go from conversation to plan, step 3",
+PP115,kept,"plan-project, Go from conversation to plan, step 3",
+PP116,kept,"plan-project, Go from conversation to plan, step 4",
+PP117,kept,"plan-project, Go from conversation to plan, step 4",
+PP118,kept,"plan-project, Go from conversation to plan, step 4",
+PP119,kept,"plan-project, Go from conversation to plan, step 4",
+PP120,kept,"plan-project, Go from conversation to plan, step 4",
+PP121,kept,"plan-project, Go from conversation to plan, step 4",
+PP122,kept,"plan-project, Go from conversation to plan, step 5",
+PP123,moved,"plan-project, references/skeleton.md: Draft each section from its owner",Moved out of SKILL.md with every part intact.
+PP124,moved,"plan-project, references/skeleton.md: Draft each section from its owner",Moved out of SKILL.md with every part intact.
+PP125,moved,"plan-project, references/skeleton.md: Draft each section from its owner",Moved out of SKILL.md with every part intact.
+PP126,moved,"plan-project, references/skeleton.md: Draft each section from its owner",Moved out of SKILL.md with every part intact.
+PP127,moved,"plan-project, references/skeleton.md: Draft each section from its owner",Moved out of SKILL.md with every part intact.
+PP128,moved,"plan-project, references/skeleton.md: Draft each section from its owner",Moved out of SKILL.md with every part intact.
+PP129,moved,"plan-project, references/skeleton.md: Draft each section from its owner",Moved out of SKILL.md with every part intact.
+PP130,moved,"plan-project, references/skeleton.md: Order the first milestones",Moved out of SKILL.md with every part intact.
+PP131,kept,"plan-project, Go from conversation to plan, step 5",
+PP132,moved,"plan-project, references/skeleton.md: Order the first milestones",Moved out of SKILL.md with every part intact.
+PP133,moved,"plan-project, references/skeleton.md: Order the first milestones",Moved out of SKILL.md with every part intact.
+PP134,kept,"plan-project, Go from conversation to plan, step 5",
+PP135,kept,"plan-project, Go from conversation to plan, step 5",
+PP136,kept,"plan-project, Go from conversation to plan, step 6",
+PP137,kept,"plan-project, Go from conversation to plan, step 6",
+PP138,kept,"plan-project, Go from conversation to plan, step 6",
+PP139,reworded,"plan-project, Go from conversation to plan, step 6","Adds ""later, ask first"", which settles the contradiction with make-decisions and build-project."
+PP140,kept,"plan-project, Go from conversation to plan, step 6",
+PP141,kept,"plan-project, Go from conversation to plan, step 6",
+PP142,kept,"plan-project, Go from conversation to plan, step 7",
+PP143,kept,"plan-project, Go from conversation to plan, step 7",
+PP144,kept,"plan-project, Go from conversation to plan, step 7",
+PP145,kept,"plan-project, Go from conversation to plan, step 7",
+PP146,kept,"plan-project, Go from conversation to plan, step 7",
+PP147,kept,"plan-project, Go from conversation to plan, step 9",
+PP148,reworded,"plan-project, Go from conversation to plan, step 9","Same list, plus what the challenge changed or left open."
+PP149,kept,"plan-project, Go from conversation to plan, step 9",
+PP150,kept,"plan-project, Go from conversation to plan, step 9",
+PP151,kept,"plan-project, Go from conversation to plan, step 9",
+PP152,kept,"plan-project, Go from conversation to plan, step 9",
+PP153,kept,"plan-project, Go from conversation to plan, step 10",
+PP154,kept,"plan-project, Go from conversation to plan, step 11",
+PP155,kept,"plan-project, Go from conversation to plan, step 11",
+PP156,kept,"plan-project, Go from conversation to plan, step 12",
+PP157,kept,"plan-project, Plan with no user present",
+PP158,kept,"plan-project, Plan with no user present",
+PP159,kept,"plan-project, Plan with no user present",
+PP160,kept,"plan-project, Plan with no user present",
+PP161,kept,"plan-project, Plan with no user present",
+PP162,kept,"plan-project, Plan with no user present",
+PP163,kept,"plan-project, Plan with no user present",
+PP164,kept,"plan-project, Plan with no user present",
+PP165,kept,"plan-project, Plan with no user present",
+PP166,kept,"plan-project, Plan with no user present",
+PP167,kept,"plan-project, Plan with no user present",
+PP168,kept,"plan-project, Plan with no user present",
+PP169,kept,"plan-project, Plan with no user present; plan-project, Go from conversation to plan, step 12",
+PP170,reworded,"plan-project, Plan with no user present; build-project, Finish the build","Still in the final reply; no longer the first thing read, since the opening is build-project's. Settles the three claims on the first lines."
+PP171,kept,"plan-project, Plan with no user present",
+PP172,kept,"plan-project, Write it for Claude",
+PP173,kept,"plan-project, Write it for Claude",
+PP174,kept,"plan-project, Write it for Claude",
+PP175,kept,"plan-project, Write it for Claude",
+PP176,kept,"plan-project, Write it for Claude",
+PP177,kept,"plan-project, Write it for Claude",
+PP178,merged,"plan-project, Go from conversation to plan, step 5","Said once, with PP13."
+PP179,kept,"plan-project, Write it for Claude",
+PP180,kept,"plan-project, Keep it current",
+PP181,kept,"plan-project, Keep it current",
+PP182,kept,"plan-project, Keep it current",
+PP183,merged,"plan-project, Keep it current",One line covers any trim: every ID and each decision's substance stay.
+PP184,kept,"plan-project, Keep it current",
+PP185,kept,"plan-project, Keep it current",
+PP186,kept,"plan-project, Keep it current",
+PP187,kept,"plan-project, Keep it current",
+PP188,kept,"plan-project, Keep it current",
+PP189,kept,"plan-project, Keep it current",
+PP190,merged,"plan-project, Keep it current",Joined with PP183.
+PP191,kept,"plan-project, Keep it current",
+PP192,kept,"plan-project, Keep it current",
+PP193,kept,"plan-project, Keep it current",
+PP194,kept,"plan-project, Keep it current",
+PP195,kept,"plan-project, Keep it current",
+PP196,kept,"plan-project, Keep it current",
+PP197,kept,"plan-project, Keep it current",

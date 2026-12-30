@@ -29,7 +29,7 @@ shared_here() {
   id=$session$agent
   printer="$base/$id.printer"
   if [ "$event.$how" = SessionStart.resume ] || [ "$event" = SubagentStart ]; then
-    last=$(readlink "$printer" 2>/dev/null) && [ -d "$last" ] && { [ "$last" = "$dir" ]; return; }
+    last=$(readlink "$printer" 2>/dev/null) && cmp -s "$last/shared.md" "$dir/shared.md" && { [ "$last" = "$dir" ]; return; }
   fi
   first "$id.$event.$how" || return 1
   rm -f "$printer" && ln -s "$dir" "$printer" 2>/dev/null

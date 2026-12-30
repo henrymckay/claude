@@ -19,7 +19,7 @@ Three mistakes account for most pipelines that have to be redesigned: tables bui
 - **Wrong** — `usage` holds whatever each run fetched; a run every five minutes appends the current hour's running total each time, so the hour has twelve rows by its close, a report sums the half-formed ones, and the daily alert threshold calls a healthy feed stale.
 - **Right** — `usage_1h` is declared as one row per meter per hour, keyed by both; the hour still forming lives apart and is replaced each run; the plan says hours are stored within ten minutes of their close while the source publishes, and the scheduler, the threshold and the dashboard's age all follow from that line.
 
-**In an existing project, ask first.** Where a repo already has a pipeline design or a modelling convention, check with the user whether to keep it or apply this skill, and prefer this skill unless they choose to keep theirs.
+**In an existing project, keep its pipeline design and modelling convention** when adding to it, and apply this skill when starting, rewriting or restyling one, or when the user asks.
 
 ## Declare the grain
 

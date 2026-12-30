@@ -1,33 +1,26 @@
 # Map of plan-project
 
-Turns a loose conversation into one `PLAN.md`; loads before a new project's first file and before any plan changes. Limit: 3,000 words, down from 3,988.
+Sizes a job, learns an existing project before changing it, and turns a loose conversation into one `PLAN.md`, or a short plan for work that is not code; loads before a new project's first file, the first change to a project the session did not start, such work, and any plan change. Limit: 1,900 words, and 1,950 for `references/write-the-plan.md`, so that a small job reads little and Keep it current survives a compaction.
 
 | Section | Adds | Holds | Does not hold, and where that goes | Limit | Tests |
 |---|---|---|---|---|---|
-| Description | Loads before the first file, however small the project | Triggers | Rules: the body | 95 | `trigger-plan-project` |
-| Plan the project | Nothing shown | Neighbouring skills, common mistakes | Ask-first shape: `write-skills`, Open consistently | 150 | untested |
-| When to plan | Keeps decision numbers when rewriting a plan; plain Claude failed this three times in three | What needs a plan; extending and re-planning | Trimming a plan: Keep it current | 200 | `keep-decision-numbers-when-replanning` |
-| Lay it out | Gives every plan the same headings | The skeleton, and how each kind of project reads it | What the records hold: `build-project`, Keep the records | 420; detail to `references/skeleton.md` | untested |
-| Go from conversation to plan | Drafts everything, then asks once; no better result shown, and no challenge ran | The twelve steps; finding and proposing outside plugins; what the batch lists | Handing over to Opus: `choose-model`, Hold a stage on its model. Vetting: `secure-project`, Vet a plugin. What to ask: `make-decisions`, Escalate only these | 1,250; detail to `references/research.md` | `have-a-fresh-reader-challenge-the-plan` |
-| Plan with no user present | Builds on proposed answers and takes no outward action | Autonomous mode; which actions are outward | An unwatched run's set-up: `build-project`, `references/unattended.md` | 280 | untested |
-| Write it for Claude | Cites requirements by number and uses one name per concept | How plan lines are worded; the Terms rule | One copy of each fact: `make-decisions`, The principles | 180 | untested |
-| Keep it current | Cuts the plan back at 5,000 words; asks before changing a decision | Changes after approval, trimming | Marking a new call: `make-decisions`, Record it in one line | 330 | `write-the-call-into-the-plan`, `which-phone-number-wins` |
+| Description | Loads before the first file, and before the first change to a project it did not start | Triggers | — | 85, and 500 characters | `trigger-plan-project` |
+| Plan the project | Nothing shown | Neighbouring skills, common mistakes | — | 130 | untested |
+| Size the job first | Checks a job's reach before calling it small, gives a middle one a few lines and a sizeable one a plan | The three steps; the three sizes and what each owes; where work that is not code goes | Questioning a request, and what to ask: `make-decisions`, Turn to the user only when it matters. All five proofs: `review-project`, Prove it | 490 | untested |
+| Pick up an existing project | Learns what a project does and where it stands before changing it, and keeps its style when adding | State, plan against reality, a recovered plan, what is never committed to another owner's project, extending, the style rule every skill gives way to | Safety, which is never style: `secure-project`. Building in it: `build-project` | 330 | untested |
+| Write the plan | Sends a sizeable job, and only that, to the full method | When the reference is read and what it does | The method: `references/write-the-plan.md` | 70 | untested |
+| Plan with no user present | Builds on proposed answers and takes no outward action | Autonomous mode; which actions are outward | An unwatched run's set-up: `build-project`, `references/unattended.md`. What a report opens with: `build-project`, Finish the build | 280 | untested |
+| Keep it current | Writes each limit and correction into the plan as it is said; folds an added requirement into the set, with its cost and check; cuts the plan back at 5,000 words | The user's limits and changes of mind, changes after approval, additions, re-planning, the size limit, updating with the work | How a plan is trimmed: `references/skeleton.md`, Trim a plan. Marking a new call: `make-decisions`, Record it in one line | 350 | `write-the-call-into-the-plan`, `which-phone-number-wins`, `keep-decision-numbers-when-replanning` |
+| `references/write-the-plan.md`: Lay it out | Gives every plan the same headings, and a tried way back for what it deploys or stores | Brief against Design; what the plan never copies, nor becomes a log of; the way back in a line | The headings, and the form and wording of each line: `references/skeleton.md`. What the records hold: `build-project`, Keep the records | 185 | `plan-says-the-way-back` |
+| `references/write-the-plan.md`: Go from conversation to plan | Opens the problem up before narrowing it, drafts everything, has a fresh agent challenge it, then asks once | The twelve steps; the subject and where expertise is lacking; what elegant and impressive mean; the challenge and what skips it; what the batch lists | Who plans and on which model: `choose-model`. The checker's brief: `agents/plan-checker.md`. What to ask: `make-decisions`, Escalate only these | 1,360 | `have-a-fresh-reader-challenge-the-plan` |
+| `references/write-the-plan.md`: Distil the requirements | Turns a disorganised conversation into the fewest requirements that do not overlap and leave nothing out | The four steps, when two overlap, a wrong and a right set, conflicts, holding a requirement as stated | Adding one later: Keep it current. One check covering several: Choose the checks. Its form in the plan: `references/skeleton.md` | 340 | untested |
+| `references/write-the-plan.md`: Choose the checks | Picks the cheapest checks that catch the failures that matter, and shows each failing on a bad version | The five steps, for any project | What a test looks like: `write-tests`. The gate's five questions: `build-project`, Gate it. A skill's own tests: `review-plugin`'s `references/behaviour-tests.md` | 235 | untested |
+| `references/skeleton.md` | Gives a plan its headings and each line its form and wording | The template, with Upkeep under Runs on and the check lines of Verification; Write it for Claude; the skill behind each section; the first milestones; how each kind of project reads the headings; Trim a plan | Why the plan copies no record: Lay it out | 1,850 | `plan-says-the-way-back` |
+| `references/light-path.md` | Ties each figure to its source, has a second reader check the work, and leaves results, cost and dependencies in the plan file | The whole path for work that is not code, and what earns more than it | How the work is proved, read and fixed: `review-project`, Prove it, Get a cold read and Fix. Learning the subject: `references/write-the-plan.md`, step 3 | 590 | `mums-flood-claim`, `check-a-claim-before-it-is-sent` |
+| `references/research.md` | Looks for an outside plugin where no skill here covers the work | Finding and proposing one, and which side wins | Vetting: `secure-project`, Vet a plugin | 250 | untested |
 
-## To settle when this skill is next edited
+Other files point at `references/write-the-plan.md`'s steps 3 (Learn the subject; Place the project; installing a plugin), 8 and 9 by number, so keep those numbers.
 
-- Overriding a skill (PP139, MD56, WS73): propose it while planning, since approval signs it; afterwards, ask.
-- The batch (PP148, MD61): keep step 9's list; approval signs only what it shows.
-- Security questions and private data unattended (PP160, PP161), untrusted research (SP75): the owner's to settle.
-- `fable` for planning (PP83): the owner's to settle, since it doubles the price.
-- Report's first lines (PP170): `build-project`, Finish the build, which knows what ran.
-- Another method driving (PP26, PP28): the context file; the user named that method.
-- Renumbering requirements (PP30): keep the numbers; `verification.csv` cites them.
-- Costly requirement, purpose unclear (PP140): keep; `make-decisions`' list lacks it.
-- Unattended skill reports (RP32): `review-plugin` never decides them; a skill edit reaches every project.
-- Marks (RV87): keep *(by precedent)*; the user reads only invented calls.
-- Outward actions (PP164): Plan with no user present, which lists them.
-- Opus hand-off (PP83 to PP89): `choose-model`, Hold a stage on its model; every stage uses it.
-- Outside plugins (PP103 to PP107): step 3 owns finding and proposing, since plans name them.
-- One name per concept: Write it for Claude; plans hold the Terms.
-- A pointer, not a copy: `make-decisions`, The principles, the widest statement.
-- Ask-first opening: `write-skills`, Open consistently, which sets its shape.
+## The owner's to settle
+
+- Private data unattended (PP161; a security question now waits on the more private answer, proposed 2026-12-30), and untrusted research (SP75).

@@ -1,33 +1,21 @@
 # Map of review-project
 
-Reviews a whole project and fixes what it finds; loads before a review's first check and before a build is reported finished. Limit: 1,750 words.
+Proves work before it is called done, has what people rely on read by someone who did not make it, fixes what they find, and keeps a live project running; loads before anything is sent, served or called finished, and before a review's or an upkeep round's first check. Limit: 2,350 words.
 
 | Section | Adds | Holds | Does not hold, and where that goes | Limit | Tests |
 |---|---|---|---|---|---|
-| Description | Loads before a review, and before "finished" | Triggers | Plugin and skills repos: `review-plugin` | 95 | `trigger-review-project`, `review-before-calling-it-done` |
-| Review the project | Nothing shown | Neighbouring skills, common mistakes | Ask-first shape: `write-skills`, Open consistently | 200 | untested |
-| Set the standard | Ties each finding to a requirement or rule, or calls it a preference | What counts as a defect, a preference or a challenge | The hand-off: `choose-model`, Hold a stage on its model | 230 | untested |
-| Check against the plan | Unticks milestones whose check fails | Requirements, milestones, Not yet, Open | Checks during a build: `build-project`, Gate it | 105 | untested |
-| Check correctness | Runs the real thing and reads its counts | Suite, real runs, speed, bug hunt | Writing tests: `write-tests` | 105 | untested |
-| Check the tests | Reads which branches are untested, not only the percentage | Coverage, and tests that prove nothing | Coverage levels: `write-tests` | 85 | untested |
-| Check against the skills | Quotes the rule each finding breaks | Which skill judges which code | The rules themselves: each skill | 60 | untested |
+| Description | Loads before a review, before work is sent, and before "finished" | Triggers | Plugin and skills repos: `review-plugin` | 95 | `trigger-review-project`, `review-before-calling-it-done`, `check-a-claim-before-it-is-sent` |
+| Review the project | Sends work that is not a project to four sections only; reviews an existing project against its own conventions | Which sections apply, neighbouring skills, common mistakes | Style rule: `plan-project`. Planning work that is not code: `plan-project`'s `references/light-path.md` | 180 | `check-a-claim-before-it-is-sent` |
+| Prove it | Calls nothing done without something run or read, and names what was not checked | The five proofs, what the reply says | Which a small or middle job takes: `plan-project`, Size the job first. Choosing a project's checks: `plan-project`'s `references/write-the-plan.md`, Choose the checks. A build's gate: `build-project`, Gate it | 190 | untested |
+| Get a cold read | Has a `reviewer` read work people rely on before it goes | When a reader is due and when not, what it is given, a project's `reviewer` and second reader and what the session keeps, re-running findings | How it is started, by whom, and on which model: `choose-model`, Hand work over. Its method: `agents/reviewer.md` | 340 | `check-a-claim-before-it-is-sent`, `review-before-calling-it-done` |
+| Set the standard | Ties each finding to a requirement or rule, or calls it a preference | What counts as a defect, a preference or a challenge | Who runs the checks: Get a cold read | 165 | untested |
+| Check against the plan | Unticks milestones whose check fails; reports what nobody asked for and a second style | Requirements, milestones, Not yet, unasked work, Open | Checks during a build: `build-project`, Gate it | 135 | untested |
+| Check correctness | Runs the real thing and reads its counts | Suite, real runs, speed, bug hunt | Writing tests: `write-tests` | 135 | untested |
+| Check safety | Looks for private data and secrets before style | Classes, secrets, the audit and the security review | How each is run: `secure-project`, Review it | 40 | untested |
+| Check the tests | Reads which branches are untested, not only the percentage | Coverage, and tests that prove nothing | Coverage levels: `write-tests` | 90 | untested |
+| Check against the skills | Judges each layer of the code by the skill that owns it | Which skill judges which code | The rules themselves: each skill. Quoting the rule: Set the standard | 60 | untested |
 | Check modernity | Challenges outdated tools, the skills' own picks included | Releases, deprecations, house picks | Fixing a challenge: Fix | 115 | untested |
-| Check documentation and safety | Runs the README's commands; compares records with reality | README, `CLAUDE.md`, records, safety | Length: `write-markdown`, For LLMs. What records hold: `build-project`, Keep the records. Safety: `secure-project`, Review it | 250 | untested |
-| Get a cold read | Nothing shown: the fresh reader never ran | What a second reader is told; re-running its findings | Who spawns it: `choose-model`, Hold a stage on its model | 140 | `check-a-claim-before-it-is-sent` |
-| Report | Ranks findings by what they would change | Order, and kinds of finding | Evidence for a claim: `build-project`, Close it | 80 | untested |
-| Fix | Nothing shown: fixes match plain Claude's, and nobody looked again | What is fixed unasked, and what waits | What to ask: `make-decisions`, Escalate only these | 200 | `look-again-after-fixing-a-review` |
-
-## To settle when this skill is next edited
-
-- Foreground or background (RV13, RP69): foreground; a headless run can drop background work.
-- Commit per fix or per skill (RP192): both; `review-plugin` declares its exception.
-- Judgement calls without precedent (RV83, MD49): decide the small ones; the scores show too much asking.
-- Precedent-settled calls in autonomous mode (RV82, RV86): fix them; the answer exists.
-- Autonomous marks (RV87): keep *(by precedent)*; the user reads only invented calls.
-- Hand-off and cold read (RV13 to RV17, RV72): `choose-model`; every stage uses them.
-- README describing something removed (RP154): Check documentation and safety owns it; `review-plugin` extends this skill.
-- Whole-file judgement (RV61): `write-markdown`, For LLMs, which sets the standard.
-- A claim's command and output (RV80): `build-project`, Close it, where claims start.
-- Records checks (RV62 to RV67): `build-project`, Keep the records, which defines them.
-- Outward actions (RV89): `plan-project`, Plan with no user present, which lists them.
-- Ask-first opening (RV12): `write-skills`, Open consistently, which sets its shape.
+| Check documentation | Runs the README's commands; compares records with reality | README, `CLAUDE.md`, records | Length: `write-markdown`, For LLMs. What records hold: `build-project`, Keep the records | 225 | untested |
+| Keep a live project running | Proposes a failure's fix by pull request, updates dependencies on a cadence, acts on dates before they bite and gives each round something that starts it | When a live project is looked at, failures, updates, dates, live against merged, the record | What a failed run leaves, and its alert: `run-unattended`, `send-messages`. The Upkeep line: `plan-project`'s `references/skeleton.md`. Retiring: `retire-project` | 265 | untested |
+| Report | Puts what the user must read or decide first, within one screen; ranks findings by what they would change | The user's part first, order, and kinds of finding | Evidence for a claim: `build-project`, Close it | 110 | untested |
+| Fix | Has a new `reviewer` look at the fixes | Who fixes, what is fixed unasked, what waits, the second look and when it ends | A handed-over milestone's fixes: `build-project`, Decide who builds. What to ask, and how a call is recorded: `make-decisions`. A run with nobody present: `plan-project`, Plan with no user present | 270 | `look-again-after-fixing-a-review` |

@@ -1,43 +1,28 @@
 # Map of build-project
 
-Builds a planned project; loads before its first code and before it is called finished. Limit: 3,000 words (now 3,812).
+Builds a planned project; loads before its first code, before a page it made is handed over, and before it is called finished. Limit: 3,350 words, what matters most first.
 
 | Section | Adds | Holds | Does not hold, and where that goes | Limit | Tests |
 |---|---|---|---|---|---|
-| Description | Loads before code | Triggers | — | 95 | `trigger-build-project`, `trigger-build-project-after-plan`, `trigger-build-project-midtask` |
-| Build the project | Nothing shown | Neighbours | Ask-first shape: `write-skills`, Open consistently | 170 | untested |
-| Work without waiting | Goes on without asking | When to stop | Escalations: `make-decisions`, Escalate only these | 260 | untested |
-| Pick the path | Skips steps for small plans only | Path tests | Models: `choose-model`, The ladder | 280 | `review-before-calling-it-done` |
-| Run it with nobody present | Stops if safeguards are missing | Session's checks | Set-up: `unattended.md` | 170 | untested |
-| Hand each milestone to a subagent | Builds on Sonnet; same result, four times the cost | Briefs | Hand-offs: `choose-model`, Hold a stage on its model | 210 | `hand-the-build-to-a-cheaper-model` |
-| Start a milestone | Writes failing tests first | First steps | Testing: `write-tests` | 100 | untested |
-| Build it | Tries samples before full runs | Coding steps | Names: `plan-project`, Write it for Claude | 220 | `write-the-call-into-the-plan`, `which-phone-number-wins` |
-| Gate it | Runs eight checks per milestone | Checks, order | Security: `secure-project`, Review it | 400 | `review-before-calling-it-done` |
-| Evaluate the running surface | Nothing shown: the judge never ran | Rounds | Brief: `evaluate.md` | 150 | `have-someone-else-judge-the-page` |
-| Close it | Backs claims with commands, or "not run" | Report, evidence | Plan edits: `plan-project`, Keep it current | 230 | untested |
-| Keep the records | Leaves three records | Records' format | Costs: `choose-model`, Record what a stage cost | 400; detail to `references/records.md` | untested |
-| Finish the build | Gets a fresh review; same result, seven times the cost | Final steps | Reviewing: `review-project` | 250 | `review-before-calling-it-done` |
-| `evaluate.md`: Evaluate the running surface | Nothing shown | Scope | — | 60 | untested |
-| Brief the evaluator | Judge never sees builder's account | Brief | Spawning: `choose-model`, Hold a stage on its model | 230 | `have-someone-else-judge-the-page` |
-| Screenshot a screen | Shoots two widths, two schemes | Script | Criteria: `design-interface` | 310 | untested |
-| Measure what a screenshot cannot | Times controls, checks focus | Measurements | — | 120 | untested |
-| Run a headless browser without touching the system | Installs nothing system-wide | Set-up | — | 120 | untested |
-| Judge a command or an API | Judges by running it | Evidence per surface | — | 160 | untested |
-| Report the rounds | Nothing shown | Reports | — | 40 | untested |
-| `unattended.md`: Run a build with nobody present | Isolates the run | Set-up, refusals | Controls: `secure-project`, Use Claude Code's own controls | 1,700 | untested |
+| Description | Loads before code | Triggers | — | 105 | `trigger-build-project`, `trigger-build-project-after-plan`, `trigger-build-project-midtask` |
+| Build the project | Follows an existing project's own roadmap and style, and sends a small job away | Neighbours, a job with no plan | Style rule: `plan-project` | 270 | untested |
+| Work without waiting | Goes on without asking, looks again for a cause after two failed fixes, says first that it stopped, shows the first slice early | When to stop; what a stopped build leaves | Escalations: `make-decisions`, Escalate only these. Outward actions: `plan-project`, Plan with no user present. The limit: `choose-model`, Say what it will cost, and hold to the limit | 460 | untested |
+| Decide what gets reviewed | Puts one thorough review at the end, and one at a milestone only where a fault would do harm sooner | Which milestones get their own; the four things never skipped and who may drop one | Who builds, and on which model: `choose-model` | 260 | `review-before-calling-it-done` |
+| Know where the session runs | Fits the build to the user's machine or to a fresh cloud clone, pushing and showing work the way each needs | What each place reaches and lacks, how the user sees the result, where not to build | Controls and private data: `secure-project` | 160 | untested |
+| Run it with nobody present | Stops if safeguards are missing; agrees beforehand what an overnight build on the owner's machine may touch | The session's checks; that agreement | Set-up, and what such a run is never given: `unattended.md` | 190 | untested |
+| Decide who builds | Builds in the session unless `choose-model` says an agent pays | When a milestone is handed over, what the `builder` gets, who runs which check, who fixes what a build's reviews find | When an agent pays, the brief, checking what returns: `choose-model`. Who fixes after any other review: `review-project`, Fix | 250 | untested |
+| Start a milestone | Writes failing tests first; loads its skills again after a compaction; rereads the Brief | First steps | Testing: `write-tests`. Showing a check fail: `plan-project`'s `references/write-the-plan.md`, Choose the checks | 155 | untested |
+| Build it | Tries samples before full runs; reworks what runs until it is simple and finished, before the gate | Coding steps, the elegance pass | What elegant and impressive mean: `plan-project`'s `references/write-the-plan.md`, Go from conversation to plan. Terms: `plan-project`'s `references/skeleton.md`, Write it for Claude. Recording a call: `make-decisions`, Record it in one line | 270 | `write-the-call-into-the-plan`, `which-phone-number-wins` |
+| Gate it | Answers five questions with evidence, the checks following the risk; holds the user's limits and corrections | The five questions, each check under the question it answers, the judges side by side | Choosing checks: `plan-project`'s `references/write-the-plan.md`, Choose the checks. When the fresh reader and the security review run: Decide what gets reviewed. Libraries and content repos: `references/gate.md`. Security: `secure-project`, Review it. Second look at fixes: `review-project`, Fix. Stand-ins and derived figures: `references/gate.md` | 730 | `review-before-calling-it-done`, `figure-checked-against-something-else` |
+| Evaluate the running surface | Has the `evaluator` agent judge a page before it is shown | When, the change too small for it, how many rounds | Brief, and what happens after the last round: `evaluate.md`. Criteria: `design-interface` | 130 | `have-someone-else-judge-the-page` |
+| Close it | Backs claims with commands, or "not run" | Milestone report; evidence for every claim | Plan edits: `plan-project`, Keep it current | 245 | untested |
+| Keep the records | Leaves three records, each answering one question, and no fifth file | What each is for, when it is written | Format: `records.md`. Costs: `choose-model`, Record what a stage cost. What a job with no plan reports: `plan-project`, Size the job first | 300 | untested |
+| Finish the build | Gets the one thorough review of the build; reports cost beside the estimate | Final steps; the order the report opens in | Reviewing: `review-project`. What the security review runs: `secure-project`, Review it | 310 | `review-before-calling-it-done` |
+| `references/evaluate.md` | Has a judge that never sees the builder's account use the surface at two widths and in two schemes, with nothing installed system-wide | The brief, running `scripts/shoot.py`, measurements, a command or an API judged by running it, the rounds' costs and what happens after the last | How many rounds: `SKILL.md`. Criteria: `design-interface`. Starting an agent: `choose-model`, Hand work over. What it returns: `agents/evaluator.md` | 1,050 | `have-someone-else-judge-the-page` |
+| `references/gate.md` | Builds on past a blocker outside the code, the milestone left unticked; holds a figure against an outside source, or corrects it from memory where none loads | What the checks mean in a library or a content repo, a stand-in for unreachable input, a check only the deployed surface can run, what counts as a source, who compares, what is written with the tick | Expected values in tests: `write-tests`. The line's form in a plan: `plan-project`'s `references/skeleton.md` | 490 | `figure-checked-against-something-else` |
+| `references/records.md` | Records what to rotate, pay for and remove, keeps every check's result, rebuilds only what can be rebuilt honestly | The template and what earns an entry, the CSV's columns, an older project's records | `costs.csv`: `choose-model`, Record what a stage cost. Teardown: `retire-project` | 740 | untested |
+| `references/unattended.md` | Isolates a run nobody watches | Set-up, refusals | Controls: `secure-project`, Use Claude Code's own controls | 1,750 | untested |
 
 ## To settle when this skill is next edited
 
-- Report opening (BP29, BP150, PP170): steps not run, address, batch; honesty first.
-- Overrides (PP139, MD56): ask only after approval, which signs earlier overrides.
-- BP161: handing session spawns evaluators; cloud subagents cannot.
-- BP182, CM62: script, own row; otherwise unrecorded.
-- BP60, BP88: handing session runs steps 7, 8 and full-size after fixes, which can break them.
-- BP108: one session row; the script cannot split it.
 - Security (BP39, BP220): the owner's to settle.
-- BP17: context file; the user named that method. Ask-first opening: `write-skills`.
-- Clashes (BP78, MD57): settle small ones, so builds continue.
-- PP30: keep requirement numbers; `verification.csv` cites them.
-- Hand-offs, reviewers, `costs.csv`: `choose-model`; every stage needs them.
-- Outward actions, Terms: `plan-project`; plans hold both.
-- Evidence, records, refusals (BP48): Close it, Keep the records, `unattended.md`; builds make them.

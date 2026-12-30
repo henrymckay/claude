@@ -10,16 +10,17 @@ When a skill steers Claude wrong, the gap is filed and a sweep fixes it.
 
 Each plugin installs on its own and names any skill it needs from a plugin you left out.
 
-- **`manage-project`** — a project's life from a loose conversation to a reviewed build.
-  - [`plan-project`](plugins/manage-project/skills/plan-project) drafts one `PLAN.md` and asks one batch of questions.
+- **`manage-project`** — a project's life, code or not, from a loose conversation to checked work.
+  - [`plan-project`](plugins/manage-project/skills/plan-project) sizes a job and distils one `PLAN.md`, with one batch of questions and a fresh agent's challenge.
   - [`build-project`](plugins/manage-project/skills/build-project) builds it milestone by milestone behind a gate that runs the product.
-  - [`review-project`](plugins/manage-project/skills/review-project) reviews against the plan and the skills, then fixes what it finds.
+  - [`review-project`](plugins/manage-project/skills/review-project) has an agent that did not make the work check it, then fixes what it finds.
   - [`retire-project`](plugins/manage-project/skills/retire-project) tears a project down from its records, confirming each removal.
-  - [`choose-model`](plugins/manage-project/skills/choose-model) runs each stage on the right model and records its cost.
+  - [`choose-model`](plugins/manage-project/skills/choose-model) decides who does the work, on which model, within a cost limit.
   - [`make-decisions`](plugins/manage-project/skills/make-decisions) settles an open question from the nearest precedent.
   - [`secure-project`](plugins/manage-project/skills/secure-project) keeps private data and credentials where their class allows, and says how to set Claude Code's own permission controls and sandbox.
   - [`use-git`](plugins/manage-project/skills/use-git) sets branching and [Conventional Commits](https://www.conventionalcommits.org).
   - [`write-markdown`](plugins/manage-project/skills/write-markdown) writes Markdown for humans and for models.
+  - Four agents work apart from the session: `plan-checker` challenges a plan, `builder` builds one milestone, `evaluator` uses a page as its reader would and `reviewer` reads finished work.
 - **`design-project`** — what a project shows and holds, settled before it is built.
   - [`design-interface`](plugins/design-project/skills/design-interface) sets one house look and a bar for every surface: screen, alert, command line, API, README.
   - [`design-pipeline`](plugins/design-project/skills/design-pipeline) shapes each table's grain, loads and freshness, daily or intraday.
@@ -41,8 +42,9 @@ Each plugin installs on its own and names any skill it needs from a plugin you l
   - [`deploy-project`](plugins/run-project/skills/deploy-project) picks a free or near-free host for each artefact.
   - [`send-messages`](plugins/run-project/skills/send-messages) decides how a job reaches you.
 - **`maintain-plugin`** — keeping plugins like these healthy, yours or anyone's.
-  - [`write-skills`](plugins/maintain-plugin/skills/write-skills) sets how a skill is named, described and structured.
+  - [`write-skills`](plugins/maintain-plugin/skills/write-skills) decides whether a need wants a skill and how one is written.
   - [`review-plugin`](plugins/maintain-plugin/skills/review-plugin) works through skill feedback and checks a plugin for drift.
+  - Three agents keep whoever edits a skill from judging it: `skill-tester`, `skill-editor` and `skill-reviewer`.
 
 ## 🛠️ Install
 
@@ -70,32 +72,33 @@ With symlinks, merge the `Stop` entry of `maintain-plugin`'s [`hooks.json`](plug
 
 ## 🎛️ Configure
 
-- **Feedback** — `claude plugin configure maintain-plugin` sets `feedback` to `issues` (the default), `file` or `off`.
+- **Feedback** — `/plugin configure maintain-plugin@henrymckay` sets `feedback` to `issues` (the default), `file` or `off`.
   Use `file` on a machine whose work must not reach a public tracker.
-- **`CLAUDE.md`** — only your own rules with the plugins installed, since each plugin prints its skill list into every session and subagent, like the owner's [`installed.md`](instructions/installed.md); with symlinks, [`symlinked.md`](instructions/symlinked.md) adds the skill list, plugin map and feedback rule.
+  `off` drops the rule, but not the check a small model makes after each reply.
+- **`CLAUDE.md`** — only your own rules with the plugins installed, since each plugin prints its skill list into sessions and working subagents, like the owner's [`installed.md`](instructions/installed.md); with symlinks, [`symlinked.md`](instructions/symlinked.md) adds the skill list, plugin map and feedback rule.
 
 ## 🧩 Companions
 
 From Anthropic's [official marketplace](https://github.com/anthropics/claude-plugins-official); each skill using one works without it.
 
-- **`skill-creator`** tests a skill with and without it and tunes its description, for `write-skills`.
-- **`plugin-dev`** checks hooks, manifests, agents and commands, for `review-plugin`.
+- **`skill-creator`** drafts and tests a skill and tunes its description, for `write-skills`.
+- **`plugin-dev`** checks hooks, manifests, agents and skills, for both `maintain-plugin` skills.
 - **`commit-commands`** runs the commit and pull request flows `use-git` sets conventions for.
 - **`pyright-lsp`**, **`typescript-lsp`** and **`claude-security`** for type errors and security.
 
-Beyond these, `plan-project` looks for an outside plugin where no skill here covers a project's language or domain, and proposes it for you to install.
+`plan-project` also looks for an outside plugin where no skill here covers a language or domain, and proposes it.
 
 ## 🔁 Feedback and sweeps
 
-1. **Feedback** — when a skill steers Claude wrong, Claude files an issue labelled `skill-feedback` on the plugin's repository.
+1. **Feedback** — when a skill steers Claude wrong, Claude files an issue labelled `skill-feedback` on the plugin's repository, or offers it in its report where you cannot push.
    A `Stop` hook sends Claude back if it forgot.
-2. **Sweep** — [`review-plugin`](plugins/maintain-plugin/skills/review-plugin) works through the open issues, runs every drift check, and ends with a read-only review on the top model.
-   It runs weekly, or when you say "review the skills".
+2. **Sweep** — [`review-plugin`](plugins/maintain-plugin/skills/review-plugin) works through the open issues and runs every drift check, on schedule or when asked.
+   One you start also ends with a read-only review on the top model.
 3. **Pull request** — each sweep lands as one pull request whose body is its report.
 
 Each plugin's `evals/` holds a casual prompt that should fire each skill, and, where a neighbour could claim one, a prompt that should not.
 Pass `--trust-plugin` only for a plugin whose source you have read.
-Add `--scaffold --allow-tools Write` where a case starts from a prepared folder, as the mid-task ones do.
+Add `--scaffold --allow-tools Write` where a case starts from a prepared folder.
 
 ```bash
 cd plugins/write-code

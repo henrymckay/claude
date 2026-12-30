@@ -16,7 +16,7 @@ How a deployed job or assistant reaches a person: the failure alert, the digest 
 It builds on `run-unattended`, whose exit code and `status` command say when a message is earned, `store-data`, whose manifest holds the digest's counts, and `secure-project`, which says what a message may carry; the Stop and Notification hooks and the PushNotification tool are Claude Code's own and not covered here.
 Three mistakes account for most messages nobody reads: a success message every night, or a push for every event a monitor finds, so the one that matters scrolls past with the rest; a secret pasted into the unit file or the message body; and a channel that needs a Mac awake, chosen for a job that runs in the cloud.
 
-**In an existing project, ask first.** Where a repo already has a notification channel, check with the user whether to keep it or apply these picks, and prefer these unless they choose to keep theirs.
+**In an existing project, keep its notification channel** when adding to it, and apply this skill when starting, rewriting or restyling one, or when the user asks.
 
 ## Decide what deserves a message
 

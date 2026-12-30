@@ -1,0 +1,100 @@
+id,fate,where,note
+CM1,kept,"choose-model, frontmatter",
+CM2,kept,"choose-model, frontmatter",
+CM3,kept,"choose-model, frontmatter",
+CM4,reworded,"choose-model, frontmatter",Promises what to hand a subagent and what to keep in place of holding a stage on its model; editing skills is named only in the ladder.
+CM5,kept,"choose-model, Choose the model (opening)",
+CM6,moved,"agents/builder.md, reviewer.md, plan-checker.md; choose-model, opening and The ladder","The model and effort now sit in each agent file; the plan-checker is at xhigh; a plan runs on Opus by plan-project, which no longer sets an effort."
+CM7,kept,"choose-model, Choose the model (opening)",
+CM8,kept,"choose-model, Choose the model (opening)",
+CM9,merged,"choose-model, Hold a stage on its model",With CM30; the third opening mistake is now a subagent for work small enough for the session.
+CM10,kept,"choose-model, Choose the model (opening)",
+CM11,reworded,"choose-model, The ladder",A stage with a preset agent runs on what its file sets; the table covers the rest.
+CM12,reworded,"choose-model, The ladder; agents/reviewer.md","Reviewing left the table for reviewer.md (opus, high); planning, editing skills and challenges stay at high."
+CM13,moved,"maintain-plugin: agents/outside-reviewer.md; review-plugin, Review it from outside","fable at max, read-only, once a sweep, with its reason."
+CM14,moved,"agents/builder.md; build-project, Pick the path and Hand each milestone to a subagent","Sonnet at medium and the small-path exception stand; the reason (the plan has decided, the gate catches the rest) is gone."
+CM15,reworded,"choose-model, The ladder; agents/evaluator.md","The evaluator left the table for its own file, at the same model and effort."
+CM16,kept,"choose-model, The ladder",
+CM17,reworded,"choose-model, The ladder","Contradiction settled: graders and hooks stay on haiku, trigger tests run on the building model, sonnet at medium."
+CM18,reworded,"choose-model, The ladder",Adds that the rung is raised through the Agent tool's model.
+CM19,kept,"choose-model, The ladder",
+CM20,reworded,"choose-model, Set the model from inside Claude","Not accepted: no longer says the docs claim that a frontmatter model applies to the end of the turn, so a reader of the docs would undo the rule."
+CM21,kept,"choose-model, Set the model from inside Claude",
+CM22,reworded,"choose-model, Set the model from inside Claude",Same numbers; adds that build-project was then set to medium.
+CM23,reworded,"choose-model, Set the model from inside Claude",Adds that even high lowers a session set above it and that a role's effort goes in its agent's file.
+CM24,kept,"choose-model, Set the model from inside Claude",
+CM25,reworded,"choose-model, Set the model from inside Claude","Gives the order in full; adds that effort is the tool's, then the file's, with CLAUDE_CODE_EFFORT_LEVEL above both."
+CM26,reworded,"choose-model, Set the model from inside Claude",The switch at the plan-mode boundary is left to be understood.
+CM27,kept,"choose-model, Set the model from inside Claude",
+CM28,kept,"choose-model, Set the model from inside Claude",
+CM29,reworded,"choose-model, Hold a stage on its model; choose-model, Set the model from inside Claude","The conclusion stays in Hold a stage, the measurement moved to Set the model."
+CM30,reworded,"choose-model, Hold a stage on its model",Adds the exception for small work.
+CM31,reworded,"choose-model, Hold a stage on its model","Small work stays in the session; everything else is handed over in the foreground, to a preset agent without model or effort, else with both from the ladder."
+CM32,kept,"choose-model, Hold a stage on its model",
+CM33,merged,"choose-model, Set the model from inside Claude",With CM25: the tool's model comes first.
+CM34,reworded,"choose-model, Hold a stage on its model","Adds what an interactive session does where it cannot wait: report, tick and build nothing on the stage."
+CM35,kept,"choose-model, Hold a stage on its model",
+CM36,kept,"choose-model, Hold a stage on its model",
+CM37,reworded,"choose-model, Hold a stage on its model","Turned round: small work stays, judged from the plan's counts and never the prompt's word; that a short stage costs cents more gave way to a measured four times."
+CM38,reworded,"choose-model, Hold a stage on its model","Not accepted in part: the same three exceptions, but the plan on an Opus session leant on plan-project's frontmatter for high effort, which is gone and not replaced."
+CM39,kept,"choose-model, Hold a stage on its model",
+CM40,kept,"choose-model, Hold a stage on its model",
+CM41,reworded,"choose-model, Hold a stage on its model; agents/builder.md",Said only to a general subagent; the agent files carry it themselves.
+CM42,kept,"choose-model, Hold a stage on its model",
+CM43,reworded,"choose-model, Hold a stage on its model","The main session starts every agent, where it was the session that handed the stage over."
+CM44,kept,"choose-model, Hold a stage on its model",
+CM45,reworded,"choose-model, Hold a stage on its model; agents/builder.md; build-project, Hand each milestone to a subagent",The builder that judged its own work is now told in builder.md and build-project.
+CM46,kept,"choose-model, Hold a stage on its model",
+CM47,merged,"choose-model, Spend tokens well within a stage",One sentence with CM48.
+CM48,merged,"choose-model, Spend tokens well within a stage",One sentence with CM47; output's quarter or less is the remainder of the figure kept.
+CM49,kept,"choose-model, Spend tokens well within a stage",
+CM50,kept,"choose-model, Spend tokens well within a stage",
+CM51,kept,"choose-model, Spend tokens well within a stage",
+CM52,reworded,"choose-model, Spend tokens well within a stage",The instruction not to leave a large session idle is left to the cost given; date moved to 2026-12-29.
+CM53,reworded,"choose-model, Spend tokens well within a stage",The reason (a compaction loses nothing the record lacks) is gone; the rule is whole.
+CM54,dropped,hooks/compact.md,"Accepted: a duplicate of the hook, which does it unasked."
+CM55,reworded,"choose-model, Record what a stage cost",Adds the evaluator's row; the coordinating session is now the main session.
+CM56,kept,"choose-model, Record what a stage cost",
+CM57,kept,"choose-model, Record what a stage cost",
+CM58,kept,"choose-model, Record what a stage cost",
+CM59,kept,"choose-model, Record what a stage cost",
+CM60,kept,"choose-model, Record what a stage cost",
+CM61,kept,"choose-model, Record what a stage cost",
+CM62,reworded,"choose-model, Record what a stage cost","Contradiction settled: an agent the main session started, an evaluator included, gets its own row; nested ones still count in their stage."
+CM63,kept,"choose-model, Record what a stage cost",
+CM64,reworded,"choose-model, Record what a stage cost","Adds an optional source column, filled in by hand, for rows no transcript backs."
+CM65,kept,"choose-model, Record what a stage cost",
+CM66,kept,"choose-model, Record what a stage cost",
+CM67,kept,"choose-model, Record what a stage cost",
+CM68,kept,"choose-model, Record what a stage cost",
+CM69,kept,"choose-model, Record what a stage cost",
+CM70,reworded,"choose-model, Leave to the user",Example changed from starting a build on Sonnet to setting /effort high before a plan.
+CM71,kept,"choose-model, Leave to the user",
+CM72,kept,"choose-model, Leave to the user",
+CM73,reworded,"choose-model, Leave to the user",Adds that Opus 5.5 and later start at medium; the frontmatter as a way to set it is now only in Set the model.
+CM74,reworded,"choose-model, Know the prices",Read again on 2026-12-29.
+CM75,kept,"choose-model, Know the prices",
+CM76,reworded,"choose-model, Know the prices","Now Opus 5.6, same prices."
+CM77,reworded,"choose-model, Know the prices","Now Sonnet 5.6, same prices."
+CM78,kept,"choose-model, Know the prices",
+CM79,kept,"choose-model, Know the prices",
+CM80,kept,"choose-model, Know the prices",
+CM81,kept,"choose-model, Know the prices",
+CM82,kept,"choose-model, Know the prices",
+CM83,kept,"choose-model, scripts/costs.py",
+CM84,kept,"choose-model, scripts/costs.py",
+CM85,kept,"choose-model, scripts/costs.py",
+CM86,kept,"choose-model, scripts/costs.py",
+CM87,kept,"choose-model, scripts/costs.py",
+CM88,kept,"choose-model, scripts/costs.py",
+CM89,kept,"choose-model, scripts/costs.py",
+CM90,kept,"choose-model, scripts/costs.py",
+CM91,kept,"choose-model, scripts/costs.py",
+CM92,kept,"choose-model, scripts/costs.py",
+CM93,kept,"choose-model, scripts/costs.py",
+CM94,kept,"choose-model, scripts/costs.py",
+CM95,kept,"choose-model, scripts/costs.py",
+CM96,kept,"choose-model, scripts/costs.py",
+CM97,kept,"choose-model, scripts/costs.py",
+CM98,kept,"choose-model, scripts/costs.py",
+CM99,kept,"choose-model, scripts/costs.py",

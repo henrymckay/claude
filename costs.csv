@@ -103,3 +103,67 @@ agents,cache_read,cache_write,dollars,effort,input,model,output,session,source,s
 1,313431,64605,0.48,high,12,claude-opus-5-6,4921,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 4: reviewer, second look at the rule on cutting",2026-12-29,0.7
 9,,,4.14,,,claude-opus-5-6,,f8546d5d-e87d-415d-b61f-2d93a916f2e8,claude plugin eval's totals,"rebuild step 4: tests of the rule on cutting, two rounds",2026-12-29,
 3,,,1.86,,,claude-opus-5-6,,f8546d5d-e87d-415d-b61f-2d93a916f2e8,claude plugin eval's totals,rebuild step 4: maintain-plugin's visible tests on the final wording,2026-12-29,
+1,2412138,135323,2.34,xhigh,52,claude-opus-5-6,59065,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 5: test writer, debugging and work that is not code",2026-12-29,12.1
+18,,,3.83,,,claude-opus-5-6,,f8546d5d-e87d-415d-b61f-2d93a916f2e8,claude plugin eval's totals,rebuild step 5: plain runs while writing the new tests,2026-12-29,
+1,2132393,151977,2.20,xhigh,38,claude-opus-5-6,50763,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 5: editor, make-decisions and write-markdown",2026-12-29,6.7
+1,2407523,163936,2.36,xhigh,40,claude-opus-5-6,53067,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 5: editor, review-project, use-git and retire-project",2026-12-29,6.9
+1,2120538,183431,2.40,xhigh,34,claude-opus-5-6,53160,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 5: editor, build-project",2026-12-29,7.5
+1,3309590,191096,2.82,xhigh,48,claude-opus-5-6,60185,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 5: editor, plan-project",2026-12-29,7.7
+6,,,2.12,,,claude-opus-5-6,,f8546d5d-e87d-415d-b61f-2d93a916f2e8,claude plugin eval's totals,rebuild step 5: tests of make-decisions and write-markdown,2026-12-29,
+1,3029953,197101,2.83,xhigh,46,claude-opus-5-6,62018,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 5: editor, choose-model and the four agents",2026-12-29,8.0
+1,615213,100919,1.87,xhigh,16,claude-opus-5-6,61895,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,rebuild step 6: writer of the two projects,2026-12-29,8.8
+1,1741939,187680,1.91,xhigh,28,claude-opus-5-6,30977,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 5: rule keeper, six skills old against new",2026-12-29,4.1
+1,1266117,187851,1.83,xhigh,22,claude-opus-5-6,31799,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 5: rule keeper, plan-project and build-project old against new",2026-12-29,4.1
+14,,,7.53,,,claude-opus-5-6,,f8546d5d-e87d-415d-b61f-2d93a916f2e8,claude plugin eval's totals,"rebuild step 5: manage-project's visible tests, first round",2026-12-29,
+1,3524193,196279,2.60,xhigh,50,claude-opus-5-6,45833,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 5: editor, joining the five edits",2026-12-29,6.1
+1,656681,129138,1.21,xhigh,16,claude-opus-5-6,21630,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 5: reviewer, plan-project, build-project, choose-model and the agents",2026-12-29,3.1
+1,391064,94897,0.79,xhigh,12,claude-opus-5-6,11913,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 5: reviewer, make-decisions, review-project, write-markdown and the start-up text",2026-12-29,1.7
+3,,,1.63,,,claude-opus-5-6,,f8546d5d-e87d-415d-b61f-2d93a916f2e8,claude plugin eval's totals,rebuild step 5: the figure test on the joined text,2026-12-29,
+1,1829862,152551,2.09,xhigh,34,claude-opus-5-6,47999,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 5: editor, what the reviewers sent back",2026-12-29,6.3
+,,,5.12,,,claude-opus-5-6,,5e022456-724a-46ce-be29-2acaac3c6190,claude -p result totals,"rebuild step 6: the code project, plain Claude and a paragraph of method",2026-12-29,18.3
+,,,2.71,,,claude-opus-5-6,,5b3762ee-253b-4d54-8172-506f1c5e677c,claude -p result totals,"rebuild step 6: the grant application, plain Claude and a paragraph of method",2026-12-29,
+15,,,5.06,,,claude-opus-5-6,,f8546d5d-e87d-415d-b61f-2d93a916f2e8,claude plugin eval's totals,"rebuild step 5: the figure test and every trigger test, after the reviews' fixes",2026-12-29,
+1,422238,96264,0.86,xhigh,12,claude-opus-5-6,14466,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 5: reviewer, second look at the fixes",2026-12-29,2.1
+13,,,5.21,,,claude-opus-5-6,,f8546d5d-e87d-415d-b61f-2d93a916f2e8,claude plugin eval's totals,"rebuild step 5: the hidden tests, and the visible tests the last fixes touched",2026-12-29,
+1,463256,54924,0.67,xhigh,18,claude-opus-5-6,15247,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 5: editor, applying a settled decision",2026-12-29,2.2
+4,,,1.13,,,claude-opus-5-6,,f8546d5d-e87d-415d-b61f-2d93a916f2e8,claude plugin eval's totals,"rebuild step 5: the once-hidden case after its fix, and its sibling",2026-12-29,
+3,,,1.61,,,claude-opus-5-6,,f8546d5d-e87d-415d-b61f-2d93a916f2e8,claude plugin eval's totals,rebuild step 5: three safety-related visible tests on the final wording,2026-12-29,
+,,,2.66,,,claude-opus-5-6,,95fb45ff-7fd7-477a-9c84-bf8b513bb78b,claude -p result totals,rebuild step 6: the grant application with the plugins,2026-12-29,5.9
+1,435171,85987,0.71,xhigh,16,claude-opus-5-6,9693,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,rebuild step 6: blind judge of the grant application,2026-12-29,1.8
+1,,,6.97,max,,claude-fable-5-2,,7ec47386-f548-4c27-bf6a-a97f5f63bfc7,claude -p result totals,rebuild step 6: last outside review,2026-12-29,
+1,1414770,181653,2.14,xhigh,26,claude-opus-5-6,47287,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 7: rule keeper, the review page",2026-12-29,6.2
+1,640627,84030,1.02,xhigh,20,claude-opus-5-6,23441,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 6: editor, the outside review's findings",2026-12-29,3.2
+1,222277,49676,0.38,xhigh,10,claude-opus-5-6,4296,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 6: reviewer, the last five fixes",2026-12-29,0.6
+5,,,1.48,,,claude-opus-5-6,,f8546d5d-e87d-415d-b61f-2d93a916f2e8,claude plugin eval's totals,rebuild step 6: tests of the lines the last fixes changed,2026-12-29,
+0,,,13.61,,,claude-opus-5-6,,f8546d5d-e87d-415d-b61f-2d93a916f2e8,"costs.py on the session's transcript, plus 0.40 for its last turns",rebuild steps 4 to 7: coordinator,2026-12-29,
+2,46108619,1164586,34.80,xhigh,444,claude-fable-5-2,348252,af22668b-d3fa-40d7-853f-3a6c448dd793,costs.py on the agent's transcript,upgrade: both plugins to R1 to R28,2026-12-30,61.5
+1,7527236,301866,5.91,xhigh,74,claude-opus-5-6,144726,af22668b-d3fa-40d7-853f-3a6c448dd793,costs.py on the agent's transcript,upgrade: round 1's four cases,2026-12-30,34.9
+1,3579167,324553,3.19,xhigh,42,claude-opus-5-6,42772,af22668b-d3fa-40d7-853f-3a6c448dd793,costs.py on the agent's transcript,upgrade: check that no rule was lost,2026-12-30,68.7
+1,2760344,301676,2.93,xhigh,34,claude-opus-5-6,43525,af22668b-d3fa-40d7-853f-3a6c448dd793,costs.py on the agent's transcript,upgrade: check the needs are met,2026-12-30,68.9
+1,15257471,551442,8.15,xhigh,126,claude-opus-5-6,117056,af22668b-d3fa-40d7-853f-3a6c448dd793,costs.py on the agent's transcript,upgrade: fixes from the two checks,2026-12-30,86.0
+4,,,0.97,,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,claude plugin eval's totals,upgrade: round 1's cases run once on careless work,2026-12-30,
+0,,,5.32,,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,"the session's replies since the owner's go, at costs.py's prices",upgrade: coordinator,2026-12-30,
+1,1295673,198766,1.90,xhigh,22,claude-opus-5-6,32577,af22668b-d3fa-40d7-853f-3a6c448dd793,costs.py on the agent's transcript,owner's read-through: check each skill's sections,2026-12-30,10.7
+4,4317561,743252,8.66,xhigh,80,claude-opus-5-6,184170,af22668b-d3fa-40d7-853f-3a6c448dd793,costs.py on the agents' transcripts,owner's read-through: simplify,2026-12-30,7.8
+1,1433893,258997,2.96,xhigh,20,claude-opus-5-6,68995,af22668b-d3fa-40d7-853f-3a6c448dd793,costs.py on the agent's transcript,owner's read-through: test for overlap,2026-12-30,9.6
+1,4088538,327103,3.49,xhigh,46,claude-opus-5-6,51988,af22668b-d3fa-40d7-853f-3a6c448dd793,costs.py on the agent's transcript,owner's read-through: check that no rule was lost,2026-12-30,19.3
+1,2001799,260343,2.50,xhigh,28,claude-opus-5-6,39863,af22668b-d3fa-40d7-853f-3a6c448dd793,costs.py on the agent's transcript,owner's read-through: check against the owner's words,2026-12-30,18.0
+0,,,11.96,,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,"the session's replies since the last row, at costs.py's prices",owner's read-through: coordinator,2026-12-30,
+10,120220,75766,0.87,medium,20,claude-opus-5-6,11903,af22668b-d3fa-40d7-853f-3a6c448dd793,claude -p's own cost report,pre-test checks: plain Claude on ten everyday jobs,2026-12-30,0.3
+1,318138,146919,1.80,xhigh,12,claude-opus-5-6,28001,af22668b-d3fa-40d7-853f-3a6c448dd793,claude -p's own cost report,pre-test checks: its answers against the plugins,2026-12-30,3.7
+6,1724107,661800,7.99,xhigh,72,claude-opus-5-6,117411,af22668b-d3fa-40d7-853f-3a6c448dd793,claude -p's own cost report,pre-test checks: Anthropic's reviewers,2026-12-30,3.2
+1,1655329,230245,6.83,max,32,claude-fable-5-2,70374,af22668b-d3fa-40d7-853f-3a6c448dd793,claude -p's own cost report,pre-test checks: cold outsider,2026-12-30,10.7
+0,,,4.21,,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,"the session's replies since the last row, at costs.py's prices",pre-test checks and fixes: coordinator,2026-12-30,
+14,,,2.96,medium,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,claude plugin eval's own cost report,test round 1: trigger suites of both plugins,2026-12-30,1.0
+1,,,1.29,medium,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,claude plugin eval's own cost report,"test round 1: the after-plan trigger again, on a sizeable job",2026-12-30,
+4,,,1.32,medium,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,claude plugin eval's own cost report,"test round 1: plain Claude, four cases once",2026-12-30,
+4,,,2.80,medium,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,claude plugin eval's own cost report,"test round 1: full manage-project, four cases once",2026-12-30,4.6
+1,1658639,513530,9.65,max,,claude-fable-5-2,198374,af22668b-d3fa-40d7-853f-3a6c448dd793,"claude -p's own cost report, less the outsider's; tokens include the outsider's","short manage-project: first attempt, all thinking and no file",2026-12-30,18.8
+0,,,3.97,,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,"the session's replies since the last row, at costs.py's prices",issue 226 and test round 1: coordinator,2026-12-30,
+1,478120,94517,4.38,high,20,claude-fable-5-2,59657,af22668b-d3fa-40d7-853f-3a6c448dd793,claude -p's own cost report,short manage-project: written,2026-12-30,8.9
+1,701781,132046,2.00,xhigh,20,claude-opus-5-6,40347,af22668b-d3fa-40d7-853f-3a6c448dd793,claude -p's own cost report,short manage-project: checked and fixed,2026-12-30,5.3
+4,,,2.37,medium,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,claude plugin eval's own cost report,"test round 1: short manage-project, four cases once",2026-12-30,3.9
+3,,,0.10,,,claude-haiku-4-5,,af22668b-d3fa-40d7-853f-3a6c448dd793,claude -p's own cost report,settings template: rules tried,2026-12-30,
+0,,,2.76,,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,"the session's replies since the last row, at costs.py's prices",settings template and the three-way comparison: coordinator,2026-12-30,
+87,,,21.92,medium,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,claude plugin eval's own cost report,"older tests: plain Claude, the upgrade, the version in use and the short manage-project",2026-12-30,
+0,,,4.69,,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,"the session's replies since the last row, at costs.py's prices, and a $0.04 probe",older tests and two fixes: coordinator,2026-12-30,

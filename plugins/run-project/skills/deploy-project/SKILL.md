@@ -16,7 +16,7 @@ Where each artefact of a project runs once it leaves the laptop, and how it gets
 It builds on `run-unattended` (what the job does unwatched), `store-data` (the store), `write-entry-points` (the drivers deployed), `send-messages` (the alert) and `setup-python` (`uv`; no Docker or CI until earned — the nightly workflow is this skill's, and when CI is earned `setup-python`'s); `secure-project` classes the data each host is picked from, and `plan-project`'s Runs on records each choice with the date its tier was checked.
 Three mistakes account for most deployments that die quietly: a free tier that changed or vanished after the plan was written, so the job stops the day the credit runs out; a secret bundled into a static app, which the browser hands to anyone who opens the network tab; and a public default applied to private data, which then lands in a public repository's history or on a host anyone can open.
 
-**In an existing project, ask first.** Where a repo already deploys somewhere, check with the user whether to keep it or apply these picks, and prefer these unless they choose to keep theirs.
+**In an existing project, keep its host** when adding to it, and apply this skill when starting, rewriting or restyling one, or when the user asks.
 
 ## Decide what runs where
 
@@ -71,7 +71,7 @@ Read-scaling tokens are a Business-plan feature, and Lite refuses to create one 
 ## Serve the dashboard
 
 **Publish a public dashboard as a static build on GitHub Pages**, from the nightly workflow's site job (Publish a static site): the web front end over files (`write-entry-points`, Dashboard), always on, waking nothing and costing nothing.
-**A static build shows what was exported when it was built, so it does not meet a requirement that the dashboard read a hosted store live**; that requirement earns an API the page calls (Serve an API), and is never traded for the static pick without the user (`plan-project`, step 4).
+**A static build shows what was exported when it was built, so it does not meet a requirement that the dashboard read a hosted store live**; that requirement earns an API the page calls (Serve an API), and is never traded for the static pick without the user (`plan-project`'s `references/write-the-plan.md`, Distil the requirements).
 **A dashboard that needs a server runs where its data's class allows**: public, behind the API; private, on the owner's machine over Tailscale (Decide what runs where).
 
 Dash's and Shiny's vendor clouds are no hosting advantage over a static build; the free host for each technology, read on 2026-11-12:

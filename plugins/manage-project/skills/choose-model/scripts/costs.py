@@ -12,6 +12,7 @@ import dataclasses
 import datetime
 import decimal
 import json
+import os
 import pathlib
 import re
 import sys
@@ -35,6 +36,7 @@ _COLUMNS: typing.Final[tuple[str, ...]] = (
 )
 _FAST: typing.Final = decimal.Decimal(2)
 _MILLION: typing.Final = decimal.Decimal(1_000_000)
+_NOT_FOUND: typing.Final = 3
 _SESSION: typing.Final = "session"
 
 
@@ -83,6 +85,15 @@ def _describe_efforts(efforts: collections.Counter[str]) -> str:
     return "/".join(f"{effort}:{count}" for effort, count in efforts.most_common())
 
 
+def _fail(reason: str) -> typing.NoReturn:
+    """Stop with the code that says nothing was found to total.
+
+    :param reason: The line to print on standard error.
+    """
+    print(reason, file=sys.stderr)
+    raise SystemExit(_NOT_FOUND)
+
+
 def _find_root(agent: str, *, parents: collections.abc.Mapping[str, str]) -> str:
     """Return the top-level subagent a nested one was spawned under.
 
@@ -97,20 +108,29 @@ def _find_root(agent: str, *, parents: collections.abc.Mapping[str, str]) -> str
     return agent
 
 
-def _find_transcript(cwd: pathlib.Path) -> pathlib.Path | None:
-    """Return the newest session transcript Claude Code keeps for a directory.
+def _find_transcript(
+    cwd: pathlib.Path, *, projects: pathlib.Path, session: str
+) -> pathlib.Path | None:
+    """Return the running session's transcript, wherever Claude Code keeps it.
 
-    :param cwd: The directory the session ran in.
-    :returns: The transcript, or None where the directory has none.
+    A session keeps its transcript under the directory it started in, which need
+    not be the one this runs in, so the newest for a directory can be another
+    session's; it is used only where no session is named.
+
+    :param cwd: The directory to fall back to.
+    :param projects: The folder holding one folder of transcripts per directory.
+    :param session: The running session's id, empty where it is not known.
+    :returns: The transcript, or None where there is none.
     """
-    folder = (
-        pathlib.Path.home()
-        / ".claude"
-        / "projects"
-        / re.sub(r"[^A-Za-z0-9]", "-", str(cwd))
+    files = (
+        projects.glob("*/*.jsonl")
+        if session
+        else (projects / re.sub(r"[^A-Za-z0-9]", "-", str(cwd))).glob("*.jsonl")
     )
     return max(
-        folder.glob("*.jsonl"), key=lambda file: file.stat().st_mtime, default=None
+        (file for file in files if not session or file.stem == session),
+        key=lambda file: file.stat().st_mtime,
+        default=None,
     )
 
 
@@ -191,7 +211,7 @@ def _price_message(
 def _prices() -> dict[str, _Price]:
     """Return list prices per million tokens by model family.
 
-    Read from platform.claude.com/docs/en/about-claude/pricing on 2026-11-18,
+    Read from platform.claude.com/docs/en/about-claude/pricing on 2026-12-29,
     Haiku at its rate for prompts to 100k tokens; change them with the table in
     choose-model's Know the prices.
 
@@ -342,19 +362,53 @@ def _total_stage(
     return rows
 
 
+def check_limit(
+    rows: collections.abc.Sequence[collections.abc.Mapping[str, str]],
+    *,
+    limit: decimal.Decimal,
+) -> tuple[str, bool]:
+    """Return the line that reports spend against a limit, and whether it is reached.
+
+    A row with no dollars ran on a model with no list price, so the line names
+    that model and the spend is a floor.
+
+    :param rows: The ledger rows of every stage counted against the limit.
+    :param limit: The spending limit, in list-price dollars.
+    :returns: The line to print, and True once the spend equals or passes the limit.
+    """
+    spent = sum(
+        (decimal.Decimal(row["dollars"]) for row in rows if row["dollars"]),
+        decimal.Decimal(0),
+    )
+    unpriced = sorted({row["model"] for row in rows if not row["dollars"]})
+    reached = spent >= limit
+    state = "limit reached" if reached else "within the limit"
+    line = f"{state}: spent ${spent:.2f} of ${limit:.2f}"
+    if unpriced:
+        line += f", not counting {', '.join(unpriced)} (no list price)"
+    return line, reached
+
+
 def main() -> None:
-    """Print the ledger rows as CSV on standard output."""
+    """Print the ledger rows as CSV, or the spend against a limit."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "transcript",
         nargs="?",
         type=pathlib.Path,
-        help="session .jsonl; default: the newest for this directory",
+        help="session .jsonl; default: the running session's, else this directory's "
+        "newest",
     )
     parser.add_argument(
         "--agent",
         default="",
         help="a subagent's id, or 'session': total only it and those beneath it",
+    )
+    parser.add_argument(
+        "--limit",
+        type=decimal.Decimal,
+        help="dollars: print the session's spend against it; exit 0 within it, "
+        "1 once reached, 3 where no transcript is found",
     )
     parser.add_argument(
         "--no-header",
@@ -365,12 +419,23 @@ def main() -> None:
         "--stage", default="", help="with --agent, the stage's name, e.g. M2"
     )
     arguments = parser.parse_args()
-    path = arguments.transcript or _find_transcript(pathlib.Path.cwd())
-    if path is None:
-        raise SystemExit("no session transcript for this directory")
-    rows = total_session(path, agent=arguments.agent, stage=arguments.stage)
+    config = os.environ.get("CLAUDE_CONFIG_DIR") or pathlib.Path.home() / ".claude"
+    path = arguments.transcript or _find_transcript(
+        pathlib.Path.cwd(),
+        projects=pathlib.Path(config) / "projects",
+        session=os.environ.get("CLAUDE_CODE_SESSION_ID", ""),
+    )
+    if path is None or not path.is_file():
+        _fail(f"no transcript found: {path or 'this session, or this directory'}")
+    print(f"read {path}", file=sys.stderr)
+    agent = "" if arguments.limit is not None else arguments.agent
+    rows = total_session(path, agent=agent, stage=arguments.stage)
     if not rows:
-        raise SystemExit(f"no messages for agent {arguments.agent!r} in {path}")
+        _fail(f"nothing to total for agent {agent!r} in {path}")
+    if arguments.limit is not None:
+        line, reached = check_limit(rows, limit=arguments.limit)
+        print(line)
+        raise SystemExit(1 if reached else 0)
     writer = csv.DictWriter[str](sys.stdout, fieldnames=_COLUMNS, lineterminator="\n")
     if not arguments.no_header:
         writer.writeheader()

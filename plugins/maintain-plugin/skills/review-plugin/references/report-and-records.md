@@ -22,16 +22,18 @@ The message carries `Fixes #<n>` where the fix is proven and settles the whole i
 
 ## The records
 
-A plugin repo keeps `review-project`'s records too (The records are true), each created where missing:
+A plugin repo keeps `review-project`'s records too (The records are true), each created where missing in the user's own repository, and in another's only if asked:
 
 - **`DEPENDENCIES.md`** lists the Claude Code version the hooks were last proved on, the validators and eval tool, each hook's interpreter and the oldest version it supports, any scheduled sweep (by name, never its id in a public repo) and the tracker.
 - **`costs.csv`** holds a row per sweep, trial build and outside review, per model, totalled with `choose-model`'s script from the transcripts.
 It adds a `source` column to that script's own, since some rows come from `claude plugin eval`'s totals instead, and leaves a figure blank where it is unknown, never an estimate.
-- **`verification.csv`** holds a row per Verification line with its dated result, which the coverage map cites.
+- **`verification.csv`** holds a row per Verification line with its dated result, which the plan's claims of proof are checked against.
+
+Each record answers one question and no fact sits in two; a summary across them, such as which requirement stands where, is worked out when asked for, never kept as a map in the plan.
 
 ## Findings from an automated review
 
-A commit security review on push, say, goes back to the editor one finding at a time, each fixed after the test writer's test fails, or rebutted with one showing the case already refused, weighed by layer:
+A commit security review on push, say, goes back to the editor one finding at a time, each fixed after the tester's test fails, or rebutted with one showing the case already refused, weighed by layer:
 
 - **A way past a boundary a skill relies on** (the vendor's isolation as a skill sets it up, a credential's scope) blocks the merge.
 - **A weakness in a second layer** is fixed in the sweep where that is cheap and filed where it is not.

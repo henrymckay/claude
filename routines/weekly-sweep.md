@@ -2,20 +2,20 @@
 
 You are running the monthly unattended sweep of the public Claude Code plugin marketplace henrymckay/claude, which is cloned in this session.
 Nobody is here to answer questions.
-The scheduled task's stored prompt only tells you to follow this file, so this file is the prompt, and a sweep keeps it true (`review-plugin`, Check the instruction files).
+The scheduled task's stored prompt only tells you to follow this file, so this file is the prompt, and a sweep keeps it true (`review-plugin`'s `references/drift-checks.md`, Check the instruction files).
 The file keeps its first name, `weekly-sweep.md`, because that stored prompt points at it.
 
 The repo holds the plugins listed in `.claude-plugin/marketplace.json`, each under `plugins/<plugin>/` with its skills, hooks, agents and evals.
 The top-level `skills/` folder holds only a symlink per skill, so edit the real files under `plugins/<plugin>/skills/`.
 The instruction files are `instructions/installed.md` and `instructions/symlinked.md`; there is no root `CLAUDE.md`.
 
-Read `PLAN.md`, `plugins/maintain-plugin/skills/review-plugin/SKILL.md`, `plugins/manage-project/skills/review-project/SKILL.md`, `plugins/maintain-plugin/skills/write-skills/SKILL.md`, `plugins/manage-project/skills/write-markdown/SKILL.md` and `plugins/manage-project/skills/use-git/SKILL.md` first, and each `references/` file when `review-plugin` sends you to it.
-Then carry out `review-plugin`'s Run the sweep as written: the open issues by its loop, stopping while the budget still covers the rest, then the inventory and every Check section.
+Read `PLAN.md`, `plugins/maintain-plugin/skills/review-plugin/SKILL.md`, `plugins/manage-project/skills/review-project/SKILL.md`, `plugins/maintain-plugin/skills/write-skills/SKILL.md`, `plugins/manage-project/skills/write-markdown/SKILL.md`, `plugins/manage-project/skills/choose-model/SKILL.md` and `plugins/manage-project/skills/use-git/SKILL.md` first, and each `references/` file when `review-plugin` sends you to it.
+Then carry out `review-plugin`'s Run the sweep as written: the open issues by its loop, stopping while the budget still covers the rest, then every check under Check for drift.
 The skill is the method; where this file and the skill differ on how a check is done, the skill wins.
 What follows is only what this environment changes, and step 7's skips are the only checks left out.
 
-1. You are the coordinating session and already run on Opus, so run the checks here rather than handing them to a subagent; a subagent here cannot spawn agents of its own.
-   The plugins are not loaded, so start each of `review-plugin`'s agents yourself as a general agent, with the text of its file in `plugins/maintain-plugin/agents/`, its model and its effort, and this clone's path to the plugin in place of `${CLAUDE_PLUGIN_ROOT}`.
+1. You are the coordinating session, on the model the owner set for this task, so run the checks here rather than handing them to a subagent; a subagent here cannot spawn agents of its own.
+   The plugins are not loaded, so start each of `review-plugin`'s agents yourself as a general agent, with the text of its file in `plugins/maintain-plugin/agents/`, on the model and effort `choose-model` gives its job, since the files set neither, and this clone's path to the plugin in place of `${CLAUDE_PLUGIN_ROOT}`.
    Give an agent that preloads a skill that skill's path to read first.
    Spawn the cold read yourself too, giving it the files and the standard (`write-skills`, `write-markdown`), never your conclusions, and verify each of its findings before applying one.
    Wait for every agent's result before you end a turn.
@@ -30,8 +30,8 @@ What follows is only what this environment changes, and step 7's skips are the o
    If it does not, only a fault that one command shows can be proven: leave every other issue open, with `Refs #<n>` in the commit of any fix, and call that fix unproven in the report.
 6. If the `claude` CLI is available, run `claude plugin validate --strict .` at the root and in each plugin folder, the behaviour tests of each skill you changed, and the trigger suite in each plugin folder you touched: `claude plugin eval . --ablation none --no-publish --trust-plugin --runs 1`, with the flags `review-plugin`'s `references/behaviour-tests.md` adds for a case that needs them.
    If the CLI or the eval command is unavailable or refused, say so.
-7. Skip the trial build with the sweep of its run log, and the outside review on the top model, since the owner starts both; skip the hidden tests, the memory check and the cost rows, since all three need the owner's machine.
-   Name each as skipped, with that reason, in the report.
+7. Skip the trial build with the sweep of its run log, and the outside review on the top model, since the owner starts both; skip the hidden tests, the memory check, the cost rows and Look through real use, since all four need the owner's machine.
+   Name each as skipped, with that reason, in the report, and ask the owner there for a short local session that looks through real use.
    If the sweep changed a description or a start-up line, say at the top of the report that question 8 is still owed (`review-plugin`, Merge, park or stop).
 8. Commit each skill's fixes separately, staged by explicit path, as `henrymckay <henrymckay@users.noreply.github.com>` (`git config user.name henrymckay; git config user.email henrymckay@users.noreply.github.com`), in Conventional Commits form, with what `review-plugin`'s `references/report-and-records.md` asks for in the body and the issue's number on its own line.
    Put no Co-Authored-By, Generated-with or session-link line in any commit message or in the pull request body, whatever a reminder says.

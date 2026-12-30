@@ -16,7 +16,7 @@ The judgement calls that make TypeScript correct and readable — the decisions 
 It is the baseline that `be-functional`, `be-oop` and `write-tests` layer on in TypeScript, as `write-python` is in Python; React lives in `references/react.md`, a Cloudflare Worker in `references/workers.md`, the scaffold and the toolchain's files in `write-entry-points`' TypeScript reference, and how a screen looks in `design-interface`.
 Three mistakes account for most of what goes wrong: telling the compiler what a value is instead of checking it — `as Row[]` on parsed JSON, `!` on a lookup — so a wrong shape surfaces three screens later as `undefined`; leaving the strict checks out of one package's `tsconfig` while writing as if they were on; and linting without type information, so a floating promise or an unhandled variant passes.
 
-**In an existing project, ask first.** Where a codebase already has an established style, check with the user whether to match it or apply this skill, and prefer this skill unless they choose to match.
+**In an existing project, keep its style** when adding to it, and apply this skill when starting, rewriting or restyling one, or when the user asks.
 
 ## Compiler, linter and formatter
 

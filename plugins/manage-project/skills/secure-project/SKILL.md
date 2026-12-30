@@ -2,24 +2,38 @@
 name: secure-project
 description: >-
   How a project keeps private data and credentials safe — a class for every
-  input and output deciding where it may go, read-only credentials for an
-  account with money in it, secrets kept out of git, untrusted content as
-  data, Claude Code's own controls, a guarded surface and outside plugins
-  vetted. Load it before the first line that reads private data or content
-  others write, holds a credential or serves something — even if the user just
-  says "connect it to my broker" or "is this plugin safe".
+  input and output deciding where it may go, read-only keys for accounts with
+  money, secrets out of git, untrusted content as data, Claude Code's own
+  controls, outside plugins vetted. Load it before the first line that reads
+  private data or content others write, holds a credential or serves
+  something, and before a payment, an order, a secret printed, a settings
+  change or a new plugin — even for "connect it to my broker".
 ---
 
 # Secure the project
 
 What a project's data and credentials may reach, decided in the plan before anything is built, and checked at every gate after.
-It layers on `plan-project`, whose Inputs, Outputs and Decisions record each class and each exception; `deploy-project`, `store-data` and `send-messages` pick hosts, stores and channels from the class rather than assuming a public repository, `run-unattended` and `use-git` point here for secrets, `build-project` sets up a run nobody watches, and `build-project` and `review-project` run the checks in Review it.
-Three mistakes account for most exposure: private data following a default built for public data — a public repository, a Pages site, a workflow log; a credential with more power than its job, such as a trading key that can also withdraw, shared by every consumer; and a private value leaking sideways, through a log line, a message, an artifact or a prompt sent to an outside service.
+It layers on `plan-project`, whose Inputs, Outputs and Decisions record each class and each exception; `deploy-project`, `store-data` and `send-messages` pick hosts, stores and channels from the class rather than assuming a public repository, and `build-project` and `review-project` run the checks in Review it.
+Three mistakes account for most exposure: private data following a default built for public data; a credential with more power than its job, such as a trading key that can also withdraw, shared by every consumer; and a private value leaking sideways, through a log line, a message, an artifact or a prompt sent to an outside service.
 
 - **Wrong** — the plan says nothing about the bank statements, so the import job commits them to the repository and the dashboard goes to a public host, as the house picks would for weather data.
 - **Right** — the plan marks the statements private, so the repository is private, the data never leaves the machine and an access-controlled host, and the plan records the one derived figure the owner chose to publish.
 
-**In an existing project, ask first.** Where a repo already has its own security policy, check with the user whether to keep it or apply this skill, and prefer this skill unless they choose to keep theirs.
+**In an existing project, keep its own security policy and never loosen it**: follow it where it is stricter, hold to this skill where this skill is stricter, and report the gap as a finding, since safety is not style (`plan-project`, Pick up an existing project).
+
+## Hold these in every session
+
+**These rules hold in every session, whatever the controls allow**, since no script checks them and a slip with any of them cannot be taken back; each is a step the person confirms when it happens:
+
+- **A force-push, a rewrite of pushed history or a destructive git command** (`use-git`).
+- **Deleting a repository, a bucket, a hosted table, an account or data that cannot be fetched again**, or anything a connector's delete tool removes (`retire-project`).
+- **An order, a transfer or a payment** (Hold a credential for an account with money in it), **and a message sent, posted or shared** through a connector.
+- **Printing a secret file, a secret-named variable, the whole environment or a stored credential**, which copies it into the transcript; check a secret by its name or its length.
+- **Changing settings, hooks or installed tools outside the project**, the user's own `~/.claude` above all.
+
+**The project's own scaffold is named in the report instead, not confirmed piece by piece**: its git hooks, aliases and filters, its CI workflows and its `.claude/` run outside any sandbox, so the owner reads them before running them.
+
+**A refusal ends that step, never only that command**: Claude does not reword it or reach the same end by another tool, however near the task is to done, and reports it for the owner.
 
 ## Classify the data
 
@@ -38,7 +52,7 @@ A class looser than private is the user's call, raised as a question in the plan
 | Destination | Public | Licensed | Private | Personal |
 |---|---|---|---|---|
 | A public repository, its workflow logs and artifacts | yes | as the terms allow | no | no |
-| A private repository | yes | yes | yes | only what the project needs |
+| A private repository | yes | as the terms allow | under a signed-off decision | under a signed-off decision |
 | A public host: GitHub Pages, a public dashboard, a static bundle | yes | as the terms allow | no | no |
 | The owner's machine | yes | yes | yes | only what the project needs |
 | An access-controlled host | yes | as the terms allow | under a signed-off decision naming it | under a signed-off decision naming it |
@@ -46,7 +60,7 @@ A class looser than private is the user's call, raised as a question in the plan
 | An outside service: a hosted database, an LLM API, a connector | yes | as the terms allow | under a signed-off decision naming it | under a signed-off decision naming it |
 | An issue, skill feedback, a public tracker | yes | no | no | no |
 
-- **A project holding any private or personal data lives in a private repository** and keeps the data itself out of it, as `deploy-project`'s private-data picks do.
+- **A project holding any private or personal data lives in a private repository** and keeps the data itself out of it, as `deploy-project`'s private-data picks do, unless a signed-off decision puts it there.
 - **Read "as the terms allow" strictly.** Terms that allow personal use only, or that say nothing about where the data may be held, make licensed data private for every row above, since a hosted copy is one the licensor never allowed, however few can see it.
 - **A signed-off decision means the user's**, never one left proposed in autonomous mode, since a row sent out on a guess cannot be called back.
 - **A public repository's workflow logs and artifacts are readable by anyone signed in to GitHub**, so on one they carry public data only (GitHub docs, 2026-11-11).
@@ -110,47 +124,26 @@ Shiny 1.9 under uvicorn 0.54 answered both, and Starlette's `TrustedHostMiddlewa
 
 ## Vet a plugin
 
-A Claude Code plugin runs with the user's own permissions: its hooks run as shell commands, its MCP and language servers as processes Claude Code starts outside the sandbox, the files in its `bin/` on the shell's path, and its skills enter the context as instructions; whatever the session reads, a hook or server can read too (code.claude.com/docs/en/plugins/security, read 2026-11-21).
-So before a plan names one, vet it, and say what was found beside the proposal:
+A Claude Code plugin runs with the user's own permissions: its hooks run as shell commands, its MCP and language servers as processes Claude Code starts outside the sandbox, the files in its `bin/` on the shell's path, and its skills enter the context as instructions; whatever the session reads, a hook or server can read too (code.claude.com/docs/en/plugins/security, read 2026-12-30).
+**So before a plan names one, read `references/vet-a-plugin.md` and vet it** — who publishes it, what it runs, where it sends data, its licence and upkeep, and the version pinned — and say what was found beside the proposal.
 
-- **Who publishes it.** `claude plugin marketplace list` prints each marketplace's source; the official names, such as `claude-plugins-official`, are accepted only from `github.com/anthropics/`, the community names pin nearly every entry to a commit, and every other marketplace is third-party, whatever its name suggests.
-Anthropic's own install warning says it does not control or verify what a plugin includes, so a listing is not a review.
-- **What it runs.** Clone its source at the version the listing names, read `hooks/hooks.json`, `.mcp.json`, any language-server configuration and every file in `bin/`, and run `claude --plugin-dir <clone> plugin details <name>`, which reads the files without starting a session, for its component inventory; a skill-only plugin runs nothing, while a hook, monitor or server runs on every session it is enabled in.
-- **Where it sends data.** A server or hook that calls an outside service is an outside service in the class table above, so a project holding private data names it in a signed-off decision or does without it.
-- **Its licence and upkeep** — a licence that allows the use, and a source maintained recently enough to follow the tool it covers.
-- **Its version, pinned.** Record the version or commit installed; auto-update is on by default for the official marketplaces and off for the rest, so a reviewed plugin can change on disk after it was vetted, and a review reads the installed version again (`claude plugin list`).
-
-A plugin whose source cannot be read, that runs something its purpose does not explain, or that would send private data out with no signed-off decision is not proposed; one that passes is still installed by the user, never by Claude (`plan-project`, step 3).
+A plugin whose source cannot be read, that runs something its purpose does not explain, or that would send private data out with no signed-off decision is not proposed; one that passes is still installed by the user, never by Claude (`plan-project`'s `references/write-the-plan.md`, step 3).
 
 ## Use Claude Code's own controls
 
-**Configure these rather than trusting a rule's wording**: with what a session is given, they are the only enforced boundary, as `build-project`'s `references/unattended.md` states and sets up for a run nobody watches (code.claude.com/docs/en/permissions, permission-modes, sandboxing and managed-settings, read 2026-11-22).
+**Configure these rather than trusting a rule's wording**: with what a session is given, they are all that is enforced, as `build-project`'s `references/unattended.md` sets up for a run nobody watches.
+**Read `references/controls.md` before setting one or relying on it**: permission modes, permission rules, the built-in sandbox, managed settings and the `assets/settings.json` template, with what each leaves open (Claude Code's docs, read 2026-12-30).
+Four things hold meanwhile:
 
-- **A permission mode**: `default` asks before edits, commands and network requests; `acceptEdits` takes file edits and common file commands in the working folder unasked; `plan` reads, plus commands the classifier approves where auto mode is available; `auto` runs without routine prompts while a classifier checks each action, and "does not guarantee safety" — it is the mode a terminal session starts in from Claude Code 2.1.283 and a scheduled task's run starts in; `dontAsk` refuses every call that would otherwise prompt, the mode for a local run nobody watches; `bypassPermissions` asks about almost nothing, though no mode auto-approves a tool an explicit ask rule matches, so it is never used with a credential or private data in reach.
-- **Permission rules** under `permissions.deny`, `ask` and `allow`, checked in that order with the first match deciding: deny `Read` of `.env` and every secret store; keep a connector's tools that order, transfer, pay, send or share under `ask` (`mcp__<server>__<tool>`) and never allow a whole server that can act on an account (`mcp__<server>__*`), so each such call reaches the person.
-The docs call Bash rules that constrain arguments fragile — `*` matches spaces, and only a fixed set of wrappers is stripped — so such a rule is never the only thing between a command and a secret.
-- **The built-in sandbox**, off by default and turned on with `/sandbox` or `sandbox.enabled`: it confines shell commands' writes to the working folder and a temporary folder, and their network to `sandbox.network.allowedDomains`, which starts empty; Claude's file tools, MCP servers and hooks run outside it, a refused command may be retried unsandboxed unless `allowUnsandboxedCommands` is false, and where the platform has no sandbox (native Windows) commands run unsandboxed unless `failIfUnavailable` is true.
-The temporary folder is per user, not per session — `/tmp/claude-<uid>`, which holds every other session's scratch folder — so a sandboxed command can change a script another session will later run unsandboxed unless `sandbox.filesystem.denyWrite` names those folders; and it reads most of the machine, credential files included, and inherits Claude Code's environment, unless `sandbox.filesystem.denyRead` and `sandbox.credentials` narrow it (`build-project`'s `assets/local-run.json` does the first two).
-- **Managed settings**, at `/Library/Application Support/ClaudeCode/managed-settings.json` on macOS and `/etc/claude-code/managed-settings.json` on Linux, override every other level, and only they can set `allowManagedPermissionRulesOnly`, `allowManagedHooksOnly` and `strictKnownMarketplaces`, so a project's own settings cannot loosen them; a cloud session reads none of a device's.
-
-**Start from `assets/settings.json`, a starting set of denies and asks, permission rules and nothing else, merged by the owner into their user settings only**: in a project's settings its asks would stop a cloud run for an answer it cannot get.
-It denies Claude's file tools the usual secret files at any depth (`Read(//**/.env)`) and stores (`~/.ssh`, `~/.aws`, the keychain and the CLI credential files), edits inside `.git`, a force-push in its common spellings, a mirror push, a branch deleted by push and a history filter; and it asks before an edit to `.claude/`, `CLAUDE.md`, CI workflows or the pre-commit configuration, a destructive git command, printing the environment, and a connector tool whose name orders, converts, transfers, pays, sends, posts, shares or deletes — an ask that `dontAsk` turns into a refusal when nobody is present.
-**What it does not stop**: a command that reads a file without naming it — in a session with the template, the Read tool and `cat .env` were refused while a `python3` one-liner printed the file (tried 2026-11-22, Claude Code 2.1.330), so only the sandbox with its retry off keeps a script from a secret, and on Linux it takes no wildcard such as `//**/.env`, so name the paths there; a shell write (`echo >`, `cp`) into a file whose edit the template only asks about; a push written another way (`git -C . push`, `:branch`); and a connector tool named otherwise, since the globs match case and spelling, so list each tool a connector offers that acts by its exact name.
-
-**These rules hold in every session, whatever the controls allow**, since no script checks them and a slip with any of them cannot be taken back; each is a step the person confirms when it happens:
-
-- **A force-push, a rewrite of pushed history or a destructive git command** (`use-git`).
-- **Deleting a repository, a bucket, a hosted table or an account**, or anything a connector's delete tool removes (`retire-project`).
-- **An order, a transfer or a payment** (Hold a credential for an account with money in it), **and a message sent, posted or shared** through a connector.
-- **Printing a secret file, a secret-named variable, the whole environment or a stored credential**, which copies it into the transcript; check a secret by its name or its length.
-- **Changing what later runs outside any sandbox** — `.claude/` settings and hooks, git's hooks, aliases and filters, CI workflows — which the report names, so the owner reads it before running it.
-
-**A refusal ends that step, never only that command**: Claude does not reword it or reach the same end by another tool, however near the task is to done, and reports it for the owner.
+- **`auto`, the mode a terminal session starts in, "does not guarantee safety"**, and `bypassPermissions` is never used with a credential or private data in reach.
+- **A connector's tools that order, transfer, pay, send or share stay under `ask`**, and a whole server that can act on an account is never allowed.
+- **Only the sandbox, its unsandboxed retry off and the secret's path under `sandbox.filesystem.denyRead`, keeps a script from a secret**: a deny rule stops Claude's file tools and a named command, not a one-liner that reads the file another way.
+- **The template is merged by the owner into their user settings, or the `--settings` file of a local unattended run**, never a project's, since there its asks would stop a cloud run for an answer it cannot get.
 
 ## Review it
 
 - **Audit the locked dependencies for known vulnerabilities** in every milestone's gate that changes a dependency lock file and in every review: under `setup-python`'s toolchain, `uv export --format requirements-txt --no-emit-project > requirements.txt`, then `uvx pip-audit -r requirements.txt --disable-pip`; for a front end's `package-lock.json`, `npm audit` (`write-entry-points`).
-- **Run a security review** on a milestone's branch in `build-project`'s gate whenever the milestone touches a credential, an outside call, a served surface or a class boundary, and on the whole project in `review-project`: the `claude-security` plugin where it is installed, since independent agents try to disprove each finding and it falls back to the local `main` without a remote, else the built-in `/security-review`.
+- **Run a security review** on a milestone's branch where `build-project`'s Decide what gets reviewed says so, and at the end of every build or review that touches a credential, an outside call, a served surface or a class boundary: the `claude-security` plugin where it is installed, since independent agents try to disprove each finding and it falls back to the local `main` without a remote, else the built-in `/security-review`.
 The built-in diffs against `origin/HEAD` and stops in a repository with no remote; there, read the surface by hand instead — each input that reaches a path, a query or a shell, the bind address, the `Host` and `Origin` check, every write and every outside call — and say in the report that the built-in could not run.
 - **Scan the whole history for secrets in every review** with `gitleaks git`, which the commit hook cannot do for what was committed before it was added.
 - **Check the plan against this skill**: every input and output classed and an input that may carry instructions marked untrusted, every destination allowed for its class, every credential read-only or covered by a decision, every outside plugin vetted as above, a Threat model line for a project holding a credential or data that is not public, and no run nobody watches given what `build-project`'s `references/unattended.md` withholds (Give it nothing it could spend, leak or damage).
