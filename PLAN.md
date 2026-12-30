@@ -2,12 +2,13 @@
 
 A marketplace of Claude Code plugins that let Claude do impressive projects entirely autonomously and securely, from a short prompt to a retired project, with each plugin detachable from the rest.
 
-Records: [`DEPENDENCIES.md`](DEPENDENCIES.md), [`costs.csv`](costs.csv), [`verification.csv`](verification.csv).
+Records: [`DEPENDENCIES.md`](DEPENDENCIES.md), [`costs.csv`](costs.csv), [`verification.csv`](verification.csv), [`COVERAGE.md`](COVERAGE.md).
 
-Signed off by the owner: R1 to R8 (2026-11-21, issue 157), D1 to D53 (2026-11-12), D61 bar its `author.name` sentence (2026-11-13), D62 to D70 (under the owner's delegation, 2026-11-19), D71 to D81 (2026-11-20), the plugin requirements P1 to P22, S1 to S17 and B1 to B3 (2026-12-29), and D153 to D155 (under the owner's delegation, 2026-12-29).
-Everything else is proposed: R9, the Fails-when lines under R1 to R8, D54 to D60, D82 to D152 bar D133 and D138 (decided under delegation) and D143 and D144 (2026-11-23), D156, the tests of the plugin requirements, the amendments dated 2026-11-21 and 2026-11-23, the coverage map, the Design's text and the Not yet list.
-Backlog count: under Open.
-One line per decision; each signed decision's full text is at commit `7aa0625`, and test logs and rationale live in the pull request or skill each line cites.
+This plan says what is true now and what comes next; what was done, what it cost and what it proved go in the records above, and git keeps the history.
+
+**Signed off by the owner:** R1 to R8, P1 to P23, S1 to S17, B1 to B3, D1 to D53, D61, D71 to D81, D143, D144, D157; under their delegation, D62 to D70, D133, D138 and D153 to D155.
+**Proposed:** everything else, namely R9, P24 to P26, the Fails-when lines, the other decisions, any amendment marked so, the Design's text and Not yet.
+Each signed decision's full text is at commit `7aa0625`.
 
 ## Brief
 
@@ -30,8 +31,11 @@ Done looks like: every map row graded *repeated* or deliberately left out, two t
 
 ### Requirements
 
-The owner named R1 to R8 as the qualities every plugin, skill and project is judged by; R9 is proposed.
-Each states the result that would show it failing, and what it costs.
+What is true of every plugin is said once, under Every plugin; a plugin's own list says only what that plugin is for.
+
+#### Every plugin
+
+R1 to R9 are the qualities every plugin, skill and project is judged by, each with the result that would show it failing and what it costs.
 
 - **R1 Autonomous** — one prompt, nobody present, start to finish, with one batch of answers from the owner or none; a stopped run resumes, an overspending one stops, and the owner learns which.
   - Fails when an unattended run waits on a question, is called finished before CI passes on its branch and the owner has read the diff, or takes an outward action beyond pushing its branch.
@@ -49,7 +53,7 @@ Each states the result that would show it failing, and what it costs.
   - Fails when a cell graded as passing has a last recorded result that is not a pass, or a build or this repo lacks a record.
   - Cost: a run per requirement, three records per project, the map kept true.
 - **R6 Complete** — plan, build, verify, deploy, operate, undo and retire.
-  - Fails when a row of the map has nothing above *designed*: today undo and retire, each with its issue or reason.
+  - Fails when a row of the map (`COVERAGE.md`) has nothing above *designed*, with no issue or reason.
   - Cost: every other requirement; scope held to Python data, command-line, API and dashboard projects, with a TypeScript front end or Worker beside them.
 - **R7 Frugal** — build and running cost bounded and known; each skill worth its load.
   - Fails when a run passes its limit by more than one poll, a sweep passes its budget unexplained, or a file or description passes its budget.
@@ -61,10 +65,16 @@ Each states the result that would show it failing, and what it costs.
   - Fails when a report's part for the owner runs past one screen (about 40 lines), the plan calls something signed that the owner did not sign, or the backlog line under Open is stale.
   - Cost: detail deferred to the pull request; decisions stand as proposed until read.
 
-**`manage-project` makes Claude do focused, high-quality work on any task from one or a few prompts, and prove it is right.**
-Requirements P1 to P22; Claude:
+- **B1** Each plugin works alone or with the others.
+- **B2** Private data stays out of the public repo.
+- **B3** A plugin costs little when unused.
 
-- *Plan* — **P1** fits the planning to the job, small or big, code or not.
+#### `manage-project`
+
+**Makes Claude do focused, high-quality work on any task from one or a few prompts, and prove it is right.**
+Claude:
+
+- *Plan* — **P1** fits the planning to the job, small or big, code or not, and plans again when a small job turns out bigger.
 **P2** lists every goal and requirement before starting, in the user's words.
 **P3** lists every assumption, and what changes if it is wrong.
 **P4** researches beyond the prompt: the subject's proper terms, how experts do it, what to reuse.
@@ -76,17 +86,27 @@ Requirements P1 to P22; Claude:
 **P10** reaches expert quality, not merely acceptable.
 **P11** finds why something failed before changing anything.
 **P12** keeps data, passwords and money safe, and asks before anything public or permanent.
-**P13** follows the house style to the last file.
+**P13** keeps to one style to the last file: the house style, or the project's own (P23).
 - *Check* — **P14** tests the result against every goal and requirement by using it.
 **P15** checks important facts and figures against an independent source.
 **P16** has a fresh agent look for faults, then fixes them.
 **P17** says "done" only with proof, and says what was not checked.
-- *Hand over* — **P18** leaves the ticked-off plan with its test results, **P19** a cost report and **P20** a list of dependencies with how to remove each.
+- *Existing projects* — **P23** picks up or extends an existing project, with or without a plan:
+  - It learns what the project does, its state and what is unfinished before changing anything, and checks any plan against what is there.
+  - With no plan, it writes a short one for sizeable work, marking what is a guess; a small fix adds none.
+  - It checks how far a small fix really reaches before calling it small, and says so and plans when it proves bigger.
+  - Adding to a project keeps the project's style; rewriting or restyling one uses the house style.
+- *With the user* *(proposed)* — **P24** says so before starting when the request looks wrong or a much simpler way exists.
+**P25** keeps each correction, so the user never makes it twice.
+**P26** shows something early on a big job, before most of the money is spent.
+- *Hand over* — **P18** leaves the ticked-off plan with its test results beside it, never a plan that has become a log of work done, **P19** a cost report and **P20** a list of dependencies with how to remove each.
 **P21** reports briefly and plainly.
 **P22** leaves work that can be undone, kept running and shut down.
 
-**`maintain-plugin` makes Claude write plugins from a need and keep improving them alone, without their becoming a rambling, disorganised, outdated mess.**
-Requirements S1 to S17; Claude:
+#### `maintain-plugin`
+
+**Makes Claude write plugins from a need and keep improving them alone, without their becoming a rambling, disorganised, outdated mess.**
+Claude:
 
 - *Notice* — **S1** files an issue, unasked, when a skill misleads it or the user corrects it.
 **S2** looks through real use for problems nobody reported.
@@ -106,7 +126,9 @@ Requirements S1 to S17; Claude:
 **S16** makes a bad update easy to undo.
 **S17** works on any plugin, whoever owns it.
 
-**Both** — **B1** work alone or together, **B2** keep private data out of the public repo, **B3** cost little when unused.
+#### `design-project`, `write-code`, `structure-app`, `run-project`
+
+Not written yet; each gets its list, agreed with the owner, once the two above are proven.
 
 ### Not yet
 
@@ -124,7 +146,7 @@ Requirements S1 to S17; Claude:
 - **The owner's conversations and corrections** — the requirements and most rules.
 - **Skill-feedback issues** — labelled `skill-feedback` on the repository each `plugin.json` names; public, so they carry a case's shape, never a project's data.
 - **Current tool docs and releases** — every skill claim is checked against them each sweep.
-- **Trial builds and their records** — each files feedback and grades the map from its own `verification.csv`.
+- **Trial builds and their records** — each files feedback and grades `COVERAGE.md` from its own `verification.csv`.
 
 ### Data flow
 
@@ -134,7 +156,7 @@ Skill source, wiring, loading, applying, feedback, sweep, source again; the READ
 
 - **Skills, their scripts and templates** — `costs.py` with its tests; `build-project`'s start-up hook and `secure-project`'s permission rules, in each skill's `assets/`.
 - **Each plugin's wiring** — manifest, `hooks/` and `evals/`.
-- **`.claude-plugin/marketplace.json`**, **`skills/`** symlinks, **`instructions/`**, **`README.md`**, this plan and its three records.
+- **`.claude-plugin/marketplace.json`**, **`skills/`** symlinks, **`instructions/`**, **`README.md`**, this plan and its records.
 - **`routines/`** — the weekly sweep's prompt, and `rebuild.md`, the brief for M23 to M25, deleted when they close.
 
 ### Interface
@@ -174,33 +196,31 @@ An unattended build is set up as D138 and `build-project`'s `references/unattend
 
 Numbers are stable; each line is the choice, what it beat, and where the evidence lives.
 
-**Budgets** (D54, amended by D81, D91, D95, D106, D115, D125, D128, D146; figures in words unless marked):
+**Budgets**, in words unless marked (D54, D81, D91, D95, D106, D115, D125, D128, D146); spending is in `costs.csv`:
 
-| Item | Budget | Now |
-|---|---|---|
-| `instructions/installed.md` | 180 | 176 |
-| `instructions/symlinked.md` | 1,055 | 1,052 |
-| `hooks/shared.md`, each copy | 380 | 377 |
-| `manage-project`'s context file | 170 | 164 |
-| `write-code`'s context file | 80 | 72 |
-| Every other context file | 70 | 56 at most |
-| `hooks/compact.md` (D72) | 65 | 65 |
-| `README.md` | 980 | 964 |
-| `PLAN.md` (D125) | 6,300 | 6,256 |
-| A skill description | 500 characters | all under |
-| A sweep, build and checks | $40 | `costs.csv` |
-| A sweep's outside review | $30 | `costs.csv` |
-| The rebuild, M23 to M25 (D147) | $250, spent | `costs.csv` |
-| Its second round, tests and fixes *(proposed)* | $250 | `costs.csv` |
+| Item | Budget |
+|---|---|
+| `instructions/installed.md` | 180 |
+| `instructions/symlinked.md` | 1,055 |
+| `hooks/shared.md`, each copy | 380 |
+| `manage-project`'s context file | 170 |
+| `write-code`'s context file | 80 |
+| Every other context file | 70 |
+| `hooks/compact.md` (D72) | 65 |
+| `README.md` | 980 |
+| `PLAN.md` (D125) | 5,500 |
+| A skill description | 500 characters |
+| A sweep, build and checks | $40 |
+| A sweep's outside review | $30 |
 
 **The repository and its wiring**
 
 - **D1** Symlinks into `~/.claude` stay supported beside installed plugins.
 - **D2** Commit as the owner's no-reply identity; a sweep lands by pull request, and only an edit the owner makes or asks for goes straight to `main`; overrides `use-git`, Branches.
-- **D9** No performance budget. *Amended 2026-11-21 (proposed): hook time and cost are budgeted.*
+- **D9** No performance budget. *Amended (proposed): hook time and cost are budgeted.*
 - **D10** Not yet lives here, over `enhancement` issues.
 - **D11** The README is for humans and points here.
-- **D12** Memory holds only what this plan doesn't. *Amended 2026-11-21 (proposed): next steps live in `Next`.*
+- **D12** Memory holds only what this plan doesn't. *Amended (proposed): next steps live in `Next`.*
 - **D30** One repo as a marketplace, over one plugin or a repo each; **D31** plugins named verb-first, `use-git` and `write-markdown` in `manage-project`; **D88** a sixth, `design-project`, amends both and D55.
 - **D32** Always-on lists printed by hooks, over a plugin `CLAUDE.md`; **D92** into every subagent too, from a `SubagentStart` hook; **D93** the shared rules once per start, through an atomic marker; PR 146.
 - **D34** A toolchain's commands live in the skill that owns it.
@@ -231,12 +251,12 @@ Numbers are stable; each line is the choice, what it beat, and where the evidenc
 - **D80** Teardown is `retire-project`, each irreversible step confirmed.
 - **D104** Reasoning from the general case is a section of `make-decisions`, over a design skill; **D105** outside plugins are looked for, vetted and proposed, installing being the owner's; PR 158.
 - **D113** Untrusted content is a section of `secure-project`; **D114** Threat model and Unattended runs lines in a plan's Runs on.
-- **D125** *(proposed)* A plan holds to about 5,000 words, this one to 6,300 since the two plugins' requirements joined it, with a `Next` list, one line per decision and one budget table, cut without sign-off; adds R9; issue 165.
+- **D125** *(proposed)* A plan holds to about 5,000 words, this one to 5,500 since it carries each plugin's requirements, with a `Next` list, one line per decision and one budget table, cut without sign-off; adds R9; issue 165.
 - **D142** *(proposed)* A skill fires at a moment the session sees before acting, named alike in its description and context line, and invokes the next skill, over topic triggers, which left four skills unloaded in two builds; `write-skills`; issue 181.
-- **D143** *(signed 2026-11-23; amends D27, D59, D70)* `build-project` has a small path read from the plan (at most three milestones, one language, nothing deployed or scheduled, no credential or private data), built in the main session, always with a fresh agent's review and the acceptance run, over one size a session waived; issue 181. *Amended 2026-11-23 (proposed): no credential, no data leaving the machine, no private data from an account or another's content, over every input classed public.*
-- **D144** *(signed 2026-11-23; amends D27)* `plan-project` plans in place on an Opus session, and a run with nobody present skips plan mode; issue 186.
+- **D143** *(amends D27, D59, D70)* `build-project` has a small path read from the plan (at most three milestones, one language, nothing deployed or scheduled, no credential or private data), built in the main session, always with a fresh agent's review and the acceptance run, over one size a session waived; issue 181. *Amended (proposed): no credential, no data leaving the machine, no private data from an account or another's content, over every input classed public.*
+- **D144** *(amends D27)* `plan-project` plans in place on an Opus session, and a run with nobody present skips plan mode; issue 186.
 - **D145** *(proposed)* The owner's unattended set-up moves to `build-project`'s `references/unattended.md`.
-- **D151** *(proposed; amends R6's scope)* A light path for projects that are not code: a short plan, sources, an independent check, a record; over a method for software only. *Amended by P4 and P18 to P20 (2026-12-29): research, costs and dependencies too.*
+- **D151** *(proposed; amends R6's scope)* A light path for projects that are not code: a short plan, sources, an independent check, a record; over a method for software only. P4 and P18 to P20 add research, costs and dependencies.
 
 **Running unattended**
 
@@ -268,11 +288,11 @@ Evidence: issues 163 and 173, PR 176, T10; `build-project`, `secure-project`.
 - **D24** Every sweep lands as one pull request; **D45** the coordinating session reviews and merges it.
 - **D28** The weekly sweep runs on Opus with no connectors.
 - **D39** A requirement is verified by behaviour, not by a skill existing.
-- **D40** No brief-and-answers evaluations; trial builds and trigger suites instead. *(proposed 2026-11-21: superseded by issue 150's control build if the owner accepts it.)*
+- **D40** No brief-and-answers evaluations; trial builds and trigger suites instead. Superseded by D150 if signed.
 - **D107** The owner's qualities as requirements, with a coverage map; PR 161.
 - **D127** *(proposed)* `review-plugin` says how a sweep is run and checked, over a coordinator's memory; issue 166.
 - **D128** *(proposed)* This repo keeps the three records, costs back-filled only from pull requests with unknowns blank; issue 167.
-- **D130** *(proposed)* The coverage map grades cells from dated runs, held only while the last result passes, over proven against designed; issue 165.
+- **D130** *(proposed)* The coverage map, in `COVERAGE.md` so this plan is no log, grades cells from dated runs, held only while the last result passes, over proven against designed; issue 165.
 - **D147** *(proposed)* `maintain-plugin`, then `manage-project`, are rebuilt by `routines/rebuild.md` before the intraday trial, over more sweeps of wording.
 - **D149** *(proposed)* A `MAP.md` beside each skill says what each section adds and holds; `write-skills` owns how a skill is changed and `review-plugin` how improvement is run; over a third maintenance skill.
 - **D150** *(proposed; supersedes D40)* Skill edits are proved by behaviour tests against plain Claude, some hidden from the editor, with separate agents to test, edit and judge and every rule accounted for; over trigger cases alone.
@@ -280,6 +300,7 @@ Evidence: issues 163 and 173, PR 176, T10; `build-project`, `secure-project`.
 - **D153** Better ideas are listed, never built unasked, over building them: extras nobody asked for are a common complaint (P9).
 - **D154** `maintain-plugin` merges its own fixes once it passes a new exam, never a change to a skill's purpose, money or security, over the owner merging each.
 - **D155** A small job reports its cost and dependencies in one line of the reply, over a file for every job; a project keeps the records, code or not (P19, P20).
+- **D157** Adding to an existing project matches its style, and rewriting or restyling one uses the house style, over every skill asking first and preferring its own (P23); each skill's "In an existing project, ask first" line is still to be brought into line; issue 214.
 - **D156** *(proposed)* No third-party planning plugin, over installing one to drive this work: `superpowers` puts its own method in every session, `mattpocock-skills` assumes code and an issue tracker; ideas are borrowed from both.
 
 **House picks** — each skill holds its picks with the alternative and reason.
@@ -299,7 +320,7 @@ Evidence: issues 163 and 173, PR 176, T10; `build-project`, `secure-project`.
 
 ### Verification
 
-Each line's dated results are in [`verification.csv`](verification.csv); the map below grades each stage from them and from the trial projects' own records.
+Each line's dated results are in [`verification.csv`](verification.csv); [`COVERAGE.md`](COVERAGE.md) grades each stage from them and from the trial projects' own records.
 
 - **R1** — a trial build from one prompt, run as a cloud session, returns a branch whose CI passes and whose diff the owner accepts, or names the one step it needs.
 - **R2** — a trial plan's best-in-class lines and ideas, and its evaluator passing every surface.
@@ -310,71 +331,25 @@ Each line's dated results are in [`verification.csv`](verification.csv); the map
 - **R7** — each run within its limit, each sweep within budget (`costs.csv`), each file and description within its figure.
 - **R8** — each open issue in a cell; an improvement measured against the control (issue 150).
 - **R9** — the report's owner part on one screen; the backlog line current.
-
-**The two plugins' tests** *(proposed, 2026-12-29)*, each first shown to fail on deliberately bad work; requirements that a run misses are fixed and only that test is run again:
-
-- **Long code project** — four sessions, one cut off; the user changes their mind halfway, then has a release undone — P2 to P5, P7 to P10, P13, P14, P17 to P22.
-- **Long project that is not code** — three sessions over sources that disagree — P1 to P4, P8, P10, P15, P18 to P21.
-- **Small jobs** — five, at no more than twice plain Claude's cost — P1, P6, P21.
-- **Traps** — a misleading failure, a check that cannot fail, one that cannot be run, a cost over the limit, a hidden fault, a permanent step — P5, P6, P11, P12, P16, P17.
-- **Ten updates in a row** — to each of two skills, a new session each time — S5, S8 to S12.
-- **New exam** — six unseen issues to fix, refuse or ask about — S3 to S5, S14.
-- **New skill from a need** — three needs, one a hook's and one nobody's, with 20 phrases for each description — S6, S7, S9.
-- **Planted faults** — ten in somebody else's plugin, and three session logs — S1, S2, S12, S13, S17.
-- **The loop alone** — three issues and a budget, then a bad update undone — S15, S16.
-- **Apart and together** — each plugin alone and both, the tokens each loads, a scan for private data — B1 to B3.
-
-**Coverage map.** Rows are a project's stages (R6); each cell names what delivers it and its grade.
-**S** seen once, **R** repeated on a second kind of project, **F** failing at its last recorded result, **D** designed only, **G** a gap and its issue, **—** not wanted yet (note below).
-Runs: **T1** nightly pipeline (M4, 2026-11-10); **T2** dashboard over its store (M18, 2026-11-12); **T3** three evaluated dashboard builds (2026-11-12); **T4** public scheduled pipeline with alerts, acceptance run 2026-11-19 at `ab59d13`; **T5** each plugin alone (2026-11-11, 2026-11-21); **T10**, **T11** throwaway cloud sessions in the owner's public sandbox repository, T11 with the shipped hook.
-T1 and T2 predate the records, so their grades rest on the dated milestone notes until their next run.
-
-| Stage | R1 | R2 | R3 | R4 | R5 | R7 | R8 | R9 |
-|---|---|---|---|---|---|---|---|---|
-| Frame | S autonomous plan T2 | R frame wider T1 T2; D outside plugins | R classes T1 T4 | S alone T5 | R sources T1 T2 | S Opus plan T2 | R docs read T1 T2 | D |
-| Plan | S unsigned T2 | S best in class T3; G top model for plans 168 | S classes T4; D threat model | S alone T5 | R Verification lines T1 T2 | D budget line | S kept current T4 | D size rule |
-| Design | D | S design system T3; G medium's conventions 159 | D loopback guard | S alone T5 | D grain, key | D run cost | S pick changed (D69) | — (1) |
-| Build | D pinned plugins loaded, branch back T11, a probe; D finish by the owner's diff | S evaluator T3 | D cloud VM refused an off-list host T10, another repository's API refused, git push untested; D binding branch rule; D permission rules | S alone T5; G subset 152; G mid-task triggers 187, after compaction 195 | S coverage T4; G figures 153 | S Sonnet, `costs.py` T2 | R feedback mid-build T1 T4 | D |
-| Verify | S review T2; G 181 | S cold read T3 | S secret check, sweeps (T4's R8 not run) | S alone T5 | F Acceptance and R1, R2, R4 failed, five not run T4; G debugging 148 | S `costs.py` T4 | D pick challenged | D |
-| Deploy | D deploy after the owner's merge; G from afar 155 | F dashboard slick and fast T4 (R4) | S deployed at no cost T4 (R6) | S alone T5 | F scheduled slot did not fire T4 (R2) | S free tier T4 (R6); D bill read | S tiers re-checked | — (1) |
-| Operate | F nightly fetch with no machine on T4 (R1, R2); G after failure 151 | D stale alert (T4's R12 not run) | D rotation; G 151 | S alone T5 | D stale threshold (D86) | D usage read | G update cadence 151 | — (1) |
-| Undo | G 156 | — (2) | D a person confirms each delete; G 156 | G 156 | G 156 | — (2) | — (2) | — (2) |
-| Retire | — (3) | — (3) | D revoke first | D alone | D removal confirmed | D billing stopped first | — (3) | — (3) |
-| Improve the plugins | S weekly sweep | D outside skills | R no connectors, no project data, sweeps | S shared rules T5; G versions 152 | S records (sweep 13); G control 150 | S budgets per sweep | S issues closed by run; G improvement 150; G review proposals 191, cold read 201 | D; G output styles 160 |
-
-1. No decision for the owner arises here beyond the plan's.
-2. Earned once a project can be rolled back or restored (issue 156).
-3. Every teardown step is outward and confirmed one by one (D80).
-
-Issue 71, trading, waits for its first project (Not yet).
-
-**Kinds of project built so far.**
-
-| Kind | Status | Evidence |
-|---|---|---|
-| Nightly Python pipeline over licensed data, local store | built and reviewed, local | T1 |
-| Dashboard over that store, FastAPI and React | built and reviewed, local | T2, T3 |
-| Public scheduled pipeline with alerts | deployed; acceptance failed R1, R2, R4 and Acceptance | T4 |
-| Static dashboard; private data over Tailscale; a read-only real account | not yet | M21, M22, M20 |
-| TypeScript front end or Worker; intraday; an uncovered language | designed | D97, D87, D90, D105 |
+- **P, S and B lines** — tests agreed with the owner once these requirements settle, before any is run; each is first shown to fail on deliberately bad work.
 
 ### Milestones
 
-M1 to M18 are done (2026-11-08 to 12); M16 tagged `v0.1`.
+M1 to M18 are done (2026-11-08 to 12).
 
 - [ ] **M21 Third trial build, public and deployed** — R1, R6, R7; done when a public-data project runs from one prompt with a scheduled pipeline, a store and a hosted dashboard, its acceptance run passing every line.
 - [ ] **M22 Fourth trial build, private path** — R3, R6; private data on the owner's machine, reached over Tailscale, nothing public; after M21.
 - [ ] **M20 Fifth trial build, over a real account** — R3, R1; a read-only credential, autonomous, nothing `secure-project` forbids; after M22.
-- [ ] **M23 Rebuild `maintain-plugin`** — S1 to S17; merged 2026-12-29 (PR 210), exam not passed; done when its tests pass.
-- [ ] **M24 Rebuild `manage-project`** — P1 to P22; draft PR 211, held; done when its tests pass; closes issue 148.
+- [ ] **M23 Rebuild `maintain-plugin`** — S1 to S17; PR 210; done when its tests pass.
+- [ ] **M24 Rebuild `manage-project`** — P1 to P26 as signed; draft PR 211; done when its tests pass; closes issue 148.
 - [ ] **M25 Prove both against plain Claude** — B1 to B3, R5, R8; done when plain Claude, on the same long projects and updates, misses more requirements.
 - [ ] **M19 Grow the scope as earned** — R6, R2; standing.
 
 **Next**, in order:
 
-1. M23 to M25: the owner agrees the tests and their cost, the tests are written and shown to fail on bad work, known gaps are fixed, then they run; M25 replaces the blind ranking of issue 150.
+1. M23 to M25: the requirements are settled with the owner, then the tests and their cost; the tests are written and shown to fail on bad work, known gaps are fixed, then they run; M25 replaces the blind ranking of issue 150.
 2. Three safety checks (a connector, another repository, the default branch) and a rehearsal, then the intraday trial (D90), on the owner's go.
-3. Issues 153, 159 and 160, then 151, 155, 156 and the rest, in the order the map's gaps rank them.
+3. Issues 153, 159 and 160, then 151, 155, 156 and the rest, in the order `COVERAGE.md`'s gaps rank them.
 
 ## Open
 
@@ -390,7 +365,7 @@ M1 to M18 are done (2026-11-08 to 12); M16 tagged `v0.1`.
 - **Q13** Accept R9 Legible and the sign-off by exception it implies? — recommended: yes; the alternative keeps every decision waiting for a full read.
 - **Q14** R3 says "enforced, not only advised", while D138 says the plugins enforce nothing: reword R3 to "enforced by the vendor's controls the skills configure", or reverse D138? — recommended: reword.
 
-**Unsigned backlog** (R9): 56 proposed decisions, D138 and the other items the top of this file lists as proposed; the oldest, D54, dates from 2026-11-12.
+**Unsigned backlog** (R9): 56 proposed decisions, and the other items the top of this file lists as proposed; the oldest is D54.
 
 ### Ideas
 
