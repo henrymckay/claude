@@ -30,7 +30,7 @@ Go from one milestone to the next without asking; stop only when:
 
 - **the work would change a requirement or a signed decision, or build something from Not yet** — raise it with the change proposed (`plan-project`, Keep it current), since a workaround buries the decision where the plan can't record it;
 - **a question `make-decisions` escalates blocks this milestone or the next**, one about a costly requirement included;
-- **a gate check still fails after two fixes aimed at its cause** — report what was tried rather than trying a third, which is usually aimed at a cause not yet found;
+- **a gate check still fails after two fixes and a fresh look for its cause** — two failed fixes mean the cause is not yet found, so instead of a third give a new agent the failure and what was tried, never a theory (`choose-model`, a hard bug), and build meanwhile on what does not depend on it;
 - **the next step would pass a cost limit the user set** (`choose-model`, Say what it will cost, and hold to the limit).
 
 **In autonomous mode the first two stops become records, and an outward action is left undone** (`plan-project`, Plan with no user present); a failing gate or a cost limit still stops the build.
@@ -41,7 +41,9 @@ Go from one milestone to the next without asking; stop only when:
 
 **Hold every limit and correction the user gave**, written into the plan (`plan-project`, Keep it current), and check the work against each before a milestone's report: an early correction is the first thing a long build loses.
 
-**Only the user's words or a signed decision change the path or drop a step of it**, never a proposed decision or anyone's view of the project's size: an unattended build that recorded "small, so build in the main session" ran no review and shipped two high defects.
+**Four things are never skipped where they apply: the fresh reader, the security review, the acceptance run and a derived figure's outside source.**
+Only the user's words or a signed decision drop one or change the path, never a proposed decision or a view of the project's size: an unattended build that recorded "small, so build in the main session" ran no review and shipped two high defects.
+Every other check follows the risk (Gate it).
 
 **Without a `PLAN.md`, invoke `plan-project` before any code**: it sizes the job, and a sizeable one comes back here once the plan is written.
 A small or middle job, in a project with a plan or without, takes none of this skill but Evaluate the running surface.
@@ -97,15 +99,14 @@ A better way noticed goes under Ideas with its case, not into the code.
 ## Gate it
 
 Before ticking a milestone, answer five questions with evidence, since a drift caught later is fixed through everything built on top.
-The checks under each are the usual way to answer it, and their number follows the risk: one check may answer two questions, one that cannot fail for this milestone is skipped and named as skipped, and a risk the list misses earns its own (`plan-project`, Choose the checks).
+The checks under each are the usual way to answer it, and their number follows the risk: one check may answer two questions, one that cannot fail for this milestone is skipped and named as skipped, never one of the four above, and a risk the list misses earns its own (`plan-project`, Choose the checks).
 Run the cheap ones first, a costly one only on what they passed.
 Read each check by what the project ships (`plan-project`'s `references/skeleton.md`): for a library the real surface is its public API from a fresh interpreter; for a content repo the suite is the docs' lint and link check, the real run is using the content, and simplify is a read for duplication.
 
 1. **Does it do the job?**
    - **The milestone's done-when check passes on real input** — run it and read the counts (`write-tests`), on a sample where full size takes minutes.
-     Where the real input is unreachable, a blocker outside the code is not a failing gate: run on a recorded sample, leave unticked a milestone whose done-when needs the real thing, and build on.
    - **Each figure worked out by a rule and acted on agrees with a source outside the project** — an amount, a rate, a date, a score, not a value passed through or a count of the run — since code and tests written from one misreading pass together.
-   - **Read `references/gate.md` before the first of either**: the stand-in and what is said of it, a check only the deployed surface can run, what counts as a source for a figure, and the line its tick writes under Verification.
+   - **Read `references/gate.md` before the first of either**: what to run where the real input cannot be reached, which is no failing gate, a check only the deployed surface can run, what counts as a source for a figure, and the line its tick writes under Verification.
    - **The `evaluator` passes each page or screen the milestone changed** (Evaluate the running surface), and on the full path anything else a person uses: a command's output, an API's docs, a message, the README.
    - **The full-size run passes**, last of all, and any performance requirement the milestone covers is met, measured on input of the size Inputs gives.
 2. **Does everything that worked still work?**
@@ -113,9 +114,9 @@ Read each check by what the project ships (`plan-project`'s `references/skeleton
 3. **Is it what the plan asked for?** On every path, read by the session itself:
    - **The diff, fixes included, reads true to the plan** — names from Terms, nothing beyond the milestone's requirements, no second copy of an existing helper, every decision honoured, every limit and correction of the user's held, and one style throughout, the project's own where it had one.
 4. **Does a fresh reader find no fault?** At each milestone on the full path, and once, in Finish the build, on the small one:
+   - **On the full path, `/simplify` first, on a diff large enough to hide a repeat**, then the suite again, so that the reviewer reads the code that ships; on any other the reviewer's read covers it.
    - **A fresh `reviewer` reads the diff** against the plan; fix each confirmed bug with a regression test, and have the fixes looked at again (`review-project`, Fix).
      Only findings, or "no findings" said outright, show that it ran.
-   - **`/simplify` on a diff large enough to hide a repeat**, then re-run the suite; on a smaller one the reviewer's read covers it.
 5. **Are data and money safe, where the milestone touches them?**
    - **The dependency audit passes**, wherever `secure-project`'s Review it calls for it.
    - **The security review passes**, wherever `secure-project`'s Review it calls for it, its fixes looked at again too: at each milestone on the full path, whole in Finish the build on the small one.

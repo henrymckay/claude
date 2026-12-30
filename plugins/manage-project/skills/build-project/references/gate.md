@@ -10,7 +10,7 @@ Read it before the first of either.
 
 ## Check a derived figure
 
-Code and tests written from one misreading pass together, so each figure worked out by a rule and acted on — an amount, a rate, a date, a score, not a value passed through or a count of the run — is held against something outside the project.
+`SKILL.md`'s Gate it says which figures need a source outside the project, and why.
 
 - **Use the source the plan's Verification names, or look one up**: a worked example or table from the rule's publisher or the user, a reference tool, someone else's implementation; never the builder's own expected values, an earlier run or a reader's agreement.
 - **Where none can be reached, correct the code from a published value you know well**, once a second form of the rule or a worked case bears it out: a known fault never waits for a page that will not load.
