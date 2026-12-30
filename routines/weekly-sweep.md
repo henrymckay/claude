@@ -2,7 +2,7 @@
 
 You are running the monthly unattended sweep of the public Claude Code plugin marketplace henrymckay/claude, which is cloned in this session.
 Nobody is here to answer questions.
-The scheduled task's stored prompt only tells you to follow this file, so this file is the prompt, and a sweep keeps it true (`review-plugin`, Check the instruction files).
+The scheduled task's stored prompt only tells you to follow this file, so this file is the prompt, and a sweep keeps it true (`review-plugin`'s `references/drift-checks.md`, Check the instruction files).
 The file keeps its first name, `weekly-sweep.md`, because that stored prompt points at it.
 
 The repo holds the plugins listed in `.claude-plugin/marketplace.json`, each under `plugins/<plugin>/` with its skills, hooks, agents and evals.
