@@ -1,8 +1,18 @@
 {
   "name": "maintain-plugin",
   "description": "Write Claude Code skills and plugins from a need, and keep improving them from reports and real use without their growing disorganised, rambling, contradictory or out of date.",
-  "version": "0.0.1",
+  "version": "0.3.0",
   "author": {
-    "name": "henrymckay"
-  }
+    "name": "claude contributors"
+  },
+  "repository": "https://github.com/henrymckay/claude",
+  "userConfig": {
+    "feedback": {
+      "type": "string",
+      "title": "Skill feedback destination",
+      "description": "Where Claude records a skill gap it hits: issues (a GitHub issue on the owning plugin's repository), file (~/.claude/skill-feedback.md, for a machine whose work must not reach a public tracker) or off.",
+      "default": "issues"
+    }
+  },
+  "license": "MIT"
 }
