@@ -21,7 +21,7 @@ So **decide the audience first**, apply the universal rules, then the audience's
 `write-skills` layers on this for authoring a skill.
 Three mistakes account for most weak Markdown: filler that restates what the context already fixes, prose where a heading or list would carry the structure, and polish aimed at the wrong reader.
 
-**In an existing project, ask first.** Where a repo already has an established house style, check with the user whether to match it or apply this skill, and prefer this skill unless they choose to match.
+**In an existing project, match its house style** when adding to its documents, and apply this skill when starting, rewriting or restyling one, or when the user asks (`plan-project`, Pick up an existing project).
 
 ## Universal principles
 
@@ -99,6 +99,8 @@ Anchor the link on the one or two words naming its destination: "install from a 
 A model reads every token and doesn't skim, so optimise for clarity per token, not visual appeal.
 
 - **Explain the why.** A model follows a rule more reliably when it knows the reason — the one place to spend words rather than save them.
+- **Give the aim and what good looks like before any steps.** A capable model told the goal and the reason finds a better route than a script allows; fix a step only where a failure showed that its order or completeness matters.
+- **Put what matters most first.** A long file is read in part and its tail is what a truncation drops, so the rule whose breach costs most comes early.
 - **Disclose progressively.** Keep the entry file lean and push depth into files that load only when needed, such as a skill's `references/`.
 - **Lead with triggering and scope.** A skill's `description` decides whether it is invoked, so make it specific about what and when.
 Write it as plain prose: it is matched as text and rendered nowhere, so backticks, bold and links in it are literal noise.

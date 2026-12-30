@@ -19,7 +19,7 @@ Three mistakes account for most bad teardowns: a store deleted before its data w
 - **Wrong** — the token is removed from the repository's secrets and the keychain, and the teardown is reported complete; the token still opens the database to anyone holding an old copy.
 - **Right** — the token is revoked in the database's own console, a request made with it is refused, and only then are its stored copies deleted.
 
-**In an existing project, ask first.** Where a repo already has its own runbook or teardown notes, check with the user whether to follow them or apply this skill, and prefer this skill unless they choose to keep theirs.
+**In an existing project, follow its own runbook or teardown notes** where it has them, adding what this skill covers and they leave out (`plan-project`, Pick up an existing project); archiving before deleting, revoking at the issuer and Ask before each step hold whichever is followed.
 
 ## Start from the record
 
