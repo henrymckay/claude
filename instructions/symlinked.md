@@ -11,9 +11,9 @@
 ## Skill feedback
 
 When a skill steered you wrong, said nothing where it should have or contradicted another, or I corrected you on something a skill should cover, file an issue on the `repository` named in the owning plugin's `.claude-plugin/plugin.json` and carry on: `gh issue create -R <owner>/<repo> --label skill-feedback`.
-Name the skill and section, what happened, what should have happened and the kind of project; describe the shape of the case, never the project's data, since the tracker is public.
-File it even for a project kept local or private, unless I say not to, since the issue carries none of its data.
-Where `gh` cannot reach it, as in a cloud session, report it instead, never stopping.
+Where I cannot push there (`gh api repos/<owner>/<repo> --jq .permissions.push`), or `gh` cannot reach it, report and offer it, never stopping.
+Name the skill and section, what happened, what should have and the kind of project; give the case's shape, never the project's data, since the tracker is public.
+File it for a private project too, unless I say not to: it carries none of its data.
 Never park feedback in the project's plan or notes, or in memory, where no sweep reads it; edit a skill only through `review-plugin`, never mid-task.
 
 ## Answers

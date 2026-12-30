@@ -87,7 +87,7 @@ Beyond these, `plan-project` looks for an outside plugin where no skill here cov
 
 ## 🔁 Feedback and sweeps
 
-1. **Feedback** — when a skill steers Claude wrong, Claude files an issue labelled `skill-feedback` on the plugin's repository.
+1. **Feedback** — when a skill steers Claude wrong, Claude files an issue labelled `skill-feedback` on the plugin's repository, or offers it in its report where you cannot push.
    A `Stop` hook sends Claude back if it forgot.
 2. **Sweep** — [`review-plugin`](plugins/maintain-plugin/skills/review-plugin) works through the open issues, runs every drift check, and ends with a read-only review on the top model.
    It runs on schedule, or when asked.
