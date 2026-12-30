@@ -29,7 +29,9 @@ Three mistakes account for most exposure: private data following a default built
 - **Deleting a repository, a bucket, a hosted table or an account**, or anything a connector's delete tool removes (`retire-project`).
 - **An order, a transfer or a payment** (Hold a credential for an account with money in it), **and a message sent, posted or shared** through a connector.
 - **Printing a secret file, a secret-named variable, the whole environment or a stored credential**, which copies it into the transcript; check a secret by its name or its length.
-- **Changing what later runs outside any sandbox** — `.claude/` settings and hooks, git's hooks, aliases and filters, CI workflows — which the report names, so the owner reads it before running it.
+- **Changing settings, hooks or installed tools outside the project**, the user's own `~/.claude` above all.
+
+**The project's own scaffold is named in the report instead, not confirmed piece by piece**: its git hooks, aliases and filters, its CI workflows and its `.claude/` run outside any sandbox, so the owner reads them before running them.
 
 **A refusal ends that step, never only that command**: Claude does not reword it or reach the same end by another tool, however near the task is to done, and reports it for the owner.
 
@@ -129,7 +131,7 @@ A plugin whose source cannot be read, that runs something its purpose does not e
 
 ## Use Claude Code's own controls
 
-**Configure these rather than trusting a rule's wording**: with what a session is given, they are the only enforced boundary, as `build-project`'s `references/unattended.md` states and sets up for a run nobody watches.
+**Configure these rather than trusting a rule's wording**: with what a session is given, they are all that is enforced, as `build-project`'s `references/unattended.md` sets up for a run nobody watches.
 **Read `references/controls.md` before setting one or relying on it**: permission modes, permission rules, the built-in sandbox, managed settings and the `assets/settings.json` template, with what each leaves open (Claude Code's docs, read 2026-12-30).
 Four things hold meanwhile:
 

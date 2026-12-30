@@ -2,7 +2,7 @@
 
 The owner's set-up for a build nobody watches, done before the first such run; `SKILL.md`'s Run it with nobody present holds the lines the building session itself follows, and its Keep the records is the section named below.
 
-**The plugins enforce nothing themselves: the only enforced boundaries for a run nobody watches are a cloud session's virtual machine and network policy, and, on the owner's machine, Claude Code's permission mode and built-in sandbox; a local session with neither has none**, whatever a skill tells it, so it holds only what the owner would hand a stranger.
+**The plugins enforce nothing themselves: for a run nobody watches, what is enforced is a cloud session's virtual machine and network policy or, on the owner's machine, Claude Code's permission mode and built-in sandbox, which is no full boundary; a local session with neither has nothing**, whatever a skill tells it, so it holds only what the owner would hand a stranger.
 Everything else below is text the session follows or a step the owner takes, and says which; `secure-project`'s Use Claude Code's own controls has the controls themselves.
 
 **Run a build nobody watches — a trial build, or one started from a phone or a schedule — as a Claude Code cloud session on the project's repository alone**, started from claude.ai/code, `claude --cloud` or a scheduled task: it runs in a fresh Linux virtual machine Anthropic hosts, with nothing of the owner's machine in reach and the GitHub credential kept outside it, swapped in by a proxy (code.claude.com/docs/en/claude-code-on-the-web and cloud-environments, read 2026-11-22).

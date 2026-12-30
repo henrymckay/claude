@@ -15,7 +15,7 @@ Conventions for keeping history clean and reviewable, in any repository and any 
 The `commit-commands` plugin runs the commit, push and PR flows; these are the conventions those flows follow, `setup-python` wires the pre-commit hooks that enforce them, `secure-project` keeps secrets out, and `build-project` runs the branch-per-milestone flow.
 Three mistakes account for most unreviewable history: a blanket `git add` that sweeps another session's changes into your commit, an attribution footer added because a tool asked for one, and a rewrite of history somebody else has already pulled.
 
-**In an existing project, match its workflow** — its commit style, branch model and PR process — and apply this skill where it has none or the user asks (`plan-project`, Pick up an existing project); staging by path, no attribution footer and sign-off before rewriting history hold either way.
+**In an existing project, match its workflow** — its commit style, branch model and PR process — and apply this skill where it has none or the user asks (`plan-project`, Pick up an existing project); staging by path, the commit identity, no attribution footer and sign-off before rewriting history or a destructive command hold either way.
 
 ## Branches
 
