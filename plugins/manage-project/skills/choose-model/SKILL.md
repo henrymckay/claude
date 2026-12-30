@@ -55,7 +55,7 @@ Efforts run `low`, `medium`, `high`, `xhigh`, `max`; `max` "is prone to overthin
   - `/batch` for one change across many files, split over 5 to 30 worktrees;
   - a dynamic workflow where the job outgrows a handful of agents or findings need cross-checking, tried on a small slice first, since one run can cost many sessions;
   - agent teams only where workers must talk to each other: experimental, off by default, about seven times the tokens.
-- **Write the brief as you would for a capable stranger**, since the agent sees none of the conversation: the goal, the limits (what it may not touch or spend), what was observed, with paths and the user's words verbatim, and what to return.
+- **Write the brief as you would for a capable stranger**, since the agent sees none of the conversation: the goal, the limits (what it may not touch or spend), what was observed, with paths and the user's words verbatim, the skills the work calls for by name, and what to return.
 Never your theory of the answer: an agent handed a hypothesis tends to return it confirmed.
 Tell a general agent to do the work itself, or it hands the job on again.
 - **Run it in the foreground**, with `run_in_background: false` where the tool offers it, since the default is the background.
@@ -88,7 +88,7 @@ So no skill names an effort: even `high` lowers a session set above it.
 
 ## Spend tokens well within a stage
 
-Every request re-sends the whole conversation, at the cache-read price while the cache is warm and full price after, so a bill follows the context carried more than the output: caching was three quarters or more of each milestone's dollars in one build (2026-11-18, four milestones).
+Every request re-sends the whole conversation, at the cache-read price while the cache is warm and full price after, so a bill follows the context carried more than the output: caching was three quarters or more of each milestone's dollars in one build (2026-11-18, four milestones on Sonnet).
 
 - **Brief a fresh subagent rather than fork a long session**: a fork carries the whole conversation on every turn.
 - **Cap output at its source**: a count, a tail, a filter or part of a file, never a whole log or page to skim.
@@ -102,7 +102,7 @@ Every request re-sends the whole conversation, at the cache-read price while the
 Total it with the script, never by hand, in the project's directory, whose newest session it reads: `uv run --script <base>/scripts/costs.py --agent <id> --stage M2 --no-header >> costs.csv`, the id coming from the Agent tool's result.
 
 - **`--agent session`** totals the main session's own messages, no `--agent` every stage at once, and leaving out `--no-header` prints a new ledger's header.
-- **An agent the main session started gets its own row**; one a subagent started counts in that subagent's, and a restarted one wherever its file lies, so an interrupted build still totals.
+- **An agent the main session started gets its own row**, a judge included; one a subagent started counts in that subagent's, and a restarted one wherever its file lies, so an interrupted build still totals.
 A build done in the session has one `session` row for all its milestones, since the script cannot split it.
 - **The columns**, alphabetical as `store-data` keeps a stored table: `agents`, `cache_read`, `cache_write`, `dollars` (list price, from Know the prices), `effort`, `input`, `model`, `output`, `session`, `stage`, `started`, `wall_minutes`.
 A ledger with rows no transcript backs, such as an eval's own total, adds `source` after `session`, saying where each figure came from; the script does not print it, so fill it into the script's rows too.
