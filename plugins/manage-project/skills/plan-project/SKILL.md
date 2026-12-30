@@ -87,7 +87,7 @@ Draft the whole plan first and ask afterwards: a draft shows which gaps change t
    Size the work from the inputs' size and frequency: where speed or memory matters, the budget is a requirement with a timed check; where it plainly doesn't, a decision says so.
 6. **Settle each gap from precedent, and leave as a question only what `make-decisions` escalates**, each with a recommended answer, so the user can reply "yes" or by number.
    Cite the nearest answered decision in one line, and record what was assumed in place of an answer under Assumptions, with what changes if it is wrong; a requirement Claude inferred rather than heard is an assumption too, so the Brief stays the user's.
-   A house pick is a default: where research shows it fits this project badly, choose otherwise and record a proposed decision naming the skill and section it overrides, which approval of the plan signs; later, ask first (Keep it current).
+   A house pick is a default, before approval and after it: where you have a better one, choose it and record the override (`make-decisions`, Escalate only these).
 7. **Check the draft against itself**: every requirement cited by a milestone and a Verification line, every term used in one sense, every decision consistent with the Outputs, Interface and Runs on it touches, and every requirement checkable — a vague word such as fast, secure or robust gets a measure or a question, or the build picks one reading of two.
 8. **Have the plan challenged before it is shown or built**, since a planner rereading its own draft keeps its frame: start the `plan-checker` agent, on what `choose-model` gives a judgement, with the draft, the brief in the user's words and where the inputs are, never your reasoning.
    - **Answer every finding in the plan**, by a change or the reason it stands; what only the user can settle joins the batch, and with nobody present each answer is *(proposed)*.
@@ -131,12 +131,12 @@ Skill feedback is not an outward action: it is recorded as the session's feedbac
 - **Write each limit, correction and change of mind into the plan when the user says it**, in their words, which are its sign-off: a limit as a requirement, a correction on the line it corrects, a change of mind in place of what it overturns, the old line marked superseded.
 The next session never reads this chat, so the user should have to say each once.
 Reread the Brief and Open at the start of each session and milestone and after a compaction, and hold the finished work against every limit before reporting.
-- **Change a requirement or decision yourself only with the user's sign-off.** When work would overturn a decision, add a requirement, build something from Not yet or override a skill, say so in a plan-mode plan, so the approval covers the change.
+- **Change a requirement or a signed decision only with the user's sign-off.** When work would overturn one, add a requirement or build something from Not yet, say so in a plan-mode plan, so the approval covers the change.
 - **Give an added requirement the skeleton's letter, its cost and its Verification line in the same edit**: R, D, M, A, Q and I are the only letters, a component's requirements grouped under a label, never a new one.
 Merge an addition into a line that already covers it, and reread the plan whole after each round: 54 requirements added at the ends of lists under made-up letters had neither cost nor check, and several said the same thing.
 - **To re-plan around a restated aim, rewrite the plan whole** through the same steps, since git keeps the old one, **keeping every requirement's and decision's number** (`references/skeleton.md`, Trim a plan).
 - **Hold the plan to about 5,000 words, and cut it back as soon as it passes, without waiting for sign-off**, since a longer one is read in part.
 Cut text, never an ID or a decision's substance, as `references/skeleton.md`, Trim a plan, says.
 - **Update it with the work.** Tick the milestone, move out of Not yet what the user signed off building, record the build's assumptions, its calls as proposed decisions and its ideas, keep what comes next in a `Next` list under Milestones (the skeleton has its form), and commit `PLAN.md` with the change that made it true.
-A proposed decision that only fills a gap the skills leave is built on and raised in the milestone report.
+A proposed decision, an override of a skill included, is built on and raised in the milestone report.
 The plan is ticked off, never turned into a log of work done: what was run and what it cost go in the records.

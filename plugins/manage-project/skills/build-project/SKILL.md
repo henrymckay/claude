@@ -28,7 +28,7 @@ Three mistakes account for most weak builds: ticking a milestone because the tes
 The approved `PLAN.md` is the user's sign-off for building its milestones in order, each on its own branch merged once its gate passes (`use-git`, Branches).
 Go from one milestone to the next without asking; stop only when:
 
-- **the work would change a requirement or decision, build something from Not yet, or override a skill where the approved plan records no override** — raise it with the change proposed (`plan-project`, Keep it current), since a workaround buries the decision where the plan can't record it;
+- **the work would change a requirement or a signed decision, or build something from Not yet** — raise it with the change proposed (`plan-project`, Keep it current), since a workaround buries the decision where the plan can't record it;
 - **a question `make-decisions` escalates blocks this milestone or the next**, one about a costly requirement included;
 - **a gate check still fails after two fixes aimed at its cause** — report what was tried rather than trying a third, which is usually aimed at a cause not yet found;
 - **the next step would pass a cost limit the user set** (`choose-model`, Say what it will cost, and hold to the limit).
@@ -90,7 +90,7 @@ A check that is not a test is run once before the work, to see it fail (`plan-pr
 - **Size every real run to the smallest sample that can show the property** — a few items, a short range — whether it wires the path or checks a claim such as "a re-run writes nothing".
 Run full size once a milestone, after its other checks, and again only when the stored result is shown to be wrong: a change made after a half-hour full run costs the half hour twice.
 - **Name every module, function, column and option from the plan's Terms** (`plan-project`'s `references/skeleton.md`, Write it for Claude); a concept the plan lacks is a gap to record under Open, never a name to invent.
-- **Write each call the plan didn't make into the plan as you make it** — a library picked, a schema shaped, an error policy chosen — under Decisions with its source (`make-decisions`, Record it in one line), and build on it; one that would override a skill is a stop above, not a proposal.
+- **Write each call the plan didn't make into the plan as you make it** — a library picked, a schema shaped, an error policy chosen — under Decisions with its source (`make-decisions`, Record it in one line), and build on it, an override of a skill's default included.
 Where two skills settle a small point differently, pick one, propose it, and file the contradiction.
 A better way noticed goes under Ideas with its case, not into the code.
 

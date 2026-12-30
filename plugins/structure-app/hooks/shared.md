@@ -1,7 +1,7 @@
 # Skills from the installed plugins
 
 Before any task named in a `Skills from the <plugin> plugin` list in this context, invoke the matching skill and follow it; check the lists again before each file you write, since a skill no longer in view counts as not loaded.
-A decision the user signed off in the repo's `PLAN.md` overrides a skill's default; a deviation you choose goes there as a proposed decision, with its source and the skill and section it overrides, raised with the user before you build on it or, with no user present, built on and left proposed.
+A decision the user signed off in the repo's `PLAN.md` overrides a skill's default, and so may a better one: build on it, record it there as proposed with source, skill and section overridden, and report it; ask first only where it is dear to undo, touches security or money, or overturns a signed decision.
 
 ## Missing plugins
 

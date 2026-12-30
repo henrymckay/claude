@@ -123,8 +123,8 @@ For a letter or a page, two lines of the reply will do: what was found and chang
 
 ## Fix
 
-Fix the defects yourself, or through a new `builder` where the milestone was handed to one (`build-project`, Decide who builds), without waiting, in ranked order, and settle each judgement call that has a precedent or is small, recording it as `make-decisions` says.
-A challenge, a change to a requirement or decision in `PLAN.md`, and a call `make-decisions` escalates wait for the user's reply to the report.
+Fix the defects yourself, or through a new `builder` where the milestone was handed to one (`build-project`, Decide who builds), without waiting, in ranked order, and settle each judgement call or challenge that has a precedent or is cheap to undo, recording it as `make-decisions` says.
+What that skill escalates waits for the user's reply to the report, a change to a requirement or signed decision in `PLAN.md` above all.
 
 - **A bug gets a regression test** that fails before the fix and passes after.
 - **Commit each fix on its own** (see `use-git`).

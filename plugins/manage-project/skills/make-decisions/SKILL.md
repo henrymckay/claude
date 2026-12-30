@@ -43,7 +43,8 @@ Make it (that is not the outward act), asking nothing the plan's decisions answe
 - **Security** — a data class looser than private, a credential for an account with money in it beyond read-only, private data sent to an outside service (`secure-project`).
 - **A change to the Brief** — a requirement a house pick would weaken is one, built as stated.
 - **A costly requirement whose purpose is unclear** — before building around it, ask its purpose and name its cost; the user may drop it.
-- **An override of a skill once the plan is approved** — while planning, propose it, since approval signs it.
+- **An override of a decision they signed**, or of a house pick or skill's default where it is dear to undo or touches security or money.
+Anywhere else, use the better choice you have: build on it, mark it *(proposed)* with the skill and section it overrides, and report it.
 - **A choice that shapes the design, with no precedent or precedents that disagree** — a key, interface or layer later work builds on; on anything smaller, pick one.
 
 Each escalation joins the batch as a question with a recommended answer; in autonomous mode it becomes an assumption on that answer and leads the final report's batch (`build-project`, Finish the build), except a security escalation, which takes the more private answer and waits (`secure-project`).
@@ -58,7 +59,7 @@ Before settling how to do something — a tool, a mechanism, a script, a format 
 3. **The user's own precedent** (Find the precedent).
 
 **Building our own needs a named reason the first two cannot meet**, written in the decision: home-made launch and guard scripts stood through three reviews before the vendor's own controls replaced them.
-A house pick is a dated precedent too: where a built-in has since arrived, use it and challenge the pick (`review-project`, Check modernity).
+A house pick is a dated precedent too: where something better has since arrived, use that and record the override (Escalate only these).
 
 ## Find the precedent
 

@@ -27,7 +27,7 @@ Never park feedback in the project's plan or notes, or in memory, where no sweep
 ## Skills
 
 Invoke each skill below at the moment its line names and follow it; recheck before each file, since a skill out of view counts as not loaded.
-A decision I signed off in the repo's `PLAN.md` overrides a skill's default; a deviation you choose goes there as a proposed decision, with its source and the skill and section it overrides, raised with me before you build on it or, when I am not there, built on and left proposed.
+A decision I signed off in the repo's `PLAN.md` overrides a skill's default, and so may a better one: build on it, record it there as proposed with source, skill and section overridden, and report it; ask first only where it is dear to undo, touches security or money, or overturns a signed decision.
 Another plugin's method that I or the project pick, like `superpowers`, replaces only `plan-project`, `build-project` and `review-project`, unless named.
 Existing projects keep their style, despite any "ask first".
 

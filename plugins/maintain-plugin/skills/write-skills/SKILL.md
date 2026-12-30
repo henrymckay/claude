@@ -101,8 +101,7 @@ A rule stated twice drifts as soon as one copy is edited, and a reader who meets
 - **Keep examples general.** An example drawn from the project that prompted a rule teaches its domain along with the rule; use the smallest example that shows the rule, from a domain any reader knows.
 - **Name the pick, the alternative and the case that earns it.** "Use `functools.partial`; `toolz.curry` composes more freely but ships no type hints, so pyright loses the function's type — reach for it only where that cost is paid knowingly."
 A non-default stays mentioned without becoming the default, and the reader knows what reaching for it costs.
-- **Say when to deviate.** A skill is a set of defaults: a `PLAN.md` decision the user signed off overrides one.
-A measurement or the current docs do too once recorded there as a proposed decision and raised: with the user present it waits for their answer, and with nobody present it is built on and left proposed, so Claude deviates openly rather than silently or never.
+- **Say when to deviate.** A skill is a set of defaults: a `PLAN.md` decision the user signed off overrides one, and so does a better choice Claude finds, built on and recorded as proposed, so it deviates openly rather than silently or never; the start-up rules say when it asks first.
 - **Ship a script when runs keep writing the same one.** Put it in the skill's `scripts/` and point at it, since each rewrite is a fresh chance to get it wrong.
 - **Run what the skill claims.** Pass every code block through the language's formatter and linter (for Python, `uvx ruff@latest format --diff` and `uvx ruff@latest check`), and run every library claim in a throwaway script against the current release (for Python, a PEP 723 script under `uv run`), naming the version in the commit message.
 Reading passes examples the linter fails and claims the library contradicts.
