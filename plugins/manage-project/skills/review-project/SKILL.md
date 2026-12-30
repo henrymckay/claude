@@ -34,7 +34,7 @@ The reply says which proofs ran and what each showed, and names what was not che
 
 ## Get a cold read
 
-**Before work somebody will rely on (a project, full-path milestone, letter, claim or page) is sent, served or called finished, and so before the reply that hands it over, have a new `manage-project:reviewer` agent read it**, code or not, whoever asked for it; a chat answer or lone small fix needs none. Fresh readers found 17 bugs in one build whose tests passed.
+**Before work somebody will rely on (a project, full-path milestone, letter, claim or page) is sent, served or called finished, and so before the reply that hands it over, have a new `manage-project:reviewer` agent read it**, on what `choose-model` gives a judgement, code or not, whoever asked for it; a chat answer or lone small fix needs none. Fresh readers found 17 bugs in one build whose tests passed.
 
 - **Give it the finished work, the plan or the request in the user's words, and the sources**, never your conclusions, which it would tend to confirm.
 - **Scale it to the work**: minutes for a one-page letter, the checks below for a project.
@@ -73,7 +73,7 @@ Report it with the evidence and a proposed change.
 - **Run the real surface** — every command, endpoint or screen against real input — and read the counts, not the exit code (see `write-tests`).
 - **Measure what the plan budgets** — time and memory on input of the size Inputs gives, against each performance requirement.
 Without a budget, time the real surface and flag only what is slow at its real input size, profiling before naming a cause.
-- **Hunt for bugs with `/code-review`** on the codebase rather than a diff, at its medium level by default, since each level above starts more reviewers, or at the level the user named.
+- **Hunt for bugs with `/code-review --include-pre-existing`** on the codebase rather than a diff, typing the level the user named or `choose-model` gives a judgement, within any cost limit: with none typed it reuses the last one, and without the flag it hides faults older than the change (docs, code-review-local, 2026-12-30).
 
 ## Check the tests
 

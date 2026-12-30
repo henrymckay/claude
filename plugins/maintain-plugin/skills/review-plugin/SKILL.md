@@ -74,7 +74,7 @@ So a sweep, and any session asked how the plugins are doing, also reads what hap
 ## Give each job its own agent
 
 Nobody judges their own work, so each job has its own agent, a file in this plugin's `agents/` that sets its brief, tools and skills.
-Which model and effort each runs on is `choose-model`'s to say; without that plugin each runs on the session's own, and the outside reviewer on the strongest model available at its highest effort.
+Which model and effort each runs on is `choose-model`'s to say, all but the `test-runner` counting as a judgement; without that plugin, raise their effort in the call that starts them, and give the outside reviewer the strongest model at its highest.
 Start each by its scoped name (`maintain-plugin:reviewer`), since `manage-project` has a `reviewer` of its own.
 
 | Agent | Job | Never sees |
@@ -149,7 +149,7 @@ On another owner's plugin, hold each check to that plugin's own conventions and 
 
 ## Review it from outside
 
-**End every sweep with one read-only review by a fresh `outside-reviewer`, on what `choose-model` gives an outside review, today the strongest model at its highest effort**, briefed as `references/outside-review.md` says, since a builder checked by its own model and effort finds what it already looked for.
+**End every sweep with one read-only review by a fresh `outside-reviewer`, on what `choose-model` gives an outside review**, briefed as `references/outside-review.md` says, since a builder checked by its own model and effort finds what it already looked for.
 
 ## Undo a bad update
 

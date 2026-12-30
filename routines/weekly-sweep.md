@@ -9,13 +9,13 @@ The repo holds the plugins listed in `.claude-plugin/marketplace.json`, each und
 The top-level `skills/` folder holds only a symlink per skill, so edit the real files under `plugins/<plugin>/skills/`.
 The instruction files are `instructions/installed.md` and `instructions/symlinked.md`; there is no root `CLAUDE.md`.
 
-Read `PLAN.md`, `plugins/maintain-plugin/skills/review-plugin/SKILL.md`, `plugins/manage-project/skills/review-project/SKILL.md`, `plugins/maintain-plugin/skills/write-skills/SKILL.md`, `plugins/manage-project/skills/write-markdown/SKILL.md` and `plugins/manage-project/skills/use-git/SKILL.md` first, and each `references/` file when `review-plugin` sends you to it.
+Read `PLAN.md`, `plugins/maintain-plugin/skills/review-plugin/SKILL.md`, `plugins/manage-project/skills/review-project/SKILL.md`, `plugins/maintain-plugin/skills/write-skills/SKILL.md`, `plugins/manage-project/skills/write-markdown/SKILL.md`, `plugins/manage-project/skills/choose-model/SKILL.md` and `plugins/manage-project/skills/use-git/SKILL.md` first, and each `references/` file when `review-plugin` sends you to it.
 Then carry out `review-plugin`'s Run the sweep as written: the open issues by its loop, stopping while the budget still covers the rest, then every check under Check for drift.
 The skill is the method; where this file and the skill differ on how a check is done, the skill wins.
 What follows is only what this environment changes, and step 7's skips are the only checks left out.
 
 1. You are the coordinating session, on the model the owner set for this task, so run the checks here rather than handing them to a subagent; a subagent here cannot spawn agents of its own.
-   The plugins are not loaded, so start each of `review-plugin`'s agents yourself as a general agent, with the text of its file in `plugins/maintain-plugin/agents/`, on your own model and effort, since the files set neither, and this clone's path to the plugin in place of `${CLAUDE_PLUGIN_ROOT}`.
+   The plugins are not loaded, so start each of `review-plugin`'s agents yourself as a general agent, with the text of its file in `plugins/maintain-plugin/agents/`, on the model and effort `choose-model` gives its job, since the files set neither, and this clone's path to the plugin in place of `${CLAUDE_PLUGIN_ROOT}`.
    Give an agent that preloads a skill that skill's path to read first.
    Spawn the cold read yourself too, giving it the files and the standard (`write-skills`, `write-markdown`), never your conclusions, and verify each of its findings before applying one.
    Wait for every agent's result before you end a turn.
