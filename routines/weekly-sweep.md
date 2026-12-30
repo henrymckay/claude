@@ -25,7 +25,7 @@ What follows is only what this environment changes, and step 7's skips are the o
    List feedback with `gh api 'repos/henrymckay/claude/issues?labels=skill-feedback&state=open'`, and use `gh api` for comments, closing, the pull request and any issue you open.
 4. Nobody can sign anything off, so park what `review-plugin`'s Merge, park or stop says to park.
    Never change a `PLAN.md` requirement or a signed-off decision, and never add machinery (a hook, a script, a CI step) the plan does not already call for; leave an issue that needs either open, with a comment giving a recommended answer.
-   You may update `PLAN.md`'s `Next` list and `COVERAGE.md` to match what the sweep did.
+   You may update `PLAN.md`'s `Next` list to match what the sweep did.
 5. Before the first issue, run one existing case to see whether `claude plugin eval` works here.
    If it does not, only a fault that one command shows can be proven: leave every other issue open, with `Refs #<n>` in the commit of any fix, and call that fix unproven in the report.
 6. If the `claude` CLI is available, run `claude plugin validate --strict .` at the root and in each plugin folder, the behaviour tests of each skill you changed, and the trigger suite in each plugin folder you touched: `claude plugin eval . --ablation none --no-publish --trust-plugin --runs 1`, with the flags `review-plugin`'s `references/behaviour-tests.md` adds for a case that needs them.
