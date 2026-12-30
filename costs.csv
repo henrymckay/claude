@@ -154,3 +154,9 @@ agents,cache_read,cache_write,dollars,effort,input,model,output,session,source,s
 6,1724107,661800,7.99,xhigh,72,claude-opus-5-6,117411,af22668b-d3fa-40d7-853f-3a6c448dd793,claude -p's own cost report,pre-test checks: Anthropic's reviewers,2026-12-30,3.2
 1,1655329,230245,6.83,max,32,claude-fable-5-2,70374,af22668b-d3fa-40d7-853f-3a6c448dd793,claude -p's own cost report,pre-test checks: cold outsider,2026-12-30,10.7
 0,,,4.21,,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,"the session's replies since the last row, at costs.py's prices",pre-test checks and fixes: coordinator,2026-12-30,
+14,,,2.96,medium,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,claude plugin eval's own cost report,test round 1: trigger suites of both plugins,2026-12-30,1.0
+1,,,1.29,medium,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,claude plugin eval's own cost report,"test round 1: the after-plan trigger again, on a sizeable job",2026-12-30,
+4,,,1.32,medium,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,claude plugin eval's own cost report,"test round 1: plain Claude, four cases once",2026-12-30,
+4,,,2.80,medium,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,claude plugin eval's own cost report,"test round 1: full manage-project, four cases once",2026-12-30,4.6
+1,1658639,513530,9.65,max,,claude-fable-5-2,198374,af22668b-d3fa-40d7-853f-3a6c448dd793,"claude -p's own cost report, less the outsider's; tokens include the outsider's","short manage-project: first attempt, all thinking and no file",2026-12-30,18.8
+0,,,3.97,,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,"the session's replies since the last row, at costs.py's prices",issue 226 and test round 1: coordinator,2026-12-30,
