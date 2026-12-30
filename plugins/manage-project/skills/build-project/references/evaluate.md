@@ -6,7 +6,7 @@ The criteria themselves are `design-interface`'s, Look at it running for a scree
 
 ## Brief the evaluator
 
-The session that ran the milestone's gate starts it, new each round, and waits for its report (`choose-model`, Hold a stage on its model), with the `Monitor` tool rather than a sleep loop where it started in the background.
+The session that ran the milestone's gate starts it, new each round, and waits for its report (`choose-model`, Hand work over), with the `Monitor` tool rather than a sleep loop where it started in the background.
 Give it only what a stranger opening the product would have, never the builder's account, since an evaluator told what to expect tends to find it:
 
 - **What it is and where it is used**, in one line from the plan's Goal or, with no plan, the user's request, and the screen list or interface from the plan's Interface.
@@ -115,4 +115,5 @@ The session's transcript is the evidence, saved beside the screenshots.
 
 ## Report the rounds
 
-Each round's report gives the criteria passed and failed, what the builder changed, and, where there is a plan, the round's cost from its row in `costs.csv`; `SKILL.md` says what happens after the last.
+Each round's report gives the criteria passed and failed, what the builder changed, and, where there is a plan, the round's cost from its own row in `costs.csv`; a page with no plan keeps none.
+After the last round `SKILL.md` allows, what still fails goes under the plan's Questions, or in the reply, with the evaluator's evidence and proposed change, and the milestone is ticked unless the failure breaks a requirement.
