@@ -136,3 +136,10 @@ agents,cache_read,cache_write,dollars,effort,input,model,output,session,source,s
 1,222277,49676,0.38,xhigh,10,claude-opus-5-6,4296,f8546d5d-e87d-415d-b61f-2d93a916f2e8,costs.py on the agent's transcript,"rebuild step 6: reviewer, the last five fixes",2026-12-29,0.6
 5,,,1.48,,,claude-opus-5-6,,f8546d5d-e87d-415d-b61f-2d93a916f2e8,claude plugin eval's totals,rebuild step 6: tests of the lines the last fixes changed,2026-12-29,
 0,,,13.61,,,claude-opus-5-6,,f8546d5d-e87d-415d-b61f-2d93a916f2e8,"costs.py on the session's transcript, plus 0.40 for its last turns",rebuild steps 4 to 7: coordinator,2026-12-29,
+2,46108619,1164586,34.80,xhigh,444,claude-fable-5-2,348252,af22668b-d3fa-40d7-853f-3a6c448dd793,costs.py on the agent's transcript,upgrade: both plugins to R1 to R28,2026-12-30,61.5
+1,7527236,301866,5.91,xhigh,74,claude-opus-5-6,144726,af22668b-d3fa-40d7-853f-3a6c448dd793,costs.py on the agent's transcript,upgrade: round 1's four cases,2026-12-30,34.9
+1,3579167,324553,3.19,xhigh,42,claude-opus-5-6,42772,af22668b-d3fa-40d7-853f-3a6c448dd793,costs.py on the agent's transcript,upgrade: check that no rule was lost,2026-12-30,68.7
+1,2760344,301676,2.93,xhigh,34,claude-opus-5-6,43525,af22668b-d3fa-40d7-853f-3a6c448dd793,costs.py on the agent's transcript,upgrade: check the needs are met,2026-12-30,68.9
+1,15257471,551442,8.15,xhigh,126,claude-opus-5-6,117056,af22668b-d3fa-40d7-853f-3a6c448dd793,costs.py on the agent's transcript,upgrade: fixes from the two checks,2026-12-30,86.0
+4,,,0.97,,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,claude plugin eval's totals,upgrade: round 1's cases run once on careless work,2026-12-30,
+0,,,5.32,,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,"the session's replies since the owner's go, at costs.py's prices",upgrade: coordinator,2026-12-30,
