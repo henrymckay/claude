@@ -22,7 +22,6 @@ Write the description in this order:
 
 1. **What it is** — a phrase naming the skill's subject and its main topics, not its rules; counterparts use parallel forms ("Functional programming done well — …" / "Object-oriented design done well — …").
 2. **When to use it** — "Load it before <the moment> …", then any further contexts ("Use whenever …"), ending with the casual phrasings ("even if the user just says '…'").
-   Cover the whole body and promise nothing it lacks.
 3. **What it targets**, only where a version matters — "Targets Polars 2.x."
 4. **Opt-in-ness**, for an opt-in style skill only, verbatim: "Opt-in: reach for <X> where it genuinely fits, not by default."
 5. **A boundary**, only where a near neighbour would claim the same prompt — "Not for <…>, which is <skill>'s."

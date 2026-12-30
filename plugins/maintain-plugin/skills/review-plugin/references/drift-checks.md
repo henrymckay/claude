@@ -37,7 +37,7 @@ One patched sweep after sweep reads as drip-fed even when every line is true; re
 - **The README is true**: it lists every skill as its skill describes itself, and its setup, configuration and feedback sections hold against the repo and the plan; a section describing something a `PLAN.md` decision, proposed or signed off, removes is a finding even while the thing still exists.
 - **A routine's prompt the repo holds is true** against the repo, the plan and this skill, since one kept only in the scheduled task went stale unseen.
 - **`PLAN.md`'s Decisions agree with the skills both ways**; a decision a skill contradicts, or a skill default the plan overrides without saying so, is a finding.
-- **What `PLAN.md`'s Verification calls proven is still backed by the last row for it in `verification.csv`**, the repo's or the cited project's, never by the plan's own text; evidence that is only a skill's text, a unit test or a probe shows a design, not a result.
+- **What `PLAN.md`'s Verification calls proven is still backed by the last row for it in `verification.csv`**, the repo's or the cited project's, or, for a project older than the records, by its dated milestone note until the next run replaces it, never by the plan's own text; evidence that is only a skill's text, a unit test or a probe shows a design, not a result.
 
 ## Check memory
 

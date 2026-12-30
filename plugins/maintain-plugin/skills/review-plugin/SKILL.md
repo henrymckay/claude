@@ -49,6 +49,7 @@ A change the user asks for directly is settled the same way, their request stand
 6. **Compare the rules**, old with new, flagging any change in meaning, lost exception or drop `write-skills` does not allow.
 7. **Review it, then merge or send it back** (Merge, park or stop).
    Where a change only moves or merges text, the comparison stands in for the reviewer; one that mends only a typo or a pointer skips steps 3 and 6, and the reviewer reads its diff.
+   A change that only rewords one description takes its trigger cases before and after and one reviewer, nothing else.
 
 Each report, or the part the job owns, ends one of five ways:
 
@@ -65,7 +66,7 @@ A default drawn from one kind of project says so until a second kind confirms it
 ## Look through real use
 
 Issues hold only what a session noticed and reported, and a session that skipped a skill never reports the gap.
-So a sweep, and any session asked how the plugins are doing, also reads what happened:
+So a sweep, and any session asked how the plugins are doing, also reads what happened; one in the cloud can reach neither source, so its report calls this skipped and asks the owner for a short local session to do it:
 
 - **Recent sessions' transcripts or run logs**, where they can be read: the skills invoked against the skills the work called for, what the user had to correct, what a review found that a skill should have prevented (`references/trial-build.md` has the table).
 - **Claude Code's own reports**: `/insights` for where recent sessions went wrong, `/skill-doctor` for skills listed but never invoked and what each costs.
@@ -118,7 +119,8 @@ Where a transcript shows an editor read one, replace them; one that fails joins 
 
 - **Merge** once the tests pass, the review agrees and every dropped rule has a reason, and commit as `references/report-and-records.md` says, one issue's fix included.
 An unproven fix merges only where no case can run at all, the rule comparison and reviewer agree, the pull request calls it unproven and the issue stays open with `Refs #<n>`.
-A changed description or start-up line first has question 8 of `references/outside-review.md` run.
+A changed description or start-up line first has question 8 of `references/outside-review.md` run, except one description reworded alone.
+**Every change a plugin ships moves its `version`** in the same pull request, in `plugin.json` and any marketplace entry that states one, since an installed copy updates only when that string changes (code.claude.com/docs/en/plugins/loading, read 2026-12-30); `claude plugin tag --dry-run` shows whether the two agree, and cutting the release tag is the owner's.
 The plan says who merges; without one, the user does.
 Unattended, this plugin opens pull requests and never merges them, whatever the plan says, until the owner records in `PLAN.md` that it passed its exam.
 - **Send back** what the review refuses, with its findings: redo the edit, tests and rule comparison.
@@ -156,11 +158,9 @@ On another owner's plugin, hold each check to that plugin's own conventions and 
 An update is bad when sessions do worse with it than before: a kept test fails, a skill stops firing, a hook errors.
 
 1. **Put it back first**: revert the merged pull request with a new commit, never a rewrite of history, and run the tests kept from earlier fixes to show the old behaviour is back.
-2. **Ship the revert under a new, higher version**, never the old string: a plugin whose `plugin.json` states a `version` reaches an installed copy only when that string changes, and copies are cached per version (code.claude.com/docs/en/plugins/loading, read 2026-12-30).
+2. **Ship the revert under a new, higher version**, never the old string, or installed copies keep the bad one (Merge, park or stop).
 3. **Reopen the issue the update settled**, the failure as its new evidence, and settle it again from step 1.
 4. **Name the owner's steps**: `claude plugin update <plugin>@<marketplace>` and a restart, or the earlier release to pin meanwhile.
-
-**For the same reason every change a plugin ships moves its `version`**, in `plugin.json` and any marketplace entry that states one, in the pull request that makes the change; `claude plugin tag --dry-run` shows whether the two agree, and cutting the release tag is the owner's.
 
 ## Land it as one pull request
 

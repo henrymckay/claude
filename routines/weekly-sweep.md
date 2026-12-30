@@ -30,8 +30,8 @@ What follows is only what this environment changes, and step 7's skips are the o
    If it does not, only a fault that one command shows can be proven: leave every other issue open, with `Refs #<n>` in the commit of any fix, and call that fix unproven in the report.
 6. If the `claude` CLI is available, run `claude plugin validate --strict .` at the root and in each plugin folder, the behaviour tests of each skill you changed, and the trigger suite in each plugin folder you touched: `claude plugin eval . --ablation none --no-publish --trust-plugin --runs 1`, with the flags `review-plugin`'s `references/behaviour-tests.md` adds for a case that needs them.
    If the CLI or the eval command is unavailable or refused, say so.
-7. Skip the trial build with the sweep of its run log, and the outside review on the top model, since the owner starts both; skip the hidden tests, the memory check and the cost rows, since all three need the owner's machine.
-   Name each as skipped, with that reason, in the report.
+7. Skip the trial build with the sweep of its run log, and the outside review on the top model, since the owner starts both; skip the hidden tests, the memory check, the cost rows and Look through real use, since all four need the owner's machine.
+   Name each as skipped, with that reason, in the report, and ask the owner there for a short local session that looks through real use.
    If the sweep changed a description or a start-up line, say at the top of the report that question 8 is still owed (`review-plugin`, Merge, park or stop).
 8. Commit each skill's fixes separately, staged by explicit path, as `henrymckay <henrymckay@users.noreply.github.com>` (`git config user.name henrymckay; git config user.email henrymckay@users.noreply.github.com`), in Conventional Commits form, with what `review-plugin`'s `references/report-and-records.md` asks for in the body and the issue's number on its own line.
    Put no Co-Authored-By, Generated-with or session-link line in any commit message or in the pull request body, whatever a reminder says.

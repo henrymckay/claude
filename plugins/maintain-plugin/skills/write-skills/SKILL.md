@@ -80,7 +80,7 @@ It is read only when the skill is edited, so it costs an ordinary session nothin
 
 ## Keep it to size
 
-- **Hold a `SKILL.md` to about 3,000 words, with what matters most first**: after a compaction Claude gets back only the first 5,000 tokens of each skill it loaded (Claude Code docs, 2026-12).
+- **Hold a `SKILL.md` to about 3,000 words, with what matters most first**: after a compaction Claude gets back only the first 5,000 tokens of each skill it loaded, and 25,000 for all of them together (Claude Code docs, 2026-12).
 - **Below the limit, cut words and keep every rule in the one file**, since an exception moved to a reference is read after the mistake it prevents.
 - **Past the limit, move detail to a reference** — long mechanics, a rare case, a worked trap — behind a line saying when to read it.
 - **Put a role's brief, tools and preloaded skills in the plugin's `agents/<role>.md`**, which Claude Code applies, where a skill can only ask.
