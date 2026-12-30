@@ -197,11 +197,11 @@ Numbers are stable; each line is the choice, what it beat, and where the evidenc
 **How a project runs**
 
 - **D5** `review-project` general, `review-plugin` layered on it; **D6** `build-project`, over `develop-project`.
-- **D13** A skill's default is a default: a signed decision overrides it, a reason Claude finds is a proposed decision. *Amended (proposed), for R2: Claude builds on a better choice and reports it, asking first only where it is dear to undo, touches security or money, or overturns a signed decision; a skill gives the aim and the reason, and fixes steps only where a real failure showed they matter; a model, effort, tool or count is a dated default, never a ceiling, over orders, which age; safety, money and the user's limits stay fixed; issue 222.* **D14** decisions surfaced with alternatives, costs and sources.
+- **D13** A skill's default is a default: a signed decision overrides it, a reason Claude finds is a proposed decision. *Amended 2026-12-30, for R2: Claude builds on a better choice and reports it, asking first only where it is dear to undo, touches security or money, or overturns a signed decision. Proposed: a skill gives the aim and the reason, and fixes steps only where a real failure showed they matter; a model, effort, tool or count is a dated default, never a ceiling, over orders, which age; safety, money and the user's limits stay fixed; issue 222.* **D14** decisions surfaced with alternatives, costs and sources.
 - **D26** A sweep outcome "needs the user" for policy.
 - **D35** Autonomous mode, as the Terms say (amended by D138).
 - **D46** Settle an open question from precedent, escalating only what `make-decisions` lists.
-- **D47** `secure-project` in `manage-project`, private by default; nothing moves money without a signed decision and a person confirming; open to refinement as real projects reach it. *Amended (proposed): a project's own hooks, CI and `.claude/` are reported, anything outside confirmed.*
+- **D47** `secure-project` in `manage-project`, private by default; nothing moves money without a signed decision and a person confirming; open to refinement as real projects reach it. *Amended 2026-12-30: a project's own hooks, CI and `.claude/` are reported, anything outside confirmed.*
 - **D52** A named method plugin leads; the convention skills still apply.
 - **D57** Every shipped surface aims at the best in class; **D58** an evaluator pass in the gate, up to three rounds.
 - **D59** A prompt calling the work small lowers no model (amended by D143).
@@ -244,7 +244,7 @@ Evidence: issues 163 and 173, PR 176, T10.
 
 **The feedback loop**
 
-- **D3** Skill feedback as GitHub issues; **D4** the filing rule is always on; **D25** a `Stop` hook prompts for unfiled gaps; **D33** it goes to the owning plugin's repository, or a file where it must not be public. *Amended (proposed), for R3: only where the user can push, else reported.*
+- **D3** Skill feedback as GitHub issues; **D4** the filing rule is always on; **D25** a `Stop` hook prompts for unfiled gaps; **D33** it goes to the owning plugin's repository, or a file where it must not be public. *Amended 2026-12-30, for R3: only where the user can push, else reported.*
 - **D23** A trigger suite per plugin at `plugins/<plugin>/evals/`.
 - **D24** Every sweep lands as one pull request; **D45** the coordinating session reviews and merges it.
 - **D28** The weekly sweep runs on Opus with no connectors; **D152** *(proposed)* monthly once M23 closes.
@@ -258,7 +258,7 @@ Evidence: issues 163 and 173, PR 176, T10.
 - **D150** *(proposed; supersedes D40)* Skill edits are kept small, a file rewritten whole only with every rule accounted for (R26), and proved by behaviour tests against plain Claude, some hidden from the editor, with separate agents to test, edit and judge; over trigger cases alone.
 - **D153** Better ideas (R2) are listed, never built unasked, over building them: extras nobody asked for are a common complaint.
 - **D154** `maintain-plugin` merges its own fixes once it passes `upkeep` twice running on fresh issues *(the exam's form proposed)*, never a change to a skill's purpose, money or security, over the owner merging each.
-- **D155** A small job reports its cost and dependencies in one line of the reply, over a file for every job; a project keeps the records, code or not (R19). *Added (proposed): a middle size, a few places or a tiny tool, gets a few lines and one fresh reader, over a full plan.*
+- **D155** A small job reports its cost and dependencies in one line of the reply, over a file for every job; a project keeps the records, code or not (R19). *Added 2026-12-30: a middle size, a few places or a tiny tool, gets a few lines and one fresh reader, over a full plan.*
 - **D156** *(proposed)* No third-party planning plugin, over installing one to drive this work: `superpowers` puts its own method in every session, `mattpocock-skills` assumes code and an issue tracker; ideas are borrowed from both.
 - **D157** R18's rule on whose style to use, over every skill asking first and preferring its own; issue 214.
 - **D158** *(proposed)* R15's limits, R18's lean work, R5's "breaks nothing", R22's sources, R26 and R27 come from studies of real use, over instinct: ignored limits, misread intent and false "done" lead 16,118 misalignments (arXiv 2605.29442); skills rewritten untested lost 15 points (2611.25534); excess checking is their main waste (2608.11888).
