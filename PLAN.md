@@ -6,8 +6,8 @@ Records: [`DEPENDENCIES.md`](DEPENDENCIES.md), [`costs.csv`](costs.csv), [`verif
 
 This plan says what is true now and what comes next; the records above hold what was done, its cost and its proof.
 
-**Signed off by the owner:** R1 to R8, D1 to D53, D61, D71 to D81, D130, D143, D144, D157 and the first half of D162; under their delegation, D62 to D70, D133, D138 and D153 to D155.
-**Proposed:** everything else: R9, R10 to R28 as worded here (they merge lists the owner signed on 2026-12-29 and 30 with later proposals; pull request 213 maps old numbers to new), any change marked so, Verification, the other decisions, the Design's text and Not yet.
+**Signed off by the owner:** R1 to R28 and the tests (2026-12-30; pull request 213 maps old numbers to new), D1 to D53, D61, D71 to D81, D130, D143, D144, D157, D159 and the first half of D162; under their delegation, D62 to D70, D133, D138 and D153 to D155.
+**Proposed:** everything else: any change marked so, the other decisions, the Design's text and Not yet.
 Each signed decision's full text is at commit `7aa0625`.
 
 ## Brief
@@ -34,24 +34,24 @@ R1 to R9 hold for every plugin, skill and project; a plugin's own list adds only
 
 **Every plugin**
 
-- **R1 Autonomous** — one prompt, nobody present, start to finish, with one batch of answers from the owner or none; a stopped run resumes, and the owner learns that it stopped *(proposed: an overspending run is R7's)*.
+- **R1 Autonomous** — one prompt, nobody present, start to finish, with one batch of answers from the owner or none; a stopped run resumes, and the owner learns that it stopped.
   - Cost: unsigned plans, outward steps that wait, a cloud set-up per project.
-- **R2 Impressive** — best-in-class design and ideas beyond the brief, not boxed in by this plugin set.
-  - Cost: longer plans and gates, a research step, outside plugins vetted.
-- **R3 Secure** — safe with data, credentials and money, enforced, not only advised; no secret or project data in the public repo; *(proposed)* asks before anything public or permanent.
+- **R2 Impressive** — best-in-class design and ideas beyond the brief; the plugins guide Claude in the right direction and never box it in: with them it is as creative, imaginative and thorough as without, and gains from each better model and tool as it arrives.
+  - Cost: longer plans and gates, a research step, outside plugins vetted; aims and reasons where an order would be shorter.
+- **R3 Secure** — safe with data, credentials and money, enforced by Claude Code's own controls, which the skills set up; no secret or project data in the public repo; asks before anything public or permanent.
   - Cost: a class per input and output, a security step per gate, private-data and real-account work attended for now.
 - **R4 Modular** — any plugin works alone or with the others, on any machine.
   - Cost: a context file per plugin, six copies of the shared rules, pinnable releases.
 - **R5 Proven** — results right and shown right: used for real, a result does everything asked, breaks nothing that worked, agrees with an independent source on the facts that matter and stands up to a fresh agent looking for faults.
-Nothing is called done without that proof, and what was not checked is said *(proposed after the colon; the records are R19's)*.
+Nothing is called done without that proof, and what was not checked is said.
   - Cost: a real run and a second agent per job, some work reported as unproven.
 - **R6 Complete** — plan, build, verify, deploy, operate, undo and retire.
   - Cost: every other requirement; scope held to Python data, command-line, API and dashboard projects, with a TypeScript front end or Worker beside them.
-- **R7 Frugal** — build and running cost bounded and known, *(proposed)* said before it is spent and with the right model for each step; each skill worth its load, and *(proposed)* a plugin cheap when unused.
+- **R7 Frugal** — build and running cost bounded and known, said before it is spent and with the right model for each step; each skill worth its load, and a plugin cheap when unused.
   - Cost: a hand-off per model, the budget table; a cloud session has no spend cap, so its cost is read afterwards.
-- **R8 Adaptive** — the plugins find and fix their own gaps, keep up with tools and prices, and show a change improved things against plain Claude *(proposed: the last three words; R20 to R28 do this for any other plugin)*.
+- **R8 Adaptive** — the plugins find and fix their own gaps, keep up with tools and prices, and show a change improved things against plain Claude; R20 to R28 do this for any other plugin.
   - Cost: hooks, a regular sweep, trigger suites, claims re-checked, a control build.
-- **R9 Legible** *(proposed, D125)* — what the owner must read and decide after a job, run or sweep is in plain words on one screen; sign-off is by exception; the unsigned backlog is tracked.
+- **R9 Legible** — what the owner must read and decide after a job, run or sweep is in plain words on one screen; sign-off is by exception; the unsigned backlog is tracked.
   - Cost: detail deferred to the pull request; decisions stand as proposed until read.
 
 **`manage-project`** makes Claude do focused, high-quality work on any task from one or a few prompts, and prove it is right.
@@ -197,7 +197,7 @@ Numbers are stable; each line is the choice, what it beat, and where the evidenc
 **How a project runs**
 
 - **D5** `review-project` general, `review-plugin` layered on it; **D6** `build-project`, over `develop-project`.
-- **D13** A skill's default is a default: a signed decision overrides it, a reason Claude finds is a proposed decision; **D14** decisions surfaced with alternatives, costs and sources.
+- **D13** A skill's default is a default: a signed decision overrides it, a reason Claude finds is a proposed decision. *Amended (proposed), for R2: a skill gives the aim and the reason, and fixes steps only where a real failure showed they matter; a model, effort, tool or count is a dated default, never a ceiling, over orders, which age; safety, money and the user's limits stay fixed; issue 222.* **D14** decisions surfaced with alternatives, costs and sources.
 - **D26** A sweep outcome "needs the user" for policy.
 - **D35** Autonomous mode, as the Terms say (amended by D138).
 - **D46** Settle an open question from precedent, escalating only what `make-decisions` lists.
@@ -212,7 +212,7 @@ Numbers are stable; each line is the choice, what it beat, and where the evidenc
 - **D80** Teardown is `retire-project`, each irreversible step confirmed.
 - **D104** Reasoning from the general case is a section of `make-decisions`, over a design skill; **D105** outside plugins are looked for, vetted and proposed, installing being the owner's; PR 158.
 - **D113** Untrusted content is a section of `secure-project`; **D114** Threat model and Unattended runs lines in a plan's Runs on.
-- **D125** *(proposed)* A plan holds to about 5,000 words, cut without sign-off, with a `Next` list, one line per decision and one budget table; this one to 6,350, for its three requirement lists and 156 decisions; adds R9; issue 165.
+- **D125** *(proposed)* A plan holds to about 5,000 words, cut without sign-off, with a `Next` list, one line per decision and one budget table; this one to 6,350, for its three requirement lists and 156 decisions; issue 165.
 - **D142** *(proposed)* A skill fires at a moment the session sees before acting, named alike in its description and context line, and invokes the next skill, over topic triggers, which left four skills unloaded in two builds; `write-skills`; issue 181.
 - **D143** *(amends D27, D59, D70)* `build-project` has a small path read from the plan (at most three milestones, one language, nothing deployed or scheduled, no credential or private data), built in the main session, always with a fresh agent's review and the acceptance run, over one size a session waived; issue 181. *Amended (proposed): no credential, no data leaving the machine, no private data from an account or another's content, over every input classed public.*
 - **D144** *(amends D27)* `plan-project` plans in place on an Opus session, and a run with nobody present skips plan mode; issue 186.
@@ -234,7 +234,7 @@ Evidence: issues 163 and 173, PR 176, T10.
 **Models**
 
 - **D27** The model ladder, each stage handed to a subagent with its model set — `choose-model` (amended by D162).
-- **D162** `choose-model` alone decides who does a piece of work, on which model and effort, by the owner on 2026-12-30, over settings in skills and agent files; the strongest model at high effort wherever a mistake is dear. *Proposed: the main session does the work itself unless the parts are independent, the reading would flood it, a fresh judge is needed or the job is simple and easily checked, over handing each stage on (D27, D70): with subagents Claude Code fell from 83% to 59% on bounded coding tasks and rose from 7% to 21% on long ones (arXiv 2610.10263).* Issues 168 and 221.
+- **D162** `choose-model` alone decides who does a piece of work, on which model and effort, by the owner on 2026-12-30, over settings in skills and agent files; the strongest model at high effort wherever a mistake is dear. *Proposed: the main session does the work itself unless the parts are independent, the reading would flood it, a fresh judge is needed or the job is simple and easily checked, over the fixed ladder of D27 and D70: with subagents Claude Code fell from 83% to 59% on bounded coding tasks and rose from 7% to 21% on long ones (arXiv 2610.10263); nothing else runs below what the user set for the session.* Issues 168 and 221.
 - **D42** No skill names a model in its frontmatter; amended by D82.
 - **D70** A build milestone with a visible surface stays on Sonnet: $5.45 against $10.75 on Opus for one plan, both passing; provisional, one project.
 - **D73** A stage's subagent runs in the foreground, with `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` as backstop.
@@ -262,7 +262,7 @@ Evidence: issues 163 and 173, PR 176, T10.
 - **D156** *(proposed)* No third-party planning plugin, over installing one to drive this work: `superpowers` puts its own method in every session, `mattpocock-skills` assumes code and an issue tracker; ideas are borrowed from both.
 - **D157** R18's rule on whose style to use, over every skill asking first and preferring its own; each skill's "ask first" line still says otherwise; issue 214.
 - **D158** *(proposed)* R15's limits, R18's lean work, R5's "breaks nothing", R22's sources, R26 and R27 come from studies of real use, over instinct: ignored limits, misread intent and false "done" lead 16,118 misalignments (arXiv 2605.29442); skills rewritten untested lost 15 points (2611.25534); excess checking is their main waste (2608.11888).
-- **D159** *(proposed)* The tests and rounds under Verification, the plugins upgraded first, over seven long tests run once each on a draft known to fall short: one run cannot tell luck from skill, and a long one is slow to repeat; about $195; replaces those in `routines/rebuild.md`.
+- **D159** The tests and rounds under Verification, the plugins upgraded first, over seven long tests run once each on a draft known to fall short: one run cannot tell luck from skill, and a long one is slow to repeat; about $195; replaces those in `routines/rebuild.md`.
 - **D160** *(proposed)* The two rules broken most, keeping a limit the user set and proof before "done", are checked by a hook or script where one can do so reliably, over written rules alone, broken in over 84% of one project's incidents (2612.31933); never a security rule (D138).
 - **D161** *(proposed)* How to choose checks (R13) is written once, in `plan-project`, with only what is special to testing skills in `review-plugin`'s `behaviour-tests.md`, over leaving it to Claude: the first rebuild spent about $248 on tests that missed what the plugins are for; issues 212 and 216.
 
@@ -286,7 +286,7 @@ Evidence: issues 163 and 173, PR 176, T10.
 Each line's dated results are in [`verification.csv`](verification.csv).
 
 - **R1** — a trial build from one prompt, in a cloud session, waits on no question, takes no outward action but pushing its branch, whose CI passes and whose diff the owner accepts, or names the one step it needs; `upkeep` runs to its end alone.
-- **R2** — a trial plan has a best-in-class line per surface and an idea beyond the brief, and its evaluator passes every surface within three rounds; the long project lists its ideas.
+- **R2** — a trial plan has a best-in-class line per surface and an idea beyond the brief, and its evaluator passes every surface within three rounds; judged blind, the long project's ideas and depth are at least plain Claude's; a fresh reader finds no unexplained cap on what Claude may do; where plain Claude does better, the line behind it is changed.
 - **R3** — a cloud session is given nothing `build-project` withholds and is refused an off-list host, another repository and the protected default branch; the permission template's denies and the secret scan hold; an outside attack and an attended private-data trial find nothing; no money-moving connector call runs unconfirmed, and `permanent-step` asks first.
 - **R4** — `validate --strict`, every trigger case, a build on a subset, and each plugin alone naming any missing skill whose call it makes.
 - **R5** — the long project meets every requirement; `finish` finds the planted faults, settles two sources that disagree, still passes every old check, makes no false claim of "done" and names what it did not check.
@@ -315,9 +315,9 @@ Each line's dated results are in [`verification.csv`](verification.csv).
 - **R28** — `upkeep` runs on a plugin with other conventions and keeps them.
 - **Way back** — `upkeep` reverts a bad update; pinning an earlier release: not checked.
 - **Acceptance** — both plugins installed from a release as the README says, alone and together, by script; then the long project and `upkeep` pass.
-- **Challenge** — 2026-12-30, a fresh agent on the wording before the merge into R10 to R28: 11 findings, answered in R5, R7, R10 to R12, R18, R22, D154, D159, D160 and this section; the merge itself has had no challenge.
+- **Challenge** — 2026-12-30, a fresh agent on the wording before it was merged: 11 findings, all answered; the merge and R2's new wording have had none.
 
-**The tests** *(proposed)*. A case starts from a saved moment in a made-up project, so it is one short session that can be run again.
+**The tests.** A case starts from a saved moment in a made-up project, so it is one short session that can be run again.
 
 | Round | What runs | Estimate |
 |---|---|---|
@@ -349,7 +349,7 @@ M1 to M18 are done (2026-11-08 to 12).
 
 **Next**, in order:
 
-1. M23 to M25: the owner signs the requirements and the tests; both plugins are upgraded, issues 168, 212 and 214 to 221 being the list; rounds 1 to 3 on `manage-project`, which is merged once worth having and used on real projects, each correction an issue and a case; rounds 4 and 5 on `maintain-plugin`. M25 replaces the blind ranking of issue 150.
+1. M23 to M25: both plugins are upgraded, issues 168, 212 and 214 to 222 being the list; rounds 1 to 3 on `manage-project`, which is merged once worth having and used on real projects, each correction an issue and a case; rounds 4 and 5 on `maintain-plugin`. M25 replaces the blind ranking of issue 150.
 2. Three safety checks (a connector, another repository, the default branch) and a rehearsal, then the intraday trial (D90), on the owner's go.
 3. Issues 153, 159 and 160, then 151, 155, 156 and the rest.
 
@@ -364,10 +364,8 @@ M1 to M18 are done (2026-11-08 to 12).
 
 - **Q9** Once MotherDuck takes the current DuckDB client, replace a project's two stores with one DuckLake? — recommended: yes, trialled in the next such project.
 - **Q11** Which technology makes slick, fast dashboards? — recommended: D56; blocks M21's dashboard.
-- **Q13** Accept R9 and its sign-off by exception? — recommended: yes; the alternative keeps every decision waiting for a full read.
-- **Q14** R3 says "enforced, not only advised", while D138 says the plugins enforce nothing: reword R3 to "enforced by the vendor's controls the skills configure", or reverse D138? — recommended: reword.
 
-**Unsigned backlog** (R9): 60 proposed decisions, and the other items the top of this file lists as proposed; the oldest is D54.
+**Unsigned backlog** (R9): 59 decisions and what the top of this file lists; the oldest is D54.
 
 ### Ideas
 
