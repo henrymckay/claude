@@ -1,7 +1,7 @@
 # Skills from the `manage-project` plugin
 
 **Skills add to how you work and replace none of it.**
-Follow their aim, by a better route where you see one; skip, saying so, a step that adds nothing, never one that keeps the work safe.
+Follow their aim, by a better route where you see one; skip, saying so, a step that adds nothing here, never one that keeps the work safe.
 
 **Load a skill at its moment, inside ongoing work too:**
 
@@ -15,7 +15,7 @@ Follow their aim, by a better route where you see one; skip, saying so, a step t
 - **Both** before a run nobody watches.
 
 **Anything else needs neither**: a chat answer, a throwaway script, or a one-place fix that a search shows nothing relies on.
-Find the cause, fix, run, leave a test that failed before if there is a suite, say what you checked.
+Find the cause, fix, run, leave a test that failed before in any suite, say what you checked.
 
 **In every job:**
 
