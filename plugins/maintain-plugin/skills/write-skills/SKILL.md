@@ -71,7 +71,7 @@ The plan is `MAP.md` beside the `SKILL.md`, read only when the skill is edited, 
 
 ## Change a skill
 
-A skill patched one line per incident grows until the rule that matters is hard to find: one library's skills went from 10,900 words to 27,000 that way.
+A skill patched one line per incident grows until the rule that matters is hard to find.
 
 1. **Pick the one section that owns the rule**, from the skill's map (Plan the sections) or, without one, its headings.
    Where two sections could own it, the map is wrong, so settle that first; where none does, the rule may belong to another skill or to none, and a new skill is the last resort.
@@ -81,7 +81,7 @@ A skill patched one line per incident grows until the rule that matters is hard 
    Take out what says nothing (general advice waits for step 5), says it twice or strays from the section's job, and join what belongs together, since an edit leaves text around it that nobody reread.
 5. **Compare old with new, rule by rule**, against the old file (`git show HEAD:<path>`, or a copy made before the first edit where git holds none) and not from memory: mark each rule kept, moved, merged, reworded or dropped, and put back any exception that went missing.
    A text short enough to read at once, such as a start-up line, is compared whole.
-   - **Drop a rule only when it is a duplicate, is out of date, or a test shows it does harm**; "no test covers it", "Claude would do it anyway" and a tie in a short test are not reasons, since a short test runs without the long task, the pressure or the rare case the rule was written for.
+   - **Drop a rule only when it is a duplicate, is out of date, a test shows it does harm, or a new model passes the case it was written for three times of three without it** (`review-plugin`'s `references/behaviour-tests.md`, Retest for a new model); "no test covers it", "Claude would do it anyway" and a tie in a short test are not reasons, since a short test runs without the long task, the pressure or the rare case the rule was written for.
    A rule stating what Claude could not know unaided — the owner's choice, a measured fact, a trap met in real work — stays until it is out of date, and one you doubt that no case reaches stays too.
    - **General advice never goes in, and comes out untested only when the user asked for a shorter skill**, where it goes first: "take care" names no choice, number, exception or trap; a line with any detail of its own is a rule.
    In any other edit, a review or a sweep included, it stays.
@@ -100,11 +100,10 @@ A skill patched one line per incident grows until the rule that matters is hard 
 
 ## Choose what goes in
 
-- **Leave out a new rule Claude would follow with no skill loaded** — pure functions, no bare `except`, atomic commits — since it takes attention from the corrections, house picks and non-obvious traps, and reads as reasonable advice, so word counts never catch it.
-One the skill already holds goes only as Change a skill, step 5, allows.
-A choice only the owner could have made goes in without a test, since no run would guess it.
-Where the answer is in doubt, no real run has shown the failure and a control is cheap, give a fresh subagent the case with the rule left out, three times, since a failure that comes one run in three passes a single run, and add the rule only if a control gets it wrong.
-A failure seen in real work outranks a clean control, which runs without the load that caused it.
+- **A new rule goes in only once Claude has been seen to fail without it.**
+A failure in real work is enough, and outranks a clean control, which runs without the load that caused it; otherwise give a fresh subagent the case with the rule left out, three times, since a failure that comes one run in three passes a single run.
+The user's own choices, facts Claude could not know and rules for safety or money go in without a run.
+A rule Claude follows anyway — pure functions, no bare `except` — takes attention from the corrections and traps that need it, and reads as reasonable advice, so word counts never catch it; one the skill already holds goes only as Change a skill, step 5, allows.
 - **Look for harm as well as help.** Where Claude without the skill does a task better than with it, find the line that held it back — a fixed step, a count, a named tool or model — and loosen or remove it; that is a fix, not a lost rule.
 - **State each rule exactly once**, in this skill and across its neighbours: grep them before adding one, and extend the one that already says it, since two copies drift as soon as one is edited, and a reader who meets both wonders whether they differ.
 - **Generalise a rule that answers one incident, and keep examples general.** It arrives in that project's terms: restate it so a reader from any domain would apply it, with the smallest example that shows it, from a domain any reader knows, since one drawn from that project teaches its domain too.
@@ -139,7 +138,6 @@ Each skill is `skills/<name>/SKILL.md` plus any `references/` and `scripts/`; ke
 The description is the trigger: it and the plugin's start-up line, where it has one, are all Claude sees when deciding whether to load the skill.
 
 **Draft it twice.** Write it before the body, so the skill is built toward a stated goal; rewrite it after, dropping what the body ended up not covering, adding what it grew to cover, checking that the body says when to deviate, and fixing any phrase that fires on the wrong task.
-A description identical to its first draft means the second pass didn't happen.
 
 **Keep it under 500 characters, and never past 1,000.**
 Claude Code cuts each description at 1,536 characters, and once the session's descriptions together pass 1% of the context window it drops the least-used skills' descriptions, leaving only their names; every installed plugin shares that budget, so a long description costs some other skill its trigger (Claude Code docs, 2026-11).

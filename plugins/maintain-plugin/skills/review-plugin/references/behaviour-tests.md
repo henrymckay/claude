@@ -14,6 +14,11 @@ Choosing checks in general — the failures that matter most, the cheapest check
 Keep one only as a guard, tagged so, where it shows that an edit does no harm, such as a cut that must lose no exception.
 - **Give every skill at least one case that checks behaviour**, beside the one that should fire it.
 
+## Retest for a new model
+
+When the user's everyday model changes, run each behaviour case three times without the plugin before the next sweep.
+Where all three pass, propose the rule behind the case for removal, unless it is the user's own choice, a fact Claude could not know, or there for safety or money; a rule no case reaches stays, named as unchecked.
+
 ## Write the graders
 
 - **Result graders decide a win**: they read what was written, decided or said.
