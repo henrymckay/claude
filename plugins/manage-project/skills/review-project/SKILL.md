@@ -17,7 +17,7 @@ Has finished work read by someone who did not make it, then fixes what they find
 The rest are a project's checks, layered on `plan-project`, `secure-project`, `make-decisions` and every skill the code falls under; `review-plugin` extends them for a Claude Code plugin.
 Three mistakes account for most weak reviews: reading code instead of running it, reporting a preference as a defect, and fixing everything in one sweep that nobody looks at again.
 
-**In an existing project, review against its own conventions**, and against the skills where it has none or is being rewritten (`plan-project`, Pick up an existing project): a convention of its own that causes a fault is a finding, a house rule it never adopted is not.
+**In an existing project, review against its own conventions**, and against the skills where it follows them, has none or is being rewritten (`plan-project`, Pick up an existing project): a convention of its own that causes a fault is a finding, a house rule it never adopted is not.
 
 ## Prove it
 
@@ -39,7 +39,7 @@ The reply says which proofs ran and what each showed, and names what was not che
 - **Give it the finished work, the plan or the request in the user's words, and the sources**, never your conclusions, which it would tend to confirm.
 - **Scale it to the work**: minutes for a one-page letter, the checks below for a project.
 - **Start it even when told to "do the work yourself"**, which forbids passing the work on whole, not a second reader.
-- **Only the main session starts a `reviewer`, `plan-checker` or `evaluator`**: a subagent does its own work and returns it marked as not yet read.
+- **A subagent never starts one**: it returns its work marked as not yet read (`choose-model`, Hand work over).
 - **Put the rules themselves in the brief where it may not read the skills' directories**, and report a read that never saw the standard as partial.
 - **Give a whole project a second reader after its checks**, except on `build-project`'s small path: it gets the files and the standard, not the findings, and says what breaks the plan or the skills.
 - **Verify each finding, a reader's or your own, by re-running its evidence** — open the line, run the command, redo the sum — before fixing or reporting it, since an agent's mistakes read as confidently as its catches; `/code-review` and `claude-security` have already had theirs confirmed.
@@ -49,7 +49,7 @@ The reply says which proofs ran and what each showed, and names what was not che
 **Hand a project's checks, from here to Check documentation and safety, to a `reviewer` agent** (`choose-model`, Hand work over), with the repository, the plan and this file's path.
 It changes nothing and starts no agent, so the session that called it runs `/code-review`, the security review and the second reader, writes what a check changes (an untick, a record's row), and sees to the fixes (Fix).
 
-Judge against the plan and the skills, never taste.
+Judge against the plan and the conventions the opening gives the project, never taste.
 
 - **The plan** — the requirements, decisions and Not yet of `PLAN.md`.
 Without one, take the goal from the README and the conversation, skip Check against the plan, and report that.
@@ -83,7 +83,7 @@ Without a budget, time the real surface and flag only what is slow at its real i
 
 ## Check against the skills
 
-Read the layout against `setup-python`, the layers against `structure-python`, the drivers against `write-entry-points`, and the code against `write-python` or `write-typescript`, `be-functional`, `use-polars` for frames and `write-sql` for queries.
+Where the skills are the standard (the opening), read the layout against `setup-python`, the layers against `structure-python`, the drivers against `write-entry-points`, and the code against `write-python` or `write-typescript`, `be-functional`, `use-polars` for frames and `write-sql` for queries.
 A rule broken under a `PLAN.md` decision naming the skill is not a defect; it can still be challenged.
 
 ## Check modernity
@@ -106,6 +106,7 @@ Create records the project predates, as that section says, in a project of the u
 ## Keep a live project running
 
 A project that deploys or schedules something is reviewed while it runs, not only when it is built: as often as its plan's Upkeep line says, monthly where it names nothing, and whenever a run fails.
+**Something has to start each round**, or a credential expires unseen: where the Upkeep line names no scheduled task, calendar entry or reminder, propose one, with its line in `DEPENDENCIES.md`.
 
 - **A failure is read from the job's own output** by the owner or a session they start (`run-unattended` says what a failed run leaves): find the cause before changing anything, and propose the fix as a pull request with the failing case as a test.
 Nothing is changed by hand on the host, and the owner's merge deploys it.
@@ -131,7 +132,7 @@ What that skill escalates waits for the user's reply to the report, a change to 
 - **Re-run every check at the end.**
 
 **Then have the fixes looked at again, before anything is called done**, a letter's as much as code's, and whoever wrote the review: give a new `reviewer` agent the fixes and the findings they answer, never your account of them.
-A fix that changes no fact, figure, commitment or behaviour, such as a typo, needs no second look.
+Only a fix to spelling, punctuation or layout needs no second look.
 **That second look is the last, unless it finds a fault that changes the result**: fix that, have a third read it, and report what still fails.
 Anything smaller is fixed and named in the report.
 
