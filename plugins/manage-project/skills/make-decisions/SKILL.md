@@ -1,13 +1,13 @@
 ---
 name: make-decisions
 description: >-
-  How to settle a question no skill or plan answers: by precedent, written in
-  the plan at once, asking only about what is irreversible, outward-facing,
-  costly or security-touching, any change to the brief and a design choice
-  without precedent. Load it before asking the user a question, choosing
-  between sources that disagree, recording an assumption, proposing a decision
-  or judging how general to build — even if the user says "decide it
-  yourself", "stop asking me" or "what would we normally do".
+  Settling a question no skill or plan answers: what exists checked before
+  building, then precedent, written in the plan at once, asking only
+  what is irreversible, outward-facing, costly, security-touching, a change to
+  the brief or a design choice without precedent. Load it before asking the
+  user a question, doubting a request, choosing between sources or tools,
+  recording an assumption, proposing a decision or judging how general to
+  build — even if told "decide it yourself" or "stop asking".
 ---
 
 # Make decisions
@@ -16,8 +16,17 @@ How to settle a question the skills and the plan leave open, so the user reads o
 It fills `plan-project`'s Decisions, Assumptions and Questions wherever a skill would ask, assume or propose; `review-plugin` makes a decision that recurs a skill's default.
 Three mistakes account for most failures: telling a call only in the reply; asking what an earlier answer settles or one edit would undo; and deciding by taste, no precedent named.
 
-**In an existing project, ask first.** Where a repo already has its own way of recording decisions, such as an architecture decision log, check with the user whether to keep it or apply this skill, and prefer this skill unless they choose to keep theirs.
-No call waits for that answer: it goes in the file the work came from.
+**In an existing project, keep its own way of recording decisions**, such as an architecture decision log, and write each call there in its form (`plan-project`, Pick up an existing project).
+
+## Turn to the user only when it matters
+
+The user's attention goes to what only they can settle; the rest is decided, recorded and reported.
+
+- **Before starting, say so where the request looks mistaken or a much simpler way would do**: what looks wrong and why, or the simpler way and what it gives up, in a few lines with a recommendation, then do what they choose.
+With nobody present, do what was asked and record the doubt as an assumption.
+- **Ask the thing only the user knows that the result turns on** (Escalate only these), in one batch before the work that depends on it, and nothing a file, a command or a search can answer.
+- **Never ask leave to do what was asked**, or to confirm a step one edit undoes.
+- **On a long job, show something early and carry on** (`build-project`, Work without waiting), so the user can stop a wrong turn without being asked to approve each step.
 
 ## Escalate only these
 
@@ -39,6 +48,17 @@ Make it (that is not the outward act), asking nothing the plan's decisions answe
 
 Each escalation joins the batch as a question with a recommended answer; in autonomous mode it becomes an assumption on that answer and leads the final report's batch (`build-project`, Finish the build), except a security escalation, which takes the more private answer and waits (`secure-project`).
 What needs the user's yes in another skill waits too: an outward action, a deletion or rewrite (`retire-project`, Ask before each step; `use-git`, Push), a change to a skill (`review-plugin`), but never a skill report.
+
+## Look for what exists first
+
+Before settling how to do something — a tool, a mechanism, a script, a format — and after any signed decision in this plan, check in this order:
+
+1. **What the platform, language or tool already in use does out of the box**, from its current docs, not memory.
+2. **How comparable tools and projects solve it.**
+3. **The user's own precedent** (Find the precedent).
+
+**Building our own needs a named reason the first two cannot meet**, written in the decision: home-made launch and guard scripts stood through three reviews before the vendor's own controls replaced them.
+A house pick is a dated precedent too: where a built-in has since arrived, use it and challenge the pick (`review-project`, Check modernity).
 
 ## Find the precedent
 
@@ -88,7 +108,7 @@ Where no single precedent fits, the reasons the house picks repeat are the prece
 - **Keep one copy of each fact** — one record type, one error model, one place for a query; a pointer, not a second statement.
 - **Make a re-run safe** — overwrite, not append; replace atomically; one code path for the scheduled run and the repair.
 - **Give each consumer the least reach** — a token per consumer, read-only unless writing is the job.
-- **Name things in the domain's terms** — the practitioner's word over the user's passing one, then that name everywhere (`plan-project`, Write it for Claude).
+- **Name things in the domain's terms** — the practitioner's word over the user's passing one, then that name everywhere (`plan-project`'s `references/skeleton.md`, Write it for Claude).
 
 ## Decide from the general case
 
