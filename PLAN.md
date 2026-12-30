@@ -6,7 +6,7 @@ Records: [`DEPENDENCIES.md`](DEPENDENCIES.md), [`costs.csv`](costs.csv), [`verif
 
 This plan says what is true now and what comes next; the records above hold what was done, its cost and its proof.
 
-**Signed off by the owner:** R1 to R28 and the tests (2026-12-30; pull request 213 maps old numbers to new; R11, R24, R25 amended since in their words; R2, R8, R18, R28 reworded so that none overlaps, proposed), D1 to D53, D61, D71 to D81, D130, D143, D144, D157, D159 and the first half of D162; under their delegation, D62 to D70, D133, D138 and D153 to D155.
+**Signed off by the owner:** R1 to R28 and the tests (2026-12-30; pull request 213 maps old numbers to new; R2, R8, R11, R18, R24, R25, R28 amended since), D1 to D53, D61, D71 to D81, D130, D143, D144, D157, D159 and the first half of D162; under their delegation, D62 to D70, D133, D138 and D153 to D155.
 **Proposed:** every other decision, any change marked so, the Design's text and Not yet.
 Each signed decision's full text is at commit `7aa0625`.
 
@@ -242,7 +242,7 @@ Evidence: issues 163 and 173, PR 176, T10.
 
 **The feedback loop**
 
-- **D3** Skill feedback as GitHub issues; **D4** the filing rule is always on; **D25** a `Stop` hook prompts for unfiled gaps; **D33** it goes to the owning plugin's repository, or a file where it must not be public. *Amended 2026-12-30, for R3: only where the user can push, else reported.*
+- **D3** Skill feedback as GitHub issues; **D4** the filing rule is always on; **D25** a `Stop` hook prompts for unfiled gaps, kept until others use the plugin, then removed (2026-12-30); **D33** it goes to the owning plugin's repository, or a file where it must not be public. *Amended 2026-12-30, for R3: only where the user can push, else reported.*
 - **D23** A trigger suite per plugin at `plugins/<plugin>/evals/`.
 - **D24** Every sweep lands as one pull request; **D45** the coordinating session reviews and merges it.
 - **D28** The weekly sweep runs on Opus with no connectors; **D152** *(proposed)* monthly once M23 closes.
