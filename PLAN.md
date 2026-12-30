@@ -343,13 +343,13 @@ M1 to M18 are done (2026-11-08 to 12).
 - [ ] **M22 Fourth trial build, private path** — R3, R6; private data on the owner's machine, reached over Tailscale, nothing public; after M21.
 - [ ] **M20 Fifth trial build, over a real account** — R3, R1; a read-only credential, autonomous, nothing `secure-project` forbids; after M22.
 - [ ] **M23 Rebuild `maintain-plugin`** — R20 to R28, with R1 and R5 to R7; PR 210; done when its tests pass.
-- [ ] **M24 Rebuild `manage-project`** — R10 to R19, with R3 and R5 to R7; draft PR 223; done when its tests pass; closes issue 148.
+- [ ] **M24 Rebuild `manage-project`** — R10 to R19, with R3 and R5 to R7; PR 223; done when its tests pass; closes issue 148.
 - [ ] **M25 Prove both against plain Claude** — R3 to R5, R7 to R9; done when the plugins are worth having by the rule under Verification.
 - [ ] **M19 Grow the scope as earned** — R6, R2; standing.
 
 **Next**, in order:
 
-1. M23 to M25: both plugins upgraded 2026-12-30 (issue 226 and those it follows); rounds 1 to 3 on `manage-project`, merged as no worse than before (agreed 2026-12-30), used on real projects, each correction an issue and a case; rounds 4 and 5 on `maintain-plugin`.
+1. M23 to M25: both upgraded 2026-12-30 (issue 226); rounds 1 to 3 on `manage-project`, merged as no worse than before (agreed 2026-12-30), used on real projects, each correction an issue and a case; round 4 on `maintain-plugin`, round 5 having put no side ahead.
 2. Three safety checks (a connector, another repository, the default branch) and a rehearsal, then the intraday trial (D90), on the owner's go.
 3. Issues 153, 159 and 160, then 151, 155, 156 and the rest.
 
