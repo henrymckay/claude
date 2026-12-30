@@ -149,3 +149,8 @@ agents,cache_read,cache_write,dollars,effort,input,model,output,session,source,s
 1,4088538,327103,3.49,xhigh,46,claude-opus-5-6,51988,af22668b-d3fa-40d7-853f-3a6c448dd793,costs.py on the agent's transcript,owner's read-through: check that no rule was lost,2026-12-30,19.3
 1,2001799,260343,2.50,xhigh,28,claude-opus-5-6,39863,af22668b-d3fa-40d7-853f-3a6c448dd793,costs.py on the agent's transcript,owner's read-through: check against the owner's words,2026-12-30,18.0
 0,,,11.96,,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,"the session's replies since the last row, at costs.py's prices",owner's read-through: coordinator,2026-12-30,
+10,120220,75766,0.87,medium,20,claude-opus-5-6,11903,af22668b-d3fa-40d7-853f-3a6c448dd793,claude -p's own cost report,pre-test checks: plain Claude on ten everyday jobs,2026-12-30,0.3
+1,318138,146919,1.80,xhigh,12,claude-opus-5-6,28001,af22668b-d3fa-40d7-853f-3a6c448dd793,claude -p's own cost report,pre-test checks: its answers against the plugins,2026-12-30,3.7
+6,1724107,661800,7.99,xhigh,72,claude-opus-5-6,117411,af22668b-d3fa-40d7-853f-3a6c448dd793,claude -p's own cost report,pre-test checks: Anthropic's reviewers,2026-12-30,3.2
+1,1655329,230245,6.83,max,32,claude-fable-5-2,70374,af22668b-d3fa-40d7-853f-3a6c448dd793,claude -p's own cost report,pre-test checks: cold outsider,2026-12-30,10.7
+0,,,4.21,,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,"the session's replies since the last row, at costs.py's prices",pre-test checks and fixes: coordinator,2026-12-30,
