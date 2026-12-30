@@ -30,7 +30,7 @@ Go from one milestone to the next without asking; stop only when:
 
 - **the work would change a requirement or a signed decision, or build something from Not yet** — raise it with the change proposed (`plan-project`, Keep it current), since a workaround buries the decision where the plan can't record it;
 - **a question `make-decisions` escalates blocks this milestone or the next**, one about a costly requirement included;
-- **a gate check still fails after two fixes and a fresh look for its cause** — two failed fixes mean the cause is not yet found, so instead of a third give a new agent the failure and what was tried, never a theory (`choose-model`, a hard bug), and build meanwhile on what does not depend on it;
+- **a gate check still fails after two fixes and a fresh look for its cause** — two failed fixes mean the cause is not yet found, so instead of a third give a new agent, on what `choose-model` gives a hard bug, the failure and what was tried, never a theory, and build meanwhile on what does not depend on it;
 - **the next step would pass a cost limit the user set** (`choose-model`, Say what it will cost, and hold to the limit).
 
 **In autonomous mode the first two stops become records, and an outward action is left undone** (`plan-project`, Plan with no user present); a failing gate or a cost limit still stops the build.

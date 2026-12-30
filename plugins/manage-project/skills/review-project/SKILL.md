@@ -39,7 +39,7 @@ The reply says which proofs ran and what each showed, and names what was not che
 - **Give it the finished work, the plan or the request in the user's words, and the sources**, never your conclusions, which it would tend to confirm.
 - **Scale it to the work**: minutes for a one-page letter, the checks below for a project.
 - **Start it even when told to "do the work yourself"**, which forbids passing the work on whole, not a second reader.
-- **A subagent never starts one**: it returns its work marked as not yet read (`choose-model`, Hand work over).
+- **A subagent never starts a reader**: it returns its work marked as not yet read (`choose-model`, Hand work over).
 - **Put the rules themselves in the brief where it may not read the skills' directories**, and report a read that never saw the standard as partial.
 - **Give a whole project a second reader after its checks**, except on `build-project`'s small path: it gets the files and the standard, not the findings, and says what breaks the plan or the skills.
 - **Verify each finding, a reader's or your own, by re-running its evidence** — open the line, run the command, redo the sum — before fixing or reporting it, since an agent's mistakes read as confidently as its catches; `/code-review` and `claude-security` have already had theirs confirmed.
