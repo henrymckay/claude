@@ -2,12 +2,12 @@
 name: plan-project
 description: >-
   Sizing and planning work before it starts — what is wanted written down, a
-  job's reach checked before it is called small, an existing project learned
-  before it is changed, one PLAN.md from a loose conversation, checks chosen
-  for cost. Load it before the first file of a new project, the first
-  change to a project this session did not start, a new input, output or
-  interface, a PLAN.md change, or a claim, application, event or comparison —
-  even if the user just says "quick fix" or "new project".
+  job's reach checked, an existing project learned first, one PLAN.md from a
+  loose conversation, checks chosen for cost. Load it before the first file of
+  a new project, however small, the first change to one this session did not
+  start, a new input, output or interface, a PLAN.md change, or a claim,
+  application, event, comparison or letter that matters — even if the user
+  just says "quick fix" or "build me a small app".
 ---
 
 # Plan the project
@@ -20,25 +20,30 @@ Five mistakes account for most weak plans: a job called small because the prompt
 
 Before any work, on a new project or an old one, code or not:
 
-1. **Write down what is wanted**: every goal and requirement in the user's words, and each assumption or guess you add, with what changes if it is wrong; in the plan where there will be one, else in the first reply, so a wrong reading is caught before the work.
-2. **Say so first where the request looks mistaken or a much simpler way would do**, and ask the one thing only the user knows that changes the result (`make-decisions`, Turn to the user only when it matters).
+1. **Write down what is wanted**: every goal and requirement in the user's words, and each assumption or guess you add, with what changes if it is wrong.
+   A small or middle job writes only the assumptions that would change its result, in the first reply, never the request again.
+2. **Say so first where the request looks mistaken or a much simpler way would do**, and ask what only the user knows that changes the result (`make-decisions`, Turn to the user only when it matters).
 3. **Check the job's reach before calling it small**, by searching and not from the prompt's word for it: who calls or reads what the change alters, what stored data or format it rewrites, which interface, document or person relies on it.
+   One that proves bigger midway stops, says so and is handled at its real size.
    - **Small** — one place, nothing new that a person or program reads, undone by one edit; or, where it is not code, a page or less that commits the user to nothing hard to take back.
-     It gets no plan: find the cause before changing anything, make the change, prove it — run for real, held against what was asked, nothing that worked broken (`review-project`, Prove it) — and give its cost and anything it now depends on in one line of the reply (`choose-model`, Record what a stage cost).
-   - **It reaches further** — a second caller, a stored format, an interface, a deploy: say so and plan it, and a job that proves bigger midway stops and is planned then.
-   - **A new project, however tiny, is never small**, since nothing yet says what it is for or how it is undone: it gets its `PLAN.md` before its first line of code, and so does any build that adds an input, output or interface.
-     A throwaway script, run once and kept nowhere, is not a project.
-   - **Sizeable work that is not code** — a claim, an application, an event, a comparison to act on — takes `references/light-path.md` and no heading below: read it before the first step.
+     No plan: find the cause before changing anything, make the change, and prove it: run for real, held against what was asked, nothing that worked broken, a figure it works out checked against an outside source, and a bug fixed where there is a suite leaving a test that failed before.
+     One line of the reply gives its cost and anything it now depends on; where the project keeps records, that and the check go in them too, in the same commit.
+   - **Middle** — it reaches a few places, or is a tiny new tool, option or output, but stores, serves, schedules and deploys nothing and holds no credential or private data.
+     A few lines before it starts, in the reply or the project's own notes, say what is wanted, what could break and the check; then it is proved and reported as a small job is.
+   - **Sizeable** — anything more, such as a stored format, an interface others rely on, a deploy, or a new project that stores, serves, schedules or holds data: a `PLAN.md` before its first line of code, since nothing else says what it is for or how it is undone.
+     A script run once and kept nowhere is not a project.
+   - **Sizeable and not code** — a claim, an application, an event, a letter that matters, a comparison to act on — takes `references/light-path.md` and no heading below: read it before the first step.
 
 ## Pick up an existing project
 
-To finish, fix or extend a project this session did not build, with a plan or without, learn it before changing it, as far as the job reaches: a small fix needs only its reach check, the project's own checks run first and its style kept.
+To finish, fix or extend a project this session did not build, learn it before changing it, as far as the job reaches: a small or middle job needs only its reach check, the project's own checks run first and its style kept.
 
-- **Find what it does, its state and what is unfinished**: read its README, plan, recent commits and open issues, then run its own checks and its real surface before touching anything, so what was already broken is known.
+- **Find what it does, its state and what is unfinished**: read its README, plan, recent commits and open issues, then run its checks and its real surface before touching anything, so what was already broken is known.
 - **Check any plan against what is there**, since a plan is a claim: a ticked milestone whose check fails, built things the plan lacks, a decision the code contradicts.
-Say what is stale, and correct the plan before building on that part.
-- **With no plan and sizeable work, recover a short `PLAN.md`** from the project itself, each guess marked as an assumption; a small change never adds one.
+Say what is stale, and correct it before building on that part.
+- **With no plan and sizeable work, recover a short `PLAN.md`** from the project itself, each guess marked as an assumption; a small or middle job never adds one.
 A plan, spec or roadmap in the project's own form is worked from as it is, unless the user asks to convert it.
+- **In a project that is not the user's own, commit nothing new at its root unless asked**: a recovered plan and the build's records stay in the reply, or in the form the project already keeps.
 - **To extend a project that has a `PLAN.md`**, run the steps below on the new part alone and add it to that plan.
 - **Keep what works, and keep the project's own style when adding to it** — its layout, naming, tools, tests, commit and document forms — **and use the house style when starting, rewriting or restyling one**, or when the user asks.
 Every skill's conventions give way to the project's here; one the project breaks is noted once as an idea, never fixed in passing, since two styles are worse than either.
@@ -51,7 +56,7 @@ Every plan has its headings in its order — the title and Records line, then **
 
 - **The Brief is the user's and the Design is Claude's answer**; Open holds what is still the user's to settle.
 - **The plan never copies what the three record files hold**, including what the build creates on each host and every credential, tool and connector (`build-project`, Keep the records).
-- **Runs on says the way back** for each deployed artefact and each store whose data cannot be fetched again, with the milestone that tries it, or it gets worked out after the first bad deploy or lost disk.
+- **Runs on says the way back** for each deployed artefact and each store whose data cannot be fetched again, with the milestone that tries it, before the first bad deploy or lost disk asks for it.
 
 ## Go from conversation to plan
 
@@ -68,15 +73,15 @@ Draft the whole plan first and ask afterwards: a draft shows which gaps change t
    Where the input needs a credential, ask for it now and record a sample response, the first test fixture (`write-tests`).
    Never ask what a file, a command or a quick check can answer.
 3. **Frame it wider than the brief**, which names what the user thought of today; the design has to fit the domain and outlast the next request.
-   Search the web and read the current docs of the libraries and the comparable tools, not memory alone, and record each source beside the assumption or decision it informed; a claim that could not be checked is an assumption marked unverified, never a decision's source.
+   Search the web and read the current docs of the libraries and comparable tools, not memory alone, and record each source beside the assumption or decision it informed; a claim you could not check is an assumption marked unverified, never a decision's source.
    - **Learn the subject as its practitioners know it**: their names for things, the standard data shapes and units, the method an expert would use, and what already exists to reuse rather than build (`make-decisions`, The principles).
      Take the Terms from it, over the user's word where they differ, recorded as an assumption.
-   - **Say where you lack the expertise**: where the plan rests on a rule or practice you cannot check — a country's law, a tax or medical rule, a trade's unwritten practice — say so in the plan and the reply, find the source its experts trust (the regulator, the standard, the vendor) and mark what rests on it unverified until read.
-   - **Place the project**: who reads its outputs, which projects feed it or read from it, and what it plausibly grows into shape the names and the seams between stages (`make-decisions`, Decide from the general case); the growth itself goes under Not yet.
-   - **Look past these skills**: where a language, framework or domain has no skill here, `references/research.md` says how to find, vet and propose an outside one; installing it is the user's step, never yours.
+   - **Say where you lack the expertise**: where the plan rests on a rule you cannot check — a country's law, a tax or medical rule, a trade's unwritten practice — say so in the plan and the reply, find the source its experts trust (the regulator, the standard, the vendor) and mark what rests on it unverified until read.
+   - **Place the project**: who reads its outputs, which projects feed it or read from it, and what it plausibly grows into shape the names and seams (`make-decisions`, Decide from the general case); the growth itself goes under Not yet.
+   - **Look past these skills**: where a language, framework or domain has none here, `references/research.md` says how to find, vet and propose an outside one; installing it is the user's step.
    - **Compare two or three designs** for each structural choice against comparable tools, the losers recorded under Decisions.
    - **Aim at the best in class**: the Interface says what that is for each surface (`design-interface`, Set the bar; the strongest tools found), and the milestones reach it unless the user lowers it.
-   - **Keep under Ideas**, with its case, a capability nobody asked for or a better shape for something the user fixed, so the user sees it outside the design; an idea is listed, never built unasked.
+   - **Keep under Ideas**, with its case, a capability nobody asked for or a better shape for something the user fixed: listed, never built unasked.
 4. **Extract the requirements.** Pull every statement of intent out of the conversation, merge duplicates, and number what remains in the user's words.
    Where two statements conflict, the later one wins, recorded as a question if it matters.
    Keep requirements to *what*; a *how* the user insisted on stays one, and one they only floated becomes a decision.
@@ -89,16 +94,16 @@ Draft the whole plan first and ask afterwards: a draft shows which gaps change t
    Cite the nearest answered decision in one line, and record what was assumed in place of an answer under Assumptions, with what changes if it is wrong; a requirement Claude inferred rather than heard is an assumption too, so the Brief stays the user's.
    A house pick is a default, before approval and after it: where you have a better one, choose it and record the override (`make-decisions`, Escalate only these).
 7. **Check the draft against itself**: every requirement cited by a milestone and a Verification line, every term used in one sense, every decision consistent with the Outputs, Interface and Runs on it touches, and every requirement checkable — a vague word such as fast, secure or robust gets a measure or a question, or the build picks one reading of two.
-8. **Have the plan challenged before it is shown or built**, since a planner rereading its own draft keeps its frame: start the `plan-checker` agent, on what `choose-model` gives a judgement, with the draft, the brief in the user's words and where the inputs are, never your reasoning.
+8. **Have the plan challenged before it is shown or built**, since a planner rereading its draft keeps its frame: start the `plan-checker` agent, on what `choose-model` gives a judgement, with the draft, the brief in the user's words and where the inputs are, never your reasoning.
    - **Answer every finding in the plan**, by a change or the reason it stands; what only the user can settle joins the batch, and with nobody present each answer is *(proposed)*.
      One round is enough, unless an answer replaces the frame or a structural choice.
    - **Record it on Verification's Challenge line.** An unapproved plan without that line is challenged whole, whoever drafted it; any other, only in what a later change touches.
-   - **Scale it to the plan**: a challenge that would cost more than the mistake it could catch is cut to the weakest decision alone, and the Challenge line says so.
+   - **Scale it to the plan**: a challenge that would cost more than the mistake it could catch is cut to the one decision the `plan-checker` finds weakest, never one you name, and the Challenge line says so.
    - **Skip it only for an edit that leaves every requirement, decision and milestone as it was**, a tick included; work that is not code takes it only for the step that earns it.
-9. **Ask once, in one batch**: the questions with their recommendations, as multiple choice where the options are few; the proposed decisions, assumptions and ideas listed by ID, each decision with its alternatives, cost and source; the decisions settled by precedent as one counted line (`make-decisions`); the checks chosen, what they cost and what they leave unchecked, with the estimate for the work (`choose-model`, Say what it will cost); what the challenge changed or left open; and a line on what Claude would push back on in the brief.
+9. **Ask once, in one batch**: the questions with their recommendations, as multiple choice where the options are few; the proposed decisions, assumptions and ideas by ID, each decision with its alternatives, cost and source; those settled by precedent as one counted line (`make-decisions`); the checks chosen, their cost and what they leave unchecked, with the estimate for the work (`choose-model`, Say what it will cost); what the challenge changed or left open; and a line on what Claude would push back on in the brief.
    Each line stands alone, since approval signs only what the batch shows; ask again only where an answer opened a question the first couldn't have asked.
 10. **Fold the answers in.** Each confirmed assumption or answered question moves into Requirements or Decisions; each overridden one changes the sections it touched.
-11. **Call the plan complete when every question is answered** — an assumption the user's reply leaves alone counts as confirmed, and a question only the build can settle stays under Open — then present it in plan mode, and on approval write `PLAN.md` and commit it.
+11. **Call the plan complete when every question is answered** — an assumption the reply leaves alone counts as confirmed, and a question only the build can settle stays under Open — then present it in plan mode, and on approval write `PLAN.md` and commit it.
 12. **Invoke `build-project` before the first line of code**; sessions that went from this skill straight to the code ran no review.
 
 ## Choose the checks
@@ -132,7 +137,7 @@ Skill feedback is not an outward action: it is recorded as the session's feedbac
 The next session never reads this chat, so the user should have to say each once.
 Reread the Brief and Open at the start of each session and milestone and after a compaction, and hold the finished work against every limit before reporting.
 - **Change a requirement or a signed decision only with the user's sign-off.** When work would overturn one, add a requirement or build something from Not yet, say so in a plan-mode plan, so the approval covers the change.
-- **Give an added requirement the skeleton's letter, its cost and its Verification line in the same edit**: R, D, M, A, Q and I are the only letters, a component's requirements grouped under a label, never a new one.
+- **Give an added requirement the skeleton's letter, its cost and its Verification line in the same edit** (`references/skeleton.md`, Write it for Claude).
 Merge an addition into a line that already covers it, and reread the plan whole after each round: 54 requirements added at the ends of lists under made-up letters had neither cost nor check, and several said the same thing.
 - **To re-plan around a restated aim, rewrite the plan whole** through the same steps, since git keeps the old one, **keeping every requirement's and decision's number** (`references/skeleton.md`, Trim a plan).
 - **Hold the plan to about 5,000 words, and cut it back as soon as it passes, without waiting for sign-off**, since a longer one is read in part.

@@ -68,7 +68,7 @@ Records: [`DEPENDENCIES.md`](DEPENDENCIES.md), [`costs.csv`](costs.csv), [`verif
 
 - **<artefact>** — <host and tier, its limit that matters and the expected use of it, the expected monthly running cost ($0 inside the tier), how it is deployed from the repo; the date the tier was checked>.
 - **Way back** — <for each deployed artefact, how it returns to its last good version and the milestone that tries it once; for each store whose data cannot be fetched again, its backup, how long one is kept and the milestone that runs a restore from it>.
-- **Upkeep** — <for anything that keeps running: who is told when a run fails and how a fix reaches them, how often dependencies are updated, and the dates to act on, such as a credential's rotation or a tier's limit> (`review-project`, Keep a live project running).
+- **Upkeep** — <for anything that keeps running: who is told when a run fails and how a fix reaches them, how often dependencies are updated, the dates to act on, such as a credential's rotation or a tier's limit, and what starts each round: a scheduled task, a calendar entry or a reminder, listed in `DEPENDENCIES.md`> (`review-project`, Keep a live project running).
 - **Teardown** — <what is kept when the project is retired: the plan, the records, which data is archived and where; anything left standing> (`retire-project`).
 - **Threat model** — <for a project holding a credential or data that is not public: each secret and class, each input that may carry instructions, each outside call and served surface, what could reach or leak each, and the control that stops it> (`secure-project`).
 - **Unattended runs** — <whether the build or the job runs with nobody present, where (a cloud session on this repository alone, or a local run for low-risk public work), what it is given beyond the code (a network level, a secret: none by default) and what it is withheld, or "none: every run is attended"> (`build-project`'s `references/unattended.md`).
@@ -147,8 +147,8 @@ The skeleton is written for a program that turns inputs into outputs; any other 
 - **The schema table is for a tabular output only**, its rows in the order the columns are stored (`store-data`, Shape a stored table).
 - **The endpoint table is for an HTTP API only**, and the screen list for a dashboard or GUI.
 - **Runs on names a host for every artefact that runs when the user is not at the shell**, a launchd or systemd unit on the user's own machine included, from `deploy-project`'s and `run-unattended`'s picks.
-- **The Way back line covers two things**: each deployed artefact names how it returns to its last good version, and the milestone that tries it once; each store whose data cannot be fetched again (private records, hand-entered data, history the source no longer serves) names its backup, how long one is kept, and the milestone that runs a restore from it into a scratch copy.
-A project that deploys nothing skips the first, and one whose data can all be fetched again the second; the plan names the host's own way of each, from its docs.
+- **The Way back line** skips the deploy where nothing is deployed, and the backup where all data can be fetched again, which private records, hand-entered data and history the source no longer serves cannot.
+Each way is the host's own, from its docs, and the restore runs into a scratch copy.
 - **A Verification line may cover several requirements, and every requirement appears on one** (`SKILL.md`, Choose the checks).
 - **A `Next` list under Milestones holds what comes next**, where work continues past the milestones: five to ten lines, in order, for a fresh session.
 - **The Acceptance line runs last**, beside every other line, in `build-project`'s Finish the build.

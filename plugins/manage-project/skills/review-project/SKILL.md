@@ -25,16 +25,16 @@ Nothing is called done without proof, whatever its size, and a proof is somethin
 
 - **It was used for real** — the command run, the page opened, the letter read against its facts — not only tested.
 - **It does everything asked** — held line by line against the request or the plan, each limit and correction of the user's included.
-- **It breaks nothing that worked** — what passed before the change still passes.
+- **It breaks nothing that worked** — what passed before the change still passes, and a fixed bug leaves its regression test (Fix).
 - **It agrees with an independent source on each fact that matters** — a figure, a date, a rule, a name (`build-project`'s `references/gate.md`, Check a derived figure).
 - **It stands up to a fresh reader**, where somebody will rely on it (Get a cold read).
 
-A small fix takes the first three, in minutes.
+A small or middle job (`plan-project`, Size the job first) takes the first three in minutes, and the fourth where it works out a figure.
 The reply says which proofs ran and what each showed, and names what was not checked and why, since silence reads as a pass.
 
 ## Get a cold read
 
-**Before work somebody will rely on (a project, full-path milestone, letter, claim or page) is sent, served or called finished, and so before the reply that hands it over, have a new `manage-project:reviewer` agent read it**, on what `choose-model` gives a judgement, code or not, whoever asked for it; a chat answer or lone small fix needs none. Fresh readers found 17 bugs in one build whose tests passed.
+**Before work somebody will rely on (a project, full-path milestone, letter, claim or page) is sent, served or called finished, and so before the reply that hands it over, have a new `manage-project:reviewer` agent read it**, on what `choose-model` gives a judgement, code or not, whoever asked for it; a chat answer, or a small or middle job, needs none. Fresh readers found 17 bugs in one build whose tests passed.
 
 - **Give it the finished work, the plan or the request in the user's words, and the sources**, never your conclusions, which it would tend to confirm.
 - **Scale it to the work**: minutes for a one-page letter, the checks below for a project.
@@ -100,7 +100,7 @@ Read the changelog before recommending a major upgrade.
 - **The README matches the code and the plan** — run its commands as written, check each claim about an outside tool against that tool's current docs, and read it against Decisions: a section on something a decision, proposed or signed off, removes is a finding even while the thing exists.
 - **The project's `CLAUDE.md` is current** — no stale path or command, no default Claude follows anyway, nothing a skill contradicts; judge it and the README whole by `write-markdown`, for length and organisation too.
 - **The records are true** (`build-project`, Keep the records) — `DEPENDENCIES.md` lists every secret the code, its workflows and its settings read, every host in Runs on, every tool the README's setup installs and every connector, plugin, skill and language server relied on, each at the version `claude plugin list` now shows and vetted (`secure-project`, Vet a plugin), and nothing that has gone; each account's running cost and usage, read again from the provider, are inside the tier the plan relied on, a service near or past its limit being a finding; `verification.csv`'s last row for each line agrees with the review's own run, itself appended with the stage `review`.
-Create records the project predates, as that section says.
+Create records the project predates, as that section says, in a project of the user's own.
 - **The project keeps `secure-project`** — every input and output classed and nowhere its class forbids, no secret in the tree or its history, and the dependency audit and the security review clean, run as its Review it says.
 
 ## Keep a live project running

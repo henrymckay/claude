@@ -43,12 +43,12 @@ Go from one milestone to the next without asking; stop only when:
 
 **Only the user's words or a signed decision change the path or drop a step of it**, never a proposed decision or anyone's view of the project's size: an unattended build that recorded "small, so build in the main session" ran no review and shipped two high defects.
 
-**Without a `PLAN.md`, invoke `plan-project` before any code**: it sizes the job, and anything larger than small comes back here once the plan is written.
-A job it finds small, in a project with a plan or without, is made with no plan and none of this skill but Evaluate the running surface.
+**Without a `PLAN.md`, invoke `plan-project` before any code**: it sizes the job, and a sizeable one comes back here once the plan is written.
+A small or middle job, in a project with a plan or without, takes none of this skill but Evaluate the running surface.
 
 ## Pick the path
 
-**Take the small path only where the plan shows all of these, and the full path otherwise**: at most three milestones, one language, nothing deployed or scheduled, no credential held, no data leaving the machine, and no private or personal data read from an account or from content another person writes (`secure-project`, Classify the data); a plan that classes nothing takes the full path.
+**Take the small path only where the plan shows all of these, and the full path otherwise**: at most three milestones, one language, nothing deployed or scheduled, no credential held, no data leaving the machine, and no private or personal data read from an account or from content another person writes (`secure-project`, Classify the data); where the plan classes nothing, class its data first.
 An app that keeps what its one user enters on that user's machine passes whatever the data's class, since the steps the small path drops guard a boundary it never crosses.
 The test reads the plan, never the prompt; a milestone that adds any of these moves the rest of the build to the full path.
 
@@ -147,9 +147,10 @@ Start it from the plan's Inputs and Runs on at the first milestone, and add each
 
 **Name, never value**: a credential by its variable name and where it is kept, an account by provider and purpose, so the record is safe in a public repository.
 
-**Each file answers one question, and no fact sits in two**: a summary across them is worked out when asked for, never stored in a fifth file, and the plan is ticked off, never turned into a log.
+**Each file answers one question, and no fact sits in two**: a summary across them is worked out when asked for, never stored in a fifth file.
 
-**With no `PLAN.md`**, a small job gives what was checked, its cost and anything it now depends on in a line of the reply, and work that is not code keeps them in its plan file (`plan-project`'s `references/light-path.md`).
+**A small or middle job** reports these in a line of the reply, and adds to the records only where the project keeps them (`plan-project`, Size the job first); work that is not code keeps them in its plan file (`plan-project`'s `references/light-path.md`).
+In a project that is not the user's own, the records are committed only if asked (`plan-project`, Pick up an existing project).
 
 **Read `references/records.md` before the first entry in a record**, for the template and the columns, and at the first review of a project built before these records existed, which gets them then.
 
