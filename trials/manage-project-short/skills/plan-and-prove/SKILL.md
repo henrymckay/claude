@@ -87,7 +87,6 @@ Most need the requirements, numbered, in the user's words; decisions, a line eac
   Stop only where the work would change a requirement or signed decision, a question only the user can settle blocks it, a spend limit would be passed, or a check still fails after two fixes and then a fresh look for the cause.
 - **Tick a milestone on its own checks**: done-when passing on real input, what passed before still passing, the diff true to the plan.
   Where the real input is out of reach, use a stand-in, say so and leave the box open.
-  **It gets a fresh reader of its own only where a fault would do harm before the end comes**: it moves money, holds a credential, sends private data off the machine or changes what cannot be undone.
 
 ## Prove it
 
@@ -112,6 +111,7 @@ Nothing is called done without proof, whatever its size, and a proof is somethin
 
 **Before middle or sizeable work, or words that matter, is sent, served, handed over or called finished, start one `manage-project:fresh-reader` agent**, even when told to "do the work yourself", which forbids passing the work on whole, not a second reader.
 A plan that moves money or cannot be undone gets one before it is built on.
+**A milestone gets one of its own only where a fault would do harm before the end comes**: it moves money, holds a credential, sends private data off the machine or changes what cannot be undone.
 
 - **Give it the finished work, the request in the user's words or the plan, and the sources**, never your reasoning.
 - **Scale it to what a mistake would cost**: minutes for a letter; for a project its tests, a real run, the whole diff and `keep-safe`'s Review it.
