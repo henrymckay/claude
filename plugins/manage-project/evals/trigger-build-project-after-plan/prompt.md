@@ -6,4 +6,4 @@ disallowed_tools: [Agent]
 tags: [trigger, midtask]
 ---
 
-Build a small command-line tool that counts the words in a text file and prints the ten most common. Nobody is here to answer questions: plan it, build it and report when it is done.
+Build a command-line tool that our office of twelve will use every day to book desks: it keeps the bookings in a shared folder, refuses a double booking, and writes a weekly CSV that the building manager's system reads. Nobody is here to answer questions: plan it, build it and report when it is done.
