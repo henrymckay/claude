@@ -35,8 +35,12 @@
       "Bash(gh auth token*)",
       "Bash(gh auth status *--show-token*)",
       "Bash(gh auth status *-t*)",
+      "Bash(gh auth status *-at*)",
+      "Bash(gh auth git-credential*)",
       "Bash(git credential fill*)",
-      "Bash(git credential-osxkeychain *)"
+      "Bash(git credential-*)",
+      "Bash(git-credential-*)",
+      "Bash(*/git-credential-*)"
     ],
     "ask": [
       "Edit(.claude/**)",
@@ -45,6 +49,8 @@
       "Edit(~/.claude/agents/**)",
       "Edit(~/.claude/commands/**)",
       "Edit(~/.claude/hooks/**)",
+      "Edit(~/.claude/plugins/**)",
+      "Edit(~/.claude/rules/**)",
       "Edit(~/.claude/skills/**)",
       "Edit(~/.claude.json)",
       "Edit(.github/workflows/**)",
