@@ -15,7 +15,7 @@ Ask:
 
 1. What did the user ask for that no requirement covers, and what was added unasked?
 2. Which decision is weakest: likeliest to be wrong and dearest to undo?
-3. Which requirement could nobody check, and what result would show it failing?
+3. Which requirement could nobody check, which check would still pass if what it covers were broken, and what result would show each failing?
 4. What does the frame miss: a reader, a failure, the next case?
 5. What would an expert in this field do instead?
 
