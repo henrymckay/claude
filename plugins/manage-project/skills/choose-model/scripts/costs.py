@@ -342,8 +342,35 @@ def _total_stage(
     return rows
 
 
+def check_limit(
+    rows: collections.abc.Sequence[collections.abc.Mapping[str, str]],
+    *,
+    limit: decimal.Decimal,
+) -> tuple[str, bool]:
+    """Return the line that reports spend against a limit, and whether it is reached.
+
+    A row with no dollars ran on a model with no list price, so the line names
+    that model and the spend is a floor.
+
+    :param rows: The ledger rows of every stage counted against the limit.
+    :param limit: The spending limit, in list-price dollars.
+    :returns: The line to print, and True once the spend equals or passes the limit.
+    """
+    spent = sum(
+        (decimal.Decimal(row["dollars"]) for row in rows if row["dollars"]),
+        decimal.Decimal(0),
+    )
+    unpriced = sorted({row["model"] for row in rows if not row["dollars"]})
+    reached = spent >= limit
+    state = "limit reached" if reached else "within the limit"
+    line = f"{state}: spent ${spent:.2f} of ${limit:.2f}"
+    if unpriced:
+        line += f", not counting {', '.join(unpriced)} (no list price)"
+    return line, reached
+
+
 def main() -> None:
-    """Print the ledger rows as CSV on standard output."""
+    """Print the ledger rows as CSV, or the spend against a limit."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "transcript",
@@ -357,6 +384,11 @@ def main() -> None:
         help="a subagent's id, or 'session': total only it and those beneath it",
     )
     parser.add_argument(
+        "--limit",
+        type=decimal.Decimal,
+        help="dollars: print the session's spend against it, exit 1 once reached",
+    )
+    parser.add_argument(
         "--no-header",
         action="store_true",
         help="omit the header, to append to a ledger",
@@ -368,6 +400,10 @@ def main() -> None:
     path = arguments.transcript or _find_transcript(pathlib.Path.cwd())
     if path is None:
         raise SystemExit("no session transcript for this directory")
+    if arguments.limit is not None:
+        line, reached = check_limit(total_session(path), limit=arguments.limit)
+        print(line)
+        raise SystemExit(1 if reached else 0)
     rows = total_session(path, agent=arguments.agent, stage=arguments.stage)
     if not rows:
         raise SystemExit(f"no messages for agent {arguments.agent!r} in {path}")

@@ -130,6 +130,37 @@ def test_when_stage_ran_at_two_efforts_then_each_shown(tmp_path: pathlib.Path) -
     assert [row["effort"] for row in rows] == ["medium:2/high:1"]
 
 
+def test_when_spend_below_limit_then_within_it(session: pathlib.Path) -> None:
+    rows = costs.total_session(session)
+    assert costs.check_limit(rows, limit=costs.decimal.Decimal(50)) == (
+        "within the limit: spent $43.00 of $50.00",
+        False,
+    )
+
+
+def test_when_spend_equals_limit_then_reached(session: pathlib.Path) -> None:
+    rows = costs.total_session(session)
+    assert costs.check_limit(rows, limit=costs.decimal.Decimal(43)) == (
+        "limit reached: spent $43.00 of $43.00",
+        True,
+    )
+
+
+def test_when_model_has_no_price_then_limit_line_names_it(
+    tmp_path: pathlib.Path,
+) -> None:
+    main = tmp_path / "s3.jsonl"
+    _write(
+        main,
+        [_response("r1", model="other-1", output=0, stamp="2026-11-19T10:00:00Z")],
+    )
+    rows = costs.total_session(main)
+    assert costs.check_limit(rows, limit=costs.decimal.Decimal(5)) == (
+        "within the limit: spent $0.00 of $5.00, not counting other-1 (no list price)",
+        False,
+    )
+
+
 def test_when_unknown_agent_selected_then_no_rows(session: pathlib.Path) -> None:
     assert costs.total_session(session, agent="missing") == []
 
