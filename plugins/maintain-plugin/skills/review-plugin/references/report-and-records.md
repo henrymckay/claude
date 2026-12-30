@@ -27,7 +27,9 @@ A plugin repo keeps `review-project`'s records too (The records are true), each 
 - **`DEPENDENCIES.md`** lists the Claude Code version the hooks were last proved on, the validators and eval tool, each hook's interpreter and the oldest version it supports, any scheduled sweep (by name, never its id in a public repo) and the tracker.
 - **`costs.csv`** holds a row per sweep, trial build and outside review, per model, totalled with `choose-model`'s script from the transcripts.
 It adds a `source` column to that script's own, since some rows come from `claude plugin eval`'s totals instead, and leaves a figure blank where it is unknown, never an estimate.
-- **`verification.csv`** holds a row per Verification line with its dated result, which the coverage map cites.
+- **`verification.csv`** holds a row per Verification line with its dated result, which the plan's claims of proof are checked against.
+
+Each record answers one question and no fact sits in two; a summary across them, such as which requirement stands where, is worked out when asked for, never kept as a map in the plan.
 
 ## Findings from an automated review
 

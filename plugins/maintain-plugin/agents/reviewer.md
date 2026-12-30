@@ -18,7 +18,7 @@ Open the files and ask:
 2. Did the test fail before and pass after for that reason, or could a bad skill pass it?
 3. Is any rule or exception lost, or stated twice?
 4. Does it hold beyond its own case, and contradict no neighbour?
-5. Does a new line change what Claude does, or only read well?
+5. Does a new line change what Claude does, or only read well? Does it hold Claude to a step, model, tool or count where the aim and a dated default would do?
 
 Re-run any command you rely on.
 Mark each finding blocking or not, with its file and line; a preference with no rule behind it is none.

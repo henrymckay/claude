@@ -8,7 +8,7 @@ Twelve sweeps passed their own checks while such a review found unproven claims 
 
 1. **The plan and the trajectory, always**, by the same questions every sweep, so one sweep's answers can be compared with the last:
    1. Do the requirements still follow from the aim, and can each still fail observably?
-   2. Is every cell the coverage map grades as passing still backed by its last recorded result? Check the map against the records of the projects it cites, not against the plan's own text.
+   2. Is everything the plan's Verification calls proven still backed by its last recorded result? Check it against `verification.csv` and the records of the projects it cites, not against the plan's own text.
    3. Is the `Next` list the best next step, or is more valuable evidence being deferred?
    4. Which decisions now contradict, repeat or no longer hold; which defaults rest on one project?
    5. Can a fresh session act on the plan at its current size?
@@ -19,8 +19,8 @@ Twelve sweeps passed their own checks while such a review found unproven claims 
 
 ## Question 8 needs a run
 
-**The reviewer judges the wording; runs on the building model judge whether a skill fires**, since a skill that fires for the best model can stay silent for the model that builds.
-So each prompt question 8 proposes becomes a trigger case (`references/behaviour-tests.md`), with a scaffold where the miss is mid-task, run on the building model against the old wording and the new, and a predicted miss counts only once a run shows it.
+**The reviewer judges the wording; runs on the user's everyday model judge whether a skill fires**, since a skill that fires for the strongest model can stay silent for the one in daily use.
+So each prompt question 8 proposes becomes a trigger case (`references/behaviour-tests.md`), with a scaffold where the miss is mid-task, run on that model against the old wording and the new, and a predicted miss counts only once a run shows it.
 
 ## What comes of it
 

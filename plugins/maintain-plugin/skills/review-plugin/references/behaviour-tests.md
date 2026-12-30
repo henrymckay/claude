@@ -2,6 +2,7 @@
 
 How a case for `claude plugin eval` is chosen, graded and run, whether it checks what a skill makes Claude do or only that the skill fires.
 Use the tool as it is, never a runner of your own: `claude plugin eval init` drafts a suite, `claude plugin eval init --bare <name>` a blank case, and code.claude.com/docs/en/plugin-evals lists every field.
+Choosing checks in general — the failures that matter most, the cheapest check that catches each, each shown to fail on a bad version, the set and its cost shown before a costly run — is `plan-project`'s Choose the checks; this file holds what is particular to testing a skill.
 
 ## Choose the case
 
@@ -32,11 +33,11 @@ Only the test writer changes a locked case, only when it is wrong rather than fa
 Both sides run on the settings the user has every day, or the scores flatter the skills:
 
 - **Model and effort**: `--model` names their everyday model, with the effort not raised.
-A trigger case runs on the model that builds, since a skill that fires for a stronger one can stay silent there.
+A trigger case runs on that model too, since a skill that fires for a stronger one can stay silent there.
 - **Their `CLAUDE.md`**: a run leaves it out, which makes plain Claude weaker than the one they use, so add its text to each case with `append_system_prompt`, in the scratch copy below.
 - **Every plugin they use**: the tool refuses a case that names a plugin outside its target folder, so tag a case that needs several, and run it from a scratch folder that holds copies of them all, with its `plugins` paths pointing inside.
-- **The judge**: `--judge-model sonnet`, since the small default marks a right answer wrong for how it is laid out.
-Only a trigger grader or a hook runs on `haiku`, and a gap probe, where a fresh agent tries a case without the rule, runs on `sonnet`.
+- **The judge**: one step above the tool's small default (today `--judge-model sonnet`), since the default marked a right answer wrong for how it was laid out.
+Only a trigger grader or a hook stays on the small default, and a gap probe, where a fresh agent tries a case without the rule, runs on the user's everyday model, as any test of plain Claude does.
 
 ## Run it
 
@@ -46,6 +47,7 @@ claude plugin eval . --case <name> --runs 3 --model <model> --judge-model sonnet
 
 - **Run three times before the edit and three times after**, and hand back every score; `review-plugin`'s Test in rounds says what they prove.
 - **Measure plain Claude once**, and again only when the test or the model changes; the runs in between take `--ablation none`.
+- **Cap a paid round with `--max-cost-usd`**, set from the round's budget: the tool checks it before each run starts and stops with partial results and exit code 2 once it is reached.
 - **Read the scores in `aggregate-result.json`**, comparing the sides on the result graders alone, and put the cost of a run beside each score.
 - **Read why plain Claude failed before counting a win**, since a command the sandbox blocks fails on both sides and flatters whichever got round it.
 - **Pass `--trust-plugin` only for a plugin whose source you have read**: it stands in for the trust prompt no unattended run can answer.
