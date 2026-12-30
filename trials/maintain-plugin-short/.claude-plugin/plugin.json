@@ -1,0 +1,8 @@
+{
+  "name": "maintain-plugin",
+  "description": "Write Claude Code skills and plugins from a need, and keep improving them from reports and real use without their growing rambling, contradictory or out of date.",
+  "version": "0.0.1",
+  "author": {
+    "name": "henrymckay"
+  }
+}
