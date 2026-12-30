@@ -83,19 +83,19 @@ From Anthropic's [official marketplace](https://github.com/anthropics/claude-plu
 - **`commit-commands`** runs the commit and pull request flows `use-git` sets conventions for.
 - **`pyright-lsp`**, **`typescript-lsp`** and **`claude-security`** for type errors and security.
 
-Beyond these, `plan-project` looks for an outside plugin where no skill here covers a project's language or domain, and proposes it for you to install.
+`plan-project` also looks for an outside plugin where no skill here covers a language or domain, and proposes it.
 
 ## 🔁 Feedback and sweeps
 
 1. **Feedback** — when a skill steers Claude wrong, Claude files an issue labelled `skill-feedback` on the plugin's repository, or offers it in its report where you cannot push.
    A `Stop` hook sends Claude back if it forgot.
-2. **Sweep** — [`review-plugin`](plugins/maintain-plugin/skills/review-plugin) works through the open issues, runs every drift check, and ends with a read-only review on the top model.
-   It runs on schedule, or when asked.
+2. **Sweep** — [`review-plugin`](plugins/maintain-plugin/skills/review-plugin) works through the open issues and runs every drift check, on schedule or when asked.
+   One you start also ends with a read-only review on the top model.
 3. **Pull request** — each sweep lands as one pull request whose body is its report.
 
 Each plugin's `evals/` holds a casual prompt that should fire each skill, and, where a neighbour could claim one, a prompt that should not.
 Pass `--trust-plugin` only for a plugin whose source you have read.
-Add `--scaffold --allow-tools Write` where a case starts from a prepared folder, as the mid-task ones do.
+Add `--scaffold --allow-tools Write` where a case starts from a prepared folder.
 
 ```bash
 cd plugins/write-code

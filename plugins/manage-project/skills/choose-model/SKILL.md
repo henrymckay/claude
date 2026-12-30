@@ -2,12 +2,11 @@
 name: choose-model
 description: >-
   Who does each piece of work, on which model and effort, and what it may
-  cost — the session itself unless an agent clearly pays, the strongest model
-  wherever a mistake is dear, a brief with no theory in it, a check on what
-  returns, an estimate before the spend, a limit held to and a ledger per
-  stage. Load it before handing work to an agent, choosing a model or effort,
-  or estimating or reporting a cost — even if the user just says "this is
-  expensive" or "use a cheaper model".
+  cost — the session itself unless an agent clearly pays, more effort for a
+  judgement, a brief with no theory in it, a check on what returns, an
+  estimate before the spend, a limit held to and a ledger per stage. Load it before handing work to an agent, choosing a model or effort,
+  estimating or reporting a cost, or when the user sets a cost limit — even if
+  they just say "this is expensive" or "use a cheaper model".
 ---
 
 # Choose the model

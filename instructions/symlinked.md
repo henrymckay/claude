@@ -29,18 +29,18 @@ Never park feedback in the project's plan or notes, or in memory, where no sweep
 Invoke each skill below at the moment its line names and follow it; recheck before each file, since a skill out of view counts as not loaded.
 A decision I signed off in the repo's `PLAN.md` overrides a skill's default, and so may a better one: build on it, record it there as proposed with source, skill and section overridden, and report it; ask first only where it is dear to undo, touches security or money, or overturns a signed decision.
 Another plugin's method that I or the project pick, like `superpowers`, replaces only `plan-project`, `build-project` and `review-project`, unless named.
-Existing projects keep their style, despite any "ask first".
+Existing projects keep their style.
 
 - **`be-functional`** before the first line of any code, tests included.
 - **`be-oop`** before a class hierarchy or when OOP is named; opt-in.
 - **`build-project`** before coding or finishing a project, even one just planned.
-- **`choose-model`** before starting agents, model or effort choices, or cost estimates.
+- **`choose-model`** before starting agents, choosing model or effort, cost estimates or limits.
 - **`deploy-project`** before choosing a host or putting anything online.
 - **`design-interface`** before the first line of any screen, chart, message or other output a person reads.
 - **`design-pipeline`** before naming a pipeline's first table or job, or changing its cadence.
-- **`make-decisions`** before asking, assuming, proposing or judging generality; write result-changing calls in the plan before replying.
-- **`plan-project`** before new projects, inputs, outputs or interfaces, code or not (claim, application, event, comparison), first changes to existing projects, or `PLAN.md` changes.
-- **`retire-project`** before retiring a project or its resources.
+- **`make-decisions`** before asking, assuming, proposing or judging generality; write result-changing calls in the plan, if any, before replying.
+- **`plan-project`** before new projects, however small, inputs, outputs, interfaces or non-code work (claim, important letter, application, event, comparison), first changes to existing projects, any to `PLAN.md`.
+- **`retire-project`** before retiring projects or resources.
 - **`review-plugin`** before reviewing or sweeping a plugin or skills repo, settling skill issues or undoing updates.
 - **`review-project`** before reviewing projects, or finishing, sending or serving work people rely on (letter, claim, page), not chat or small fixes.
 - **`run-unattended`** before the first line of a scheduled job or its schedule.
