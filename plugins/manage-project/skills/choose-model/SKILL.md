@@ -41,7 +41,7 @@ Where one wrong call is dear and hard to undo — a plan's challenge before a lo
 The cost is part of the estimate below, never a reason to judge on less in silence.
 - **A cheaper model only for work that is simple and easily checked**, and never for a judgement.
 Where it fails its check twice, the work comes back to the session's model, recorded with that check under Decisions.
-- **The session cannot raise its own effort.** Where the work in hand merits more than the session's level, say so once, naming the level ("set `/effort xhigh` before the plan"), and carry on; with nobody present, carry on and give the hardest judgement to a fresh agent at that level.
+- **The session cannot change its own model or raise its own effort.** Where the work in hand merits more than the session has, say so once, naming it ("set `/effort xhigh` before the plan"), and carry on; with nobody present, carry on and give the hardest judgement to a fresh agent on that model and level.
 - **A test of whether a skill fires, or of what plain Claude does, runs on the user's everyday model and effort**, never a stronger one, since a skill that fires for a stronger model can stay silent there.
 
 Today's names, to check against Anthropic's own pages before relying on them (code.claude.com/docs/en/model-config, read 2026-12-30): `fable` is the most capable, "for your hardest and longest-running tasks", at twice the price of `opus`, the recommended start for complex work; `sonnet` suits lighter, well-scoped tasks and `haiku` simple ones.
