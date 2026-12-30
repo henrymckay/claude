@@ -40,7 +40,7 @@ A skill is one of several things Claude Code can carry and often not the right o
 **Write the skill as well as you can unaided, then let the tools raise it**; this skill says what a good one holds.
 
 - **`skill-creator`**, Anthropic's plugin, runs the draft, test and iterate loop, compares two versions blind and tunes a description against queries that should and should not fire it.
-- **`plugin-dev`**, Anthropic's too, knows hooks, manifests and agent files in depth, and its `plugin-validator` and `skill-reviewer` agents give a second opinion.
+- **`plugin-dev`**, Anthropic's too, shows how to build what is not a skill, in its `hook-development`, `agent-development`, `command-development` and `mcp-integration` skills, and its `plugin-validator` and `skill-reviewer` agents give a second opinion.
 - **Claude Code itself** has `claude plugin validate --strict` for the files, `claude plugin eval` for what a skill does and whether it fires (`review-plugin`), and `/skill-doctor` for skills that never do.
 
 Propose a missing plugin to the user, who installs it, and do its part by hand meanwhile.
