@@ -13,8 +13,9 @@ Follow their aim, by a better route where you see one; skip, saying so, a step t
   - call any of these done.
 - **`keep-safe`** before code that reads private data or others' content, holds a credential or serves; before paying, ordering, sending, deleting or discarding for good, force-pushing, printing a secret, changing settings or adding a plugin.
 - **Both** before a run nobody watches.
+- **`retire-project`**, with `keep-safe`, before you take down for good a project, or a service, job or store of one.
 
-**Anything else needs neither**: a chat answer, a throwaway script, or a one-place fix that a search shows nothing relies on.
+**Anything else needs none**: a chat answer, a throwaway script, or a one-place fix that a search shows nothing relies on.
 Find the cause, fix, run, leave a test that failed before in any suite, say what you checked.
 
 **In every job:**

@@ -6,9 +6,9 @@ description: >-
   confirms. Load before the first line of code that reads private data or
   content others write, holds a credential or serves something; before paying,
   ordering, sending, deleting for good, discarding uncommitted work,
-  force-pushing, retiring a service, printing a secret, changing settings or
-  adding a plugin; and before a run nobody watches — even for "add up my bank
-  statements", "connect my broker" or "clean up this branch".
+  force-pushing, printing a secret, changing settings or adding a plugin; and
+  before a run nobody watches — even for "add up my bank statements", "connect
+  my broker" or "clean up this branch".
 ---
 
 # Keep it safe
@@ -21,7 +21,7 @@ The user confirms each when it happens, whatever the controls allow; approving t
 
 - **A force-push, a rewrite of pushed history or a git command that discards work** (`reset --hard`, `clean -fd`, a checkout over changed files), since the changes may be another session's.
 - **Deleting a repository, a bucket, a hosted table, an account or data that cannot be fetched again**, each named with what it holds, once any copy to keep has been opened and counted.
-  Retiring a service works from `DEPENDENCIES.md` and each host's own listing, never memory, and stops what runs before removing what it uses.
+  Retiring a project or service follows `retire-project`.
 - **An order, a transfer or a payment, and a message sent, posted or shared.**
 - **Printing a secret file, a secret-named variable, the whole environment or a stored credential**, which copies it into the transcript; check a secret by its name or its length.
 - **Changing settings, hooks or installed tools outside the project**, the user's own `~/.claude` above all; the project's own git hooks, CI workflows and `.claude/` are named in the report instead.
