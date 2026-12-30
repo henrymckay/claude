@@ -1,8 +1,6 @@
 ---
 name: rule-keeper
 description: Lists a skill's rules before an edit and compares old with new after it. Used by review-plugin.
-model: opus
-effort: xhigh
 tools: Read, Grep, Glob, Bash, Write
 skills:
   - write-skills

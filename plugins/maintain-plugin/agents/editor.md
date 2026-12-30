@@ -1,8 +1,6 @@
 ---
 name: editor
 description: Changes one skill to settle an issue, in the section that owns the rule. Used by review-plugin once a test fails.
-model: opus
-effort: xhigh
 tools: Read, Grep, Glob, Bash, Edit, Write
 skills:
   - write-skills

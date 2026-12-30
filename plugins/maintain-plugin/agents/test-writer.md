@@ -1,8 +1,6 @@
 ---
 name: test-writer
 description: Writes and repairs the tests for a plugin's skills, from the issue and before any edit. Used by review-plugin.
-model: opus
-effort: xhigh
 tools: Read, Grep, Glob, Bash, Write, Edit
 ---
 

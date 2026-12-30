@@ -1,8 +1,6 @@
 ---
 name: reviewer
 description: Judges one change to a skill. Used by review-plugin, a new one each time.
-model: opus
-effort: xhigh
 tools: Read, Grep, Glob, Bash
 skills:
   - write-skills

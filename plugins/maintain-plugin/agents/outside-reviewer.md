@@ -1,8 +1,6 @@
 ---
 name: outside-reviewer
 description: Read-only outside review of a new test suite or a sweep's finished work. Used by review-plugin before a merge.
-model: fable
-effort: max
 tools: Read, Grep, Glob, Bash
 ---
 

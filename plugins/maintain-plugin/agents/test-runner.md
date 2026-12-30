@@ -1,8 +1,6 @@
 ---
 name: test-runner
 description: Runs a plugin's tests with claude plugin eval and reports scores and cost. Used by review-plugin.
-model: sonnet
-effort: medium
 tools: Read, Grep, Glob, Bash
 ---
 
