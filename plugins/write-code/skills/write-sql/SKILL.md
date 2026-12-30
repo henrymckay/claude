@@ -21,7 +21,7 @@ Three mistakes account for most SQL that goes wrong: one result computed in both
 
 **Dialect-neutral here.** The DuckDB specifics live in references/duckdb.md.
 
-**In an existing project, ask first.** Where a repo already has SQL in an established style, check with the user whether to match it or apply this skill, and prefer this skill unless they choose to match.
+**In an existing project, keep its SQL style** when adding to it, and apply this skill when starting, rewriting or restyling one, or when the user asks.
 
 ## Choose SQL or Polars
 

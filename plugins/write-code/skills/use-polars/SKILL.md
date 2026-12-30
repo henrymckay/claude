@@ -15,7 +15,7 @@ description: >-
 This targets `polars` 2.x, with `write-python` on top — its import rule included, so `polars.col(...)`, never `pl`, except in an external snippet being quoted — and frame functions named from `be-functional`'s map/bind vocabulary.
 Three mistakes account for nearly all that goes wrong: leaving the frame for Python lists and loops, looping over groups instead of stacking them into one frame, and letting `pandas` habits or types leak past the boundary.
 
-**In an existing project, ask first.** Where a codebase already has an established `polars` style, check with the user whether to match it or apply this skill, and prefer this skill unless they choose to match.
+**In an existing project, keep its `polars` style** when adding to it, and apply this skill when starting, rewriting or restyling one, or when the user asks.
 
 ## The mental model
 

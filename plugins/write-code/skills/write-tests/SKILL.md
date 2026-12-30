@@ -17,7 +17,7 @@ Three mistakes account for most weak suites: asserting on internals instead of t
 
 **Language-agnostic here.** The Python specifics live in `references/python.md`, the TypeScript ones in `references/typescript.md`.
 
-**In an existing project, ask first.** Where a repo already has an established test style or layout, check with the user whether to match it or apply this skill, and prefer this skill unless they choose to match.
+**In an existing project, keep its test style and layout** when adding to it, and apply this skill when starting, rewriting or restyling one, or when the user asks.
 
 ## Tests are code
 

@@ -16,7 +16,7 @@ This covers *scaffolding, packaging, and tooling*; plan a new project first with
 Three mistakes account for most of what goes wrong: reaching for a tool the standard five already cover, laying the package out flat where `src/` would have caught the import mistake, and hand-rolling what a house-pick library already does.
 Every pick here is a default: a decision recorded in the project's `PLAN.md` overrides it, and so does a dependency that no longer supports the pick, recorded there too.
 
-**In an existing project, ask first.** Where a repo already has a `pyproject.toml` or an established layout, check with the user whether to match it or apply this skill, and prefer this skill unless they choose to match.
+**In an existing project, keep its `pyproject.toml` and layout** when adding to it, and apply this skill when starting, rewriting or restyling one, or when the user asks.
 
 ## Toolchain
 

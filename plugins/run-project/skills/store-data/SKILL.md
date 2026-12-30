@@ -17,7 +17,7 @@ The store is a driven adapter in `structure-python`'s terms, the frames it moves
 What each table holds is decided before this skill picks where it lives, in `design-pipeline`: its grain and key, its layer, how it loads, how an open record is kept apart and how fresh it must be.
 Three mistakes account for most lost data: appending on a re-run, so a retried night doubles its rows; writing a file in place, so a crash leaves a half-file every later scan trips over; and discarding the raw response, so a parser fix cannot reach history.
 
-**In an existing project, ask first.** Where a repo already has a store, check with the user whether to keep it or apply this layout, and prefer this layout unless they choose to keep theirs.
+**In an existing project, keep its store and layout** when adding to it, and apply this skill when starting, rewriting or restyling one, or when the user asks.
 
 ## Pick the engine
 

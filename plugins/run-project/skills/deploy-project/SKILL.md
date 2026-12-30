@@ -16,7 +16,7 @@ Where each artefact of a project runs once it leaves the laptop, and how it gets
 It builds on `run-unattended` (what the job does unwatched), `store-data` (the store), `write-entry-points` (the drivers deployed), `send-messages` (the alert) and `setup-python` (`uv`; no Docker or CI until earned — the nightly workflow is this skill's, and when CI is earned `setup-python`'s); `secure-project` classes the data each host is picked from, and `plan-project`'s Runs on records each choice with the date its tier was checked.
 Three mistakes account for most deployments that die quietly: a free tier that changed or vanished after the plan was written, so the job stops the day the credit runs out; a secret bundled into a static app, which the browser hands to anyone who opens the network tab; and a public default applied to private data, which then lands in a public repository's history or on a host anyone can open.
 
-**In an existing project, ask first.** Where a repo already deploys somewhere, check with the user whether to keep it or apply these picks, and prefer these unless they choose to keep theirs.
+**In an existing project, keep its host** when adding to it, and apply this skill when starting, rewriting or restyling one, or when the user asks.
 
 ## Decide what runs where
 

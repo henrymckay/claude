@@ -16,7 +16,7 @@ The driver itself is the Jobs section of `write-entry-points`' Python reference;
 `send-messages` builds the alert once one is earned, and the Actions workflows live in `deploy-project`'s `references/github-actions.md`; how fresh each table must be, and so how often the job runs, is the plan's, from `design-pipeline`.
 Three mistakes account for most quiet failures: a slow night overlapping the next so two runs write one partition; a job that repairs missed nights without limit or without a trace, so a month offline becomes a bulk fetch on someone else's rate limit and nobody learns the machine was off; and a unit file that works in the shell and fails under the scheduler, whose environment has no `PATH` worth the name and no `.env`.
 
-**In an existing project, ask first.** Where a repo already has a scheduler and run conventions, check with the user whether to keep them or apply these, and prefer these unless they choose to keep theirs.
+**In an existing project, keep its scheduler and run conventions** when adding to it, and apply this skill when starting, rewriting or restyling one, or when the user asks.
 
 ## Name the day
 

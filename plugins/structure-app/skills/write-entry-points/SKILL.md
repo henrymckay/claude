@@ -19,7 +19,7 @@ Three mistakes account for most of what goes wrong: logic that settles in the sh
 
 **Language-agnostic here.** The Python specifics live in `references/python.md`, the TypeScript ones — the front end's and a Worker's toolchain — in `references/typescript.md`.
 
-**In an existing project, ask first.** Where a repo already has an established way of wiring its entry points, check with the user whether to match it or apply this skill, and prefer this skill unless they choose to match.
+**In an existing project, keep its way of wiring entry points** when adding to it, and apply this skill when starting, rewriting or restyling one, or when the user asks.
 
 ## Driver shell
 

@@ -23,7 +23,7 @@ A fourth accounts for most that read badly: a surface with no screen — an aler
 
 **Technology-neutral here.** The web specifics live in `references/web.md`, the Python frameworks' in `references/python.md`; each surface without a screen has its own reference, named in Set the bar.
 
-**In an existing project, ask first.** Where a repo already has a design system or a brand, check with the user whether to keep it or apply the house system, and prefer the house system unless they choose to keep theirs.
+**In an existing project, keep its design system or brand** when adding to it, and apply this skill when starting, rewriting or restyling one, or when the user asks.
 
 ## Set the bar
 
