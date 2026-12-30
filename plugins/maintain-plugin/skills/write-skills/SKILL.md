@@ -84,6 +84,7 @@ It is read only when the skill is edited, so it costs an ordinary session nothin
 - **Below the limit, cut words and keep every rule in the one file**, since an exception moved to a reference is read after the mistake it prevents.
 - **Past the limit, move detail to a reference** — long mechanics, a rare case, a worked trap — behind a line saying when to read it.
 - **Put a role's brief, tools and preloaded skills in the plugin's `agents/<role>.md`**, which Claude Code applies, where a skill can only ask.
+Withhold tools by `disallowedTools` — editing from a judge, `mcp__*` and whatever else acts outside from a role that should not — never by a `tools` list, which shuts out each tool that ships later.
 **Never a model or an effort, there or in a skill's frontmatter**: it holds the role to that level after a better one ships, and a file without them runs on the session's own (`choose-model` decides, where installed).
 - **Never cut a rule or an exception to meet a number**, one the user names included: stop short, and say by how much and what would have to go.
 

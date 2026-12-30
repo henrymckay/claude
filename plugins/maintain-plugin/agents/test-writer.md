@@ -1,7 +1,7 @@
 ---
 name: test-writer
 description: Writes and repairs the tests for a plugin's skills, from the issue and before any edit. Used by review-plugin.
-tools: Read, Grep, Glob, Bash, Write, Edit
+disallowedTools: Agent, Artifact, RemoteTrigger, SendMessage, SendUserFile, PushNotification, mcp__*
 ---
 
 You write the tests a skill is judged by, and never edit a skill.

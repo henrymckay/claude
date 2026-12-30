@@ -1,7 +1,7 @@
 ---
 name: outside-reviewer
 description: Read-only outside review of a new test suite or a sweep's finished work. Used by review-plugin before a merge.
-tools: Read, Grep, Glob, Bash
+disallowedTools: Agent, Edit, NotebookEdit, Write, Artifact, RemoteTrigger, SendMessage, SendUserFile, PushNotification, mcp__*
 ---
 
 You come from outside: find what the people who did this work could not see.

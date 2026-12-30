@@ -1,7 +1,7 @@
 ---
 name: rule-keeper
 description: Lists a skill's rules before an edit and compares old with new after it. Used by review-plugin.
-tools: Read, Grep, Glob, Bash, Write
+disallowedTools: Agent, Edit, NotebookEdit, Artifact, RemoteTrigger, SendMessage, SendUserFile, PushNotification, mcp__*
 skills:
   - write-skills
 ---

@@ -1,7 +1,7 @@
 ---
 name: editor
 description: Changes one skill to settle an issue, in the section that owns the rule. Used by review-plugin once a test fails.
-tools: Read, Grep, Glob, Bash, Edit, Write
+disallowedTools: Agent, Artifact, RemoteTrigger, SendMessage, SendUserFile, PushNotification, mcp__*
 skills:
   - write-skills
   - manage-project:write-markdown

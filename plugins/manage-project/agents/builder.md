@@ -1,7 +1,7 @@
 ---
 name: builder
 description: Builds one milestone of a plan. Start it for a milestone that build-project's Decide who builds says to hand over, one independent of the others or simple and easily checked; build the rest in the session. Give it the milestone's ID, the repo and the skills its files call for.
-tools: Read, Grep, Glob, Bash, Edit, Write, Skill, WebFetch, WebSearch
+disallowedTools: Agent, Artifact, RemoteTrigger, SendMessage, SendUserFile, PushNotification, mcp__*
 skills:
   - build-project
 ---

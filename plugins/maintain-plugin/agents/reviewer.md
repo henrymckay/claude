@@ -1,7 +1,7 @@
 ---
 name: reviewer
 description: Judges one change to a skill. Used by review-plugin, a new one each time.
-tools: Read, Grep, Glob, Bash
+disallowedTools: Agent, Edit, NotebookEdit, Write, Artifact, RemoteTrigger, SendMessage, SendUserFile, PushNotification, mcp__*
 skills:
   - write-skills
 ---
