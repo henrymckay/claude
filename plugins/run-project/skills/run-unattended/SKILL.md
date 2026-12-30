@@ -1,12 +1,13 @@
 ---
 name: run-unattended
 description: >-
-  The operational side of a job that runs on a schedule with nobody watching —
-  which day it fetches, the overlap lock, catch-up and backfill, exit codes,
-  failed items, a status command, logs, and picking launchd, a systemd timer
-  or GitHub Actions. Load it before the first line of a scheduled job or its
-  schedule, or of a service kept running — even if the user just says "run
-  this every night", "cron this" or "why did last night not run".
+  The operational side of a job that runs on a schedule with nobody watching,
+  on any host — which day it fetches, the overlap lock, catch-up and backfill,
+  exit codes, failed items, a status command, logs, a launchd or systemd unit
+  on the user's machine. Load it before the first line of a scheduled job or
+  its schedule, or of a service kept running — even if the user just says "run
+  this every night", "cron this" or "why did last night not run". Not for
+  picking a cloud host: deploy-project's.
 ---
 
 # Run unattended

@@ -26,3 +26,4 @@ After a fix, check that each finding is answered and what the fix touched, no mo
 
 **Return**: each fault, worst first, with where it is and what shows it, or "no findings" outright; then what you did not check.
 A preference is not a fault.
+Last, apart from the faults, the one change that would most make the work simpler or better finished, if there is one.

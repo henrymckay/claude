@@ -71,7 +71,7 @@ Read-scaling tokens are a Business-plan feature, and Lite refuses to create one 
 ## Serve the dashboard
 
 **Publish a public dashboard as a static build on GitHub Pages**, from the nightly workflow's site job (Publish a static site): the web front end over files (`write-entry-points`, Dashboard), always on, waking nothing and costing nothing.
-**A static build shows what was exported when it was built, so it does not meet a requirement that the dashboard read a hosted store live**; that requirement earns an API the page calls (Serve an API), and is never traded for the static pick without the user (`plan-project`, step 4).
+**A static build shows what was exported when it was built, so it does not meet a requirement that the dashboard read a hosted store live**; that requirement earns an API the page calls (Serve an API), and is never traded for the static pick without the user (`plan-project`'s `references/write-the-plan.md`, Distil the requirements).
 **A dashboard that needs a server runs where its data's class allows**: public, behind the API; private, on the owner's machine over Tailscale (Decide what runs where).
 
 Dash's and Shiny's vendor clouds are no hosting advantage over a static build; the free host for each technology, read on 2026-11-12:

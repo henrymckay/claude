@@ -6,7 +6,7 @@ description: >-
   configuration, data assets and tests live, and outside services called
   through one paced, retried client. Load it before laying out an
   application's packages or deciding where a module, adapter, constant or
-  secret belongs — even if the user just says "structure this app" or "where
+  setting belongs — even if the user just says "structure this app" or "where
   does this go".
 ---
 

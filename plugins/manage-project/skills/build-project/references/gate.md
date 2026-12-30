@@ -1,7 +1,11 @@
 # Gate a milestone
 
 Detail for two checks of `SKILL.md`'s Gate it: the done-when check where the real input cannot be used as it is, and a figure worked out by a rule.
-Read it before the first of either.
+Read it once either arises, and in a library or a content repo before the first gate.
+
+## Read the checks by what the project ships
+
+For a library the real surface is its public API from a fresh interpreter; for a content repo the suite is the docs' lint and link check, the real run is using the content, and simplify is a read for duplication (`plan-project`'s `references/skeleton.md` reads the plan's headings the same way).
 
 ## Run the done-when check where real input is out of reach
 

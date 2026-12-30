@@ -1,92 +1,24 @@
 # Evaluate the running surface
 
 How `SKILL.md`'s Evaluate the running surface is done: the brief the `evaluator` agent gets, and how it takes screenshots, measures and judges.
-What it returns and may not do are in `agents/evaluator.md`.
-The criteria themselves are `design-interface`'s, Look at it running for a screen and the Judge it list of the surface's reference for a message, a command line, an API, a README or a report.
+The criteria, what it returns and what it may not do are in `agents/evaluator.md`.
 
 ## Brief the evaluator
 
-The session that ran the milestone's gate starts it, new each round, and waits for its report (`choose-model`, Hand work over), with the `Monitor` tool rather than a sleep loop where it started in the background.
+The session that ran the milestone's gate starts it, new each round, and waits for its report (`choose-model`, Hand work over).
 Give it only what a stranger opening the product would have, never the builder's account, since an evaluator told what to expect tends to find it:
 
 - **What it is and where it is used**, in one line from the plan's Goal or, with no plan, the user's request, and the screen list or interface from the plan's Interface.
-- **How to reach it** — the launch command and its port, the file to open, or the command to run — where the screenshots go (`evaluation/round-<n>/` in the project, git-ignored), and the script below, saved as `evaluation/shoot.py`.
+- **How to reach it** — the launch command and its port, the file to open, or the command to run — where the screenshots go (`evaluation/round-<n>/` in the project, git-ignored), and this skill's `scripts/shoot.py`, by its full path.
+
+## Report the rounds
+
+Each round's report gives the criteria passed and failed, what the builder changed, and, where there is a plan, the round's cost from its own row in `costs.csv`; a page with no plan keeps none.
+After the last round `SKILL.md` allows, what still fails goes under the plan's Questions, or in the reply, with the evaluator's evidence and proposed change, and the milestone is ticked unless the failure breaks a requirement.
 
 ## Screenshot a screen
 
-A PEP 723 script, run with `uv run --script shoot.py <url> <out>` on any Python from 3.12, so a project held below the house floor runs it too, takes every screen at desktop and phone width in both schemes, driven by the page's `data-view` and `data-ready` signals (`write-entry-points`, Dashboard), and reports any page error and any sideways scroll:
-
-```python
-# /// script
-# requires-python = ">=3.12"
-# dependencies = ["playwright>=1.65"]
-# ///
-"""Screenshot each screen at two widths in both schemes."""
-
-import os
-import pathlib
-import sys
-
-import playwright.sync_api
-
-_SIZES = {"desktop": (1440, 900), "phone": (390, 844)}
-_READY = os.environ.get("READY", "html[data-ready='1']")
-_SCHEMES = ("light", "dark")
-
-
-def _launch(play: playwright.sync_api.Playwright) -> playwright.sync_api.Browser:
-    """Launch the headless shell, or the installed Chrome named by CHROME."""
-    chrome = os.environ.get("CHROME")
-    if chrome is None:
-        return play.chromium.launch()
-    return play.chromium.launch(
-        args=["--disable-background-networking", "--disable-component-update"],
-        executable_path=chrome,
-    )
-
-
-def shoot(url: str, out: pathlib.Path) -> None:
-    """Write one PNG per screen, width and scheme, and print what went wrong."""
-    out.mkdir(parents=True, exist_ok=True)
-    with playwright.sync_api.sync_playwright() as play:
-        browser = _launch(play)
-        for scheme in _SCHEMES:
-            for size, (width, height) in _SIZES.items():
-                page = browser.new_page(
-                    color_scheme=scheme, viewport={"height": height, "width": width}
-                )
-                page.on("pageerror", lambda error: print(f"page error: {error}"))
-                page.on(
-                    "console",
-                    lambda message: (
-                        print(f"console: {message.text}")
-                        if message.type == "error"
-                        else None
-                    ),
-                )
-                page.goto(url)
-                page.wait_for_selector(_READY, timeout=30_000)
-                views = page.eval_on_selector_all(
-                    "[data-view]:not(html)", "nodes => nodes.map(n => n.dataset.view)"
-                )
-                for view in views or ["main"]:
-                    if views:
-                        page.click(f"[data-view='{view}']:not(html)")
-                    page.wait_for_selector(_READY, timeout=30_000)
-                    page.wait_for_load_state("networkidle")
-                    wide = "document.documentElement.scrollWidth > innerWidth"
-                    if page.evaluate(wide) is True:
-                        print(f"sideways scroll: {view} {scheme} {size}")
-                    page.screenshot(
-                        full_page=True, path=out / f"{view}-{scheme}-{size}.png"
-                    )
-                page.close()
-        browser.close()
-
-
-if __name__ == "__main__":
-    shoot(sys.argv[1], pathlib.Path(sys.argv[2]))
-```
+`scripts/shoot.py`, run with `uv run --script <its path> <url> <out>` on any Python from 3.12, takes every screen at desktop and phone width in both schemes, driven by the page's `data-view` and `data-ready` signals (`write-entry-points`, Dashboard), and reports any page error and any sideways scroll:
 
 - **For a page with no `data-ready`**, such as a single file opened by hand, set `READY=html` and pass its `file://` address, or the script waits 30 seconds for the signal and fails.
 - **The scheme comes from the browser's `color_scheme`**, which the page follows by default (`design-interface`, Light and dark), so the script never clicks the toggle.
@@ -112,8 +44,3 @@ An API is judged from its docs page, screenshotted as above, and from a request 
 A message is judged from the preview of each kind, run against a fixed case, never from a real send, which is an outward action.
 A README is judged from a fresh clone in a scratch folder, its quick start run as written.
 The session's transcript is the evidence, saved beside the screenshots.
-
-## Report the rounds
-
-Each round's report gives the criteria passed and failed, what the builder changed, and, where there is a plan, the round's cost from its own row in `costs.csv`; a page with no plan keeps none.
-After the last round `SKILL.md` allows, what still fails goes under the plan's Questions, or in the reply, with the evaluator's evidence and proposed change, and the milestone is ticked unless the failure breaks a requirement.

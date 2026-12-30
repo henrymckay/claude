@@ -1,13 +1,13 @@
 ---
 name: review-project
 description: >-
-  Proof before work is called done, a fresh reader for what people rely on,
-  its faults fixed — a project against its plan, tests, the skills,
-  current releases, docs and safety, a live one kept running, a letter or
-  claim against its sources. Load it before work, code or not, is sent, served
-  or called finished, before a review, audit or upkeep round, and before
-  fixing a review's findings — even if the user says "is this up to date"
-  or "I'll send it tonight". Not for a plugin repo: review-plugin's.
+  Proof before work is called done, a fresh reader for what people rely on — a
+  project against its plan, tests, the skills, releases, docs and safety, a
+  live one kept running, a letter or claim against its sources. Load it before
+  work, code or not, is sent, served or called finished, before a review,
+  audit or upkeep round, and before fixing a review's findings or a live job's
+  failure — even if the user says "is this up to date" or "I'll send it
+  tonight". Not for a plugin repo: review-plugin's.
 ---
 
 # Review the project
@@ -29,25 +29,24 @@ Nothing is called done without proof, whatever its size, and a proof is somethin
 - **It agrees with an independent source on each fact that matters** — a figure, a date, a rule, a name (`build-project`'s `references/gate.md`, Check a derived figure).
 - **It stands up to a fresh reader**, where somebody will rely on it (Get a cold read).
 
-A small job (`plan-project`, Size the job first) takes the first three in minutes, and the fourth where it works out a figure; a middle one takes the fifth too, where somebody will use it.
+`plan-project`, Size the job first, says which of these a small or middle job takes.
 The reply says which proofs ran and what each showed, and names what was not checked and why, since silence reads as a pass.
 
 ## Get a cold read
 
-**Before work somebody will rely on (a project, full-path milestone, letter, claim or page) is sent, served or called finished, and so before the reply that hands it over, have a new `manage-project:reviewer` agent read it**, on what `choose-model` gives a judgement, code or not, whoever asked for it; a chat answer or a small job needs none, and a middle one gets one short look. Fresh readers found 17 bugs in one build whose tests passed.
+**Before work somebody will rely on (a project, full-path milestone, letter, claim, or page whose facts matter) is sent, served or called finished, and so before the reply that hands it over, have a new `manage-project:reviewer` agent read it**, on what `choose-model` gives a judgement, code or not, whoever asked for it; a chat answer or a small job needs none, and a middle one gets one short look.
+A page is also used on screen by `build-project`'s `evaluator`: this reader checks its facts, that one its use, and neither stands in for the other.
+ Fresh readers found 17 bugs in one build whose tests passed.
 
 - **Give it the finished work, the plan or the request in the user's words, and the sources**, never your conclusions, which it would tend to confirm.
 - **Scale it to the work**: minutes for a one-page letter, the checks below for a project.
 - **Start it even when told to "do the work yourself"**, which forbids passing the work on whole, not a second reader.
-- **A subagent never starts a reader**: it returns its work marked as not yet read (`choose-model`, Hand work over).
 - **Put the rules themselves in the brief where it may not read the skills' directories**, and report a read that never saw the standard as partial.
-- **Give a whole project a second reader after its checks**, except on `build-project`'s small path: it gets the files and the standard, not the findings, and says what breaks the plan or the skills.
+- **Hand a whole project's checks, from Set the standard to Check documentation, to one `reviewer`**, with the repository, the plan and this file's path.
+It changes nothing and starts no agent, so the session meanwhile runs `/code-review`, the security review and, except on `build-project`'s small path, a second reader, given the files and the standard but not the findings, who says what breaks the plan or the skills; the session writes what a check changes (an untick, a record's row) and sees to the fixes (Fix).
 - **Verify each finding, a reader's or your own, by re-running its evidence** — open the line, run the command, redo the sum — before fixing or reporting it, since an agent's mistakes read as confidently as its catches; `/code-review` and `claude-security` have already had theirs confirmed.
 
 ## Set the standard
-
-**Hand a project's checks, from here to Check documentation and safety, to a `reviewer` agent** (`choose-model`, Hand work over), with the repository, the plan and this file's path.
-It changes nothing and starts no agent, so the session that called it runs `/code-review`, the security review and the second reader, writes what a check changes (an untick, a record's row), and sees to the fixes (Fix).
 
 Judge against the plan and the conventions the opening gives the project, never taste.
 
@@ -75,6 +74,10 @@ Report it with the evidence and a proposed change.
 Without a budget, time the real surface and flag only what is slow at its real input size, profiling before naming a cause.
 - **Hunt for bugs with `/code-review --include-pre-existing`** on the codebase rather than a diff, typing the level the user named or `choose-model` gives a judgement, within any cost limit: with none typed it reuses the last one, and without the flag it hides faults older than the change (docs, code-review-local, 2026-12-30).
 
+## Check safety
+
+**The project keeps `secure-project`**: every input and output classed and nowhere its class forbids, no secret in the tree or its history, and the dependency audit and the security review clean, run as its Review it says.
+
 ## Check the tests
 
 - **Measure branch coverage** with the toolchain's own command (`setup-python`, Libraries), check the report shows the package's import lines as run before trusting its number, and hold it to `write-tests`' two levels (Coverage and speed).
@@ -95,13 +98,12 @@ Read the changelog before recommending a major upgrade.
 - **No superseded tool or library** — compare with `setup-python`'s house picks and the pre-commit revisions.
 - **Each house pick still stands** — check its standing since the skill was written, and challenge one that no longer fits.
 
-## Check documentation and safety
+## Check documentation
 
 - **The README matches the code and the plan** — run its commands as written, check each claim about an outside tool against that tool's current docs, and read it against Decisions: a section on something a decision, proposed or signed off, removes is a finding even while the thing exists.
 - **The project's `CLAUDE.md` is current** — no stale path or command, no default Claude follows anyway, nothing a skill contradicts; judge it and the README whole by `write-markdown`, for length and organisation too.
 - **The records are true** (`build-project`, Keep the records) — `DEPENDENCIES.md` lists every secret the code, its workflows and its settings read, every host in Runs on, every tool the README's setup installs and every connector, plugin, skill and language server relied on, each at the version `claude plugin list` now shows and vetted (`secure-project`, Vet a plugin), and nothing that has gone; each account's running cost and usage, read again from the provider, are inside the tier the plan relied on, a service near or past its limit being a finding; `verification.csv`'s last row for each line agrees with the review's own run, itself appended with the stage `review`.
 Create records the project predates, as that section says, in a project of the user's own.
-- **The project keeps `secure-project`** — every input and output classed and nowhere its class forbids, no secret in the tree or its history, and the dependency audit and the security review clean, run as its Review it says.
 
 ## Keep a live project running
 
@@ -129,7 +131,7 @@ What that skill escalates waits for the user's reply to the report, a change to 
 
 - **A bug gets a regression test** that fails before the fix and passes after.
 - **Commit each fix on its own** (see `use-git`).
-- **Re-run every check at the end.**
+- **Re-run every check at the end**; in a build, the acceptance run is that re-run for each check it holds (`build-project`, Finish the build).
 
 **Then have the fixes looked at again, before anything is called done**, a letter's as much as code's, and whoever wrote the review: give a new `reviewer` agent the fixes and the findings they answer, never your account of them.
 Only a fix to spelling, punctuation or layout needs no second look.

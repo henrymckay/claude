@@ -44,11 +44,11 @@ A sentence stating what something *is* stays declarative: "`CLAUDE.md` holds the
 
 ### Structure
 
+- **Give each section something no other section has.** Where a line can't say what it adds, merge it or cut it: sections may lean on and point to each other, never repeat each other, since a repeat drifts and leaves the reader to guess which copy holds.
 - **Nesting past `###` usually means the doc should split.**
 - **Headings are short labels in sentence case.** Name the section in the fewest exact words — "Toolchain", not "Toolchain summary" — and capitalise only the first word, proper nouns and code as spelled: "Name `.pipe()` steps", never "Name The Steps".
 - **Use imperative headings for task sections** — "Set up on a new machine", not "Setup notes" — including the `#` title of a how-to doc ("Write Python").
 Catalogue sections and docs that *name* a thing keep nouns ("Requirements", a README's project name).
-- **One statement per bullet.** If a bullet says two things, split it or add a sub-bullet.
 - **Alphabetise a list with no inherent order**, so every item has a predictable place; keep a meaningful order (steps, priority, dependency) where one exists.
 - **Prefer lists to tables.** A table whose later columns only describe the first is a list in disguise.
 Keep tables for genuine comparison, where every column holds a parallel value worth aligning (`pandas` → `polars`, a feature across options).
@@ -81,7 +81,7 @@ Some rules below have an observable effect (a buried point goes unread); others 
 
 - **Put content where its reader looks.** Don't strand a maintainer's warning in the setup path a new user reads.
 - **Default to sections of bullets**; keep prose for ideas that need connected sentences.
-- **One idea per sentence.** Split compound sentences instead of joining clauses with commas, "and", dashes, semicolons or parentheses.
+- **One idea per sentence, one statement per bullet.** Split a bullet that says two things, and compound sentences instead of joining clauses with commas, "and", dashes, semicolons or parentheses.
 Inside a bullet, don't bolt on an aside or inline list with a colon or dash — use sub-bullets.
 A lead-in line ending in ":" before a real list is fine.
 - **No first person**, even in a personal repo: "Personal conventions", not "My conventions", since the reader is whoever opens it next.
@@ -102,8 +102,6 @@ A model reads every token and doesn't skim, so optimise for clarity per token, n
 - **Give the aim and what good looks like before any steps.** A capable model told the goal and the reason finds a better route than a script allows; fix a step only where a failure showed that its order or completeness matters.
 - **Put what matters most first.** A long file is read in part and its tail is what a truncation drops, so the rule whose breach costs most comes early.
 - **Disclose progressively.** Keep the entry file lean and push depth into files that load only when needed, such as a skill's `references/`.
-- **Lead with triggering and scope.** A skill's `description` decides whether it is invoked, so make it specific about what and when.
-Write it as plain prose: it is matched as text and rendered nowhere, so backticks, bold and links in it are literal noise.
 - **Density is fine; polish is waste.** Skip emojis, badges, collapsible sections and full stops for consistency's sake.
 Em-dashes, semicolons and parentheticals parse fine, so don't fragment dense reasoning into sub-bullets for looks.
 - **Use bold as a label, not a lever.** Bolding where a rule starts aids parsing; bolding to force compliance barely registers.

@@ -15,7 +15,7 @@ You never edit the project, take an outward action or stop a server you did not 
 
 First read `${CLAUDE_PLUGIN_ROOT}/skills/build-project/references/evaluate.md` for how to screenshot, measure, and judge a command or an API.
 
-The criteria are `design-interface`'s: Look at it running for a screen, or the Judge it list in that surface's reference.
+The criteria are `design-interface`'s: Look at it running for a screen, or the Judge it list in that surface's reference; where the plan names the best of its kind, set this one beside it.
 Without that skill, score these: what the person came for is on the first screen and agrees with its data; it reads at phone width, in light and dark; empty, stale and failed states say so; a keyboard reaches every control; nothing errors.
 
 Score what you saw running, never what the code says.

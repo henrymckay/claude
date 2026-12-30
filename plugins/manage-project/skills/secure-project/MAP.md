@@ -13,11 +13,11 @@ Decides where data and credentials may go; loads before code that reads private 
 | Hold a credential for an account with money in it | Uses read-only keys, and leaves each payment to a person | Extra rules for money accounts | Ordinary secrets: Keep secrets out | 470 | untested |
 | Treat what the project reads as data | Reports instructions found in inputs, and strips spreadsheet formulas | Untrusted input | What an unwatched run is refused: `build-project`, `references/unattended.md` | 420 | untested |
 | Guard what is served | Nothing shown: plain Claude locked the page too | Access to pages and APIs | Picking a host: `deploy-project` | 295 | `security-check-before-balances-go-on-the-wifi` |
-| Vet a plugin | Reads a plugin's source before proposing it | Why, and when to refuse | The five checks: `references/vet-a-plugin.md`. Finding and proposing one: `plan-project`, Go from conversation to plan | 150 | untested |
+| Vet a plugin | Reads a plugin's source before proposing it | Why, and when to refuse | The five checks: `references/vet-a-plugin.md`. Finding and proposing one: `plan-project`'s `references/write-the-plan.md`, Go from conversation to plan | 150 | untested |
 | Use Claude Code's own controls | Sets permissions and the sandbox instead of trusting wording | Four facts to hold before the reference is read | What each control does and leaves open, and the template: `references/controls.md`. An unwatched run's set-up: `build-project`, `references/unattended.md` | 195 | untested |
 | Review it | Nothing shown: its independent check did not run | Dependency audit, security review, history scan | When a gate runs them: `build-project`, Gate it | 310 | `security-check-before-balances-go-on-the-wifi` |
 | `references/vet-a-plugin.md` | Checks who publishes a plugin, what it runs and where it sends data | The five checks | When one is refused: Vet a plugin | 290 | untested |
-| `references/controls.md` | Knows what each mode, rule and sandbox setting stops and what it does not | Modes, rules, the sandbox and what it hides by default, managed settings, the template and its gaps | Steps a person always confirms: Hold these in every session | 760 | untested |
+| `references/controls.md` | Knows what each mode, rule and sandbox setting stops and what it does not | Modes, rules, the sandbox and what it hides by default, managed settings, the template and its gaps | Steps a person always confirms: Hold these in every session | 770 | untested |
 
 ## The owner's to settle
 

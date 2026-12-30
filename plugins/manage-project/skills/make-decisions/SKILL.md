@@ -36,7 +36,7 @@ Which of two sources rules, or how blanks and duplicates are counted, is usually
 
 The user decides, however cheap to undo:
 
-- **Irreversible** — deleting data, rewriting pushed history, a schema change a reader cannot survive, anything published.
+- **Irreversible** — a choice no later edit takes back: deleting data, a schema change a reader cannot survive, anything published.
 - **Outward-facing** — what `plan-project`, Plan with no user present, lists, or anything another person sees or receives, with that list's one exception; a file others act on counts, since it may go out before the reply is read.
 Make it (that is not the outward act), asking nothing the plan's decisions answer; a new call it carries to others is the user's, and the reply names each fact, amount or commitment Claude chose for them.
 - **Costly** — money, a paid tier, or work slower to undo than the milestone was to build.
@@ -44,11 +44,11 @@ Make it (that is not the outward act), asking nothing the plan's decisions answe
 - **A change to the Brief** — a requirement a house pick would weaken is one, built as stated.
 - **A costly requirement whose purpose is unclear** — before building around it, ask its purpose and name its cost; the user may drop it.
 - **An override of a decision they signed**, or of a house pick or skill's default where it is dear to undo or touches security or money.
-Anywhere else, use the better choice you have: build on it, mark it *(proposed)* with the skill and section it overrides, and report it.
+Anywhere else, before approval or after, use the better choice you have: build on it, mark it *(proposed)* with the skill and section it overrides, and report it.
 - **A choice that shapes the design, with no precedent or precedents that disagree** — a key, interface or layer later work builds on; on anything smaller, pick one.
 
-Each escalation joins the batch as a question with a recommended answer; in autonomous mode it becomes an assumption on that answer and leads the final report's batch (`build-project`, Finish the build), except a security escalation, which takes the more private answer and waits (`secure-project`).
-What needs the user's yes in another skill waits too: an outward action, a deletion or rewrite (`retire-project`, Ask before each step; `use-git`, Push), a change to a skill (`review-plugin`), but never a skill report.
+Each escalation joins the batch as a question with a recommended answer; with nobody present, `plan-project`, Plan with no user present, says what becomes of it, and it leads the final report's batch (`build-project`, Finish the build).
+A step that needs the user's yes waits too: one `secure-project` lists (Hold these in every session), an outward action, or a change to a skill (`review-plugin`), but never a skill report.
 
 ## Look for what exists first
 
@@ -59,7 +59,7 @@ Before settling how to do something — a tool, a mechanism, a script, a format 
 3. **The user's own precedent** (Find the precedent).
 
 **Building our own needs a named reason the first two cannot meet**, written in the decision: home-made launch and guard scripts stood through three reviews before the vendor's own controls replaced them.
-A house pick is a dated precedent too: where something better has since arrived, use that and record the override (Escalate only these).
+A house pick is a dated precedent too: something better that has since arrived overrides it (Escalate only these).
 
 ## Find the precedent
 
@@ -119,7 +119,7 @@ A design that writes each into its names and keys is redone whole when the first
 **State a choice that shapes the design in its general form before settling it:**
 
 1. **Name the class of problem** in the domain's terms — "an amount of money", not "the pounds column".
-2. **List the axes of change** — each thing the brief holds fixed that the domain lets vary — and mark the ones the project plausibly grows into (`plan-project`, Go from conversation to plan).
+2. **List the axes of change** — each thing the brief holds fixed that the domain lets vary — and mark the ones the project plausibly grows into (`plan-project`'s `references/write-the-plan.md`, Go from conversation to plan).
 3. **Keep each marked axis open where that costs nothing now**: no special case in a name, the axis as a column or a key part holding its one value, a parameter for a constant; an unmarked axis stays as the brief fixed it.
 4. **Build only the case asked for.** A second implementation, a lookup of rates nobody supplies, a setting, a screen control or a test for a value no input carries waits in Not yet; an abstraction over two cases waits for the second (`write-python`, Avoid).
 

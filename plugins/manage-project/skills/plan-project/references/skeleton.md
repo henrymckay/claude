@@ -1,6 +1,6 @@
 # Lay out a plan
 
-The form of every line under the headings `SKILL.md`'s Lay it out lists, how those lines are worded, the skill each section is drafted from, how to read them for each kind of project, and how a plan is trimmed.
+Every plan's headings in their order, the form of each line under them, how those lines are worded, the skill each section is drafted from, how to read them for each kind of project, and how a plan is trimmed.
 
 ## The skeleton
 
@@ -149,7 +149,6 @@ The skeleton is written for a program that turns inputs into outputs; any other 
 - **Runs on names a host for every artefact that runs when the user is not at the shell**, a launchd or systemd unit on the user's own machine included, from `deploy-project`'s and `run-unattended`'s picks.
 - **The Way back line** skips the deploy where nothing is deployed, and the backup where all data can be fetched again, which private records, hand-entered data and history the source no longer serves cannot.
 Each way is the host's own, from its docs, and the restore runs into a scratch copy.
-- **A Verification line may cover several requirements, and every requirement appears on one** (`SKILL.md`, Choose the checks).
 - **A `Next` list under Milestones holds what comes next**, where work continues past the milestones: five to ten lines, in order, for a fresh session.
 - **The Acceptance line runs last**, beside every other line, in `build-project`'s Finish the build.
 - **Where work arrives continuously**, as issues or feedback, the milestones cover only the planned work, and Verification names where the rest is tracked.
