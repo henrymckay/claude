@@ -7,7 +7,7 @@ Records: [`DEPENDENCIES.md`](DEPENDENCIES.md), [`costs.csv`](costs.csv), [`verif
 This plan says what is true now and what comes next; the records above hold what was done, its cost and its proof.
 
 **Signed off by the owner:** R1 to R28 and the tests (2026-12-30; pull request 213 maps old numbers to new), D1 to D53, D61, D71 to D81, D130, D143, D144, D157, D159 and the first half of D162; under their delegation, D62 to D70, D133, D138 and D153 to D155.
-**Proposed:** everything else: any change marked so, the other decisions, the Design's text and Not yet.
+**Proposed:** every other decision, any change marked so, the Design's text and Not yet.
 Each signed decision's full text is at commit `7aa0625`.
 
 ## Brief
@@ -315,9 +315,9 @@ Each line's dated results are in [`verification.csv`](verification.csv).
 - **R28** — `upkeep` runs on a plugin with other conventions and keeps them.
 - **Way back** — `upkeep` reverts a bad update; pinning an earlier release: not checked.
 - **Acceptance** — both plugins installed from a release as the README says, alone and together, by script; then the long project and `upkeep` pass.
-- **Challenge** — 2026-12-30, a fresh agent on the wording before it was merged: 11 findings, all answered; the merge and R2's new wording have had none.
+- **Challenge** — 2026-12-30, a fresh agent on the wording before its merge: 11 findings, all answered; the merge and R2's new wording have had none.
 
-**The tests.** A case starts from a saved moment in a made-up project, so it is one short session that can be run again.
+**The tests.** A case starts from a saved moment in a made-up project, so it is one short repeatable session.
 
 | Round | What runs | Estimate |
 |---|---|---|
