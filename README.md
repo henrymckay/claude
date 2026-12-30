@@ -11,11 +11,11 @@ When a skill steers Claude wrong, the gap is filed and a sweep fixes it.
 Each plugin installs on its own and names any skill it needs from a plugin you left out.
 
 - **`manage-project`** — a project's life, code or not, from a loose conversation to checked work.
-  - [`plan-project`](plugins/manage-project/skills/plan-project) drafts one `PLAN.md`, asks one batch of questions and has a fresh agent challenge it.
+  - [`plan-project`](plugins/manage-project/skills/plan-project) sizes a job and drafts one `PLAN.md`, with one batch of questions and a fresh agent's challenge.
   - [`build-project`](plugins/manage-project/skills/build-project) builds it milestone by milestone behind a gate that runs the product.
   - [`review-project`](plugins/manage-project/skills/review-project) has an agent that did not make the work check it, then fixes what it finds.
   - [`retire-project`](plugins/manage-project/skills/retire-project) tears a project down from its records, confirming each removal.
-  - [`choose-model`](plugins/manage-project/skills/choose-model) runs each stage on the right model and records its cost.
+  - [`choose-model`](plugins/manage-project/skills/choose-model) decides who does the work, on which model, within a cost limit.
   - [`make-decisions`](plugins/manage-project/skills/make-decisions) settles an open question from the nearest precedent.
   - [`secure-project`](plugins/manage-project/skills/secure-project) keeps private data and credentials where their class allows, and says how to set Claude Code's own permission controls and sandbox.
   - [`use-git`](plugins/manage-project/skills/use-git) sets branching and [Conventional Commits](https://www.conventionalcommits.org).
@@ -41,7 +41,7 @@ Each plugin installs on its own and names any skill it needs from a plugin you l
   - [`deploy-project`](plugins/run-project/skills/deploy-project) picks a free or near-free host for each artefact.
   - [`send-messages`](plugins/run-project/skills/send-messages) decides how a job reaches you.
 - **`maintain-plugin`** — keeping plugins like these healthy, yours or anyone's.
-  - [`write-skills`](plugins/maintain-plugin/skills/write-skills) sets how a skill is named, described and structured.
+  - [`write-skills`](plugins/maintain-plugin/skills/write-skills) decides whether a need wants a skill and how one is written.
   - [`review-plugin`](plugins/maintain-plugin/skills/review-plugin) works through skill feedback and checks a plugin for drift.
 
 ## 🛠️ Install
@@ -90,7 +90,7 @@ Beyond these, `plan-project` looks for an outside plugin where no skill here cov
 1. **Feedback** — when a skill steers Claude wrong, Claude files an issue labelled `skill-feedback` on the plugin's repository.
    A `Stop` hook sends Claude back if it forgot.
 2. **Sweep** — [`review-plugin`](plugins/maintain-plugin/skills/review-plugin) works through the open issues, runs every drift check, and ends with a read-only review on the top model.
-   It runs weekly, or when you say "review the skills".
+   It runs on schedule, or when asked.
 3. **Pull request** — each sweep lands as one pull request whose body is its report.
 
 Each plugin's `evals/` holds a casual prompt that should fire each skill, and, where a neighbour could claim one, a prompt that should not.

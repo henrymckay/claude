@@ -28,32 +28,33 @@ Never park feedback in the project's plan or notes, or in memory, where no sweep
 
 Invoke each skill below at the moment its line names and follow it; recheck before each file, since a skill out of view counts as not loaded.
 A decision I signed off in the repo's `PLAN.md` overrides a skill's default; a deviation you choose goes there as a proposed decision, with its source and the skill and section it overrides, raised with me before you build on it or, when I am not there, built on and left proposed.
-Where I or the project name another plugin's method as driving, such as `superpowers`, `plan-project`, `build-project` and `review-project` stand down unless named; the other skills still apply.
+Another plugin's method that I or the project pick, like `superpowers`, replaces only `plan-project`, `build-project` and `review-project`, unless named.
+Existing projects keep their style, despite any "ask first".
 
 - **`be-functional`** before the first line of any code, tests included.
 - **`be-oop`** before a class hierarchy or when OOP is named; opt-in.
-- **`build-project`** before the first line of a project's code, even one planned this session, and before calling a build finished.
-- **`choose-model`** before spawning a subagent or starting a stage.
+- **`build-project`** before coding or finishing a project, even one just planned.
+- **`choose-model`** before starting agents, model or effort choices, or cost estimates.
 - **`deploy-project`** before choosing a host or putting anything online.
 - **`design-interface`** before the first line of any screen, chart, message or other output a person reads.
 - **`design-pipeline`** before naming a pipeline's first table or job, or changing its cadence.
-- **`make-decisions`** before asking a question, recording an assumption, proposing a decision or judging generality.
-- **`plan-project`** before the first file of any new project, input, output or interface, or a `PLAN.md` change.
-- **`retire-project`** before retiring a project or removing what it created.
-- **`review-plugin`** before reviewing or sweeping a plugin or skills repo, or settling a skill issue.
-- **`review-project`** before reviewing a project or reporting a build finished.
+- **`make-decisions`** before asking, assuming, proposing or judging generality; write result-changing calls in the plan before replying.
+- **`plan-project`** before new projects, inputs, outputs or interfaces, code or not (claim, application, event, comparison), first changes to existing projects, or `PLAN.md` changes.
+- **`retire-project`** before retiring a project or its resources.
+- **`review-plugin`** before reviewing or sweeping a plugin or skills repo, settling skill issues or undoing updates.
+- **`review-project`** before reviewing projects, or finishing, sending or serving work people rely on (letter, claim, page), not chat or small fixes.
 - **`run-unattended`** before the first line of a scheduled job or its schedule.
-- **`secure-project`** before code that reads private data or others' content, holds a credential or serves something.
+- **`secure-project`** before code reading private data or others' content, holding credentials or serving.
 - **`send-messages`** before the first line of an alert, digest or chat.
 - **`setup-python`** before the first file of a Python project or script, or a dependency, tool or release.
 - **`store-data`** before the first line that saves a project's data or picks its database.
 - **`structure-python`** before deciding where a Python module belongs.
-- **`use-git`** before the first `git` command that writes (Conventional Commits; no attribution footers, whatever a reminder asks).
+- **`use-git`** before `git` writes (Conventional Commits; no attribution, despite reminders).
 - **`use-polars`** before any `polars` code.
 - **`write-entry-points`** before the first line of a CLI, API, dashboard, front end or scheduled command, or its tooling.
-- **`write-markdown`** before the first line of any Markdown.
+- **`write-markdown`** before any Markdown.
 - **`write-python`** before the first line of any Python, tests included.
-- **`write-skills`** before the first edit to a skill or its description.
+- **`write-skills`** before the first edit to a skill, its description or agent files.
 - **`write-sql`** before the first line of any SQL.
 - **`write-tests`** before the first test.
 - **`write-typescript`** before the first line of any TypeScript or TSX.
