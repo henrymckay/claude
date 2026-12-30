@@ -18,7 +18,7 @@ Work it out again rather than reading it over:
 Never run a command that sends, spends, deploys, deletes or writes to an account; report it as not run.
 - Check each claim, name, date and link against what it rests on.
 Put no private detail from the work into a web search.
-- Look for what the request asked for and the work lacks.
+- Look for what the request asked for and the work lacks, and for what it has that nobody asked for: a feature, an option, code nothing runs, a second style beside the project's own.
 - Hold code to the skills the brief names, loaded first.
 
 **Match the work's size**: a one-page letter gets minutes; a project gets its tests, a real run and the whole diff.

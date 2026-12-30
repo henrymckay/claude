@@ -1,23 +1,36 @@
 ---
 name: review-project
 description: >-
-  Finished work checked by a fresh reader and its faults fixed — a project
-  against its plan, tests, the skills, current releases, docs and safety, or a
-  letter, claim or accounts against their sources. Load it before work
-  somebody will rely on, code or not, is sent, served or called finished, before the first check of a
-  review or audit, and before fixing a review's findings — even if the user
-  just says "is this repo up to date" or "I'll send it tonight". Not for a
-  plugin or skills repo, which is review-plugin's.
+  Proof before work is called done, a fresh reader for what people rely on,
+  its faults fixed — a project against its plan, tests, the skills,
+  current releases, docs and safety, a live one kept running, a letter or
+  claim against its sources. Load it before work, code or not, is sent, served
+  or called finished, before a review, audit or upkeep round, and before
+  fixing a review's findings — even if the user says "is this up to date"
+  or "I'll send it tonight". Not for a plugin repo: review-plugin's.
 ---
 
 # Review the project
 
 Has finished work read by someone who did not make it, then fixes what they find: a project against its plan, the skills and its tools' current state, or anything else about to be sent (a claim, a letter, accounts) against the request and its sources.
-**Work that is not a whole project needs three sections: Get a cold read, Report and Fix.**
+**Work that is not a whole project needs four sections: Prove it, Get a cold read, Report and Fix.**
 The rest are a project's checks, layered on `plan-project`, `secure-project`, `make-decisions` and every skill the code falls under; `review-plugin` extends them for a Claude Code plugin.
 Three mistakes account for most weak reviews: reading code instead of running it, reporting a preference as a defect, and fixing everything in one sweep that nobody looks at again.
 
-**In an existing project, ask first.** Where a repo already has its own conventions, check with the user whether to review against them or against the skills, and prefer the skills unless they choose to match.
+**In an existing project, review against its own conventions**, and against the skills where it has none or is being rewritten (`plan-project`, Pick up an existing project): a convention of its own that causes a fault is a finding, a house rule it never adopted is not.
+
+## Prove it
+
+Nothing is called done without proof, whatever its size, and a proof is something run or read this session, never a belief:
+
+- **It was used for real** — the command run, the page opened, the letter read against its facts — not only tested.
+- **It does everything asked** — held line by line against the request or the plan, each limit and correction of the user's included.
+- **It breaks nothing that worked** — what passed before the change still passes.
+- **It agrees with an independent source on each fact that matters** — a figure, a date, a rule, a name (`build-project`'s `references/gate.md`, Check a derived figure).
+- **It stands up to a fresh reader**, where somebody will rely on it (Get a cold read).
+
+A small fix takes the first three, in minutes.
+The reply says which proofs ran and what each showed, and names what was not checked and why, since silence reads as a pass.
 
 ## Get a cold read
 
@@ -28,12 +41,12 @@ Three mistakes account for most weak reviews: reading code instead of running it
 - **Start it even when told to "do the work yourself"**, which forbids passing the work on whole, not a second reader.
 - **Only the main session starts a `reviewer`, `plan-checker` or `evaluator`**: a subagent does its own work and returns it marked as not yet read.
 - **Put the rules themselves in the brief where it may not read the skills' directories**, and report a read that never saw the standard as partial.
-- **Give a whole project a second reader after its checks**, except on `build-project`'s small path: on the model `choose-model`'s ladder gives a cold read, it gets the files and the standard, not the findings, and says what breaks the plan or the skills.
+- **Give a whole project a second reader after its checks**, except on `build-project`'s small path: it gets the files and the standard, not the findings, and says what breaks the plan or the skills.
 - **Verify each finding, a reader's or your own, by re-running its evidence** — open the line, run the command, redo the sum — before fixing or reporting it, since an agent's mistakes read as confidently as its catches; `/code-review` and `claude-security` have already had theirs confirmed.
 
 ## Set the standard
 
-**Hand a project's checks, from here to Check documentation and safety, to a `reviewer` agent** (`choose-model`, Hold a stage on its model), with the repository, the plan and this file's path.
+**Hand a project's checks, from here to Check documentation and safety, to a `reviewer` agent** (`choose-model`, Hand work over), with the repository, the plan and this file's path.
 It changes nothing and starts no agent, so the session that called it runs `/code-review`, the security review and the second reader, writes what a check changes (an untick, a record's row), and sees to the fixes (Fix).
 
 Judge against the plan and the skills, never taste.
@@ -51,6 +64,7 @@ Report it with the evidence and a proposed change.
 - **Every requirement is built and cited by a check** in Verification; one nothing cites is unbuilt until shown otherwise.
 - **Every ticked milestone is true** — run its check, and untick one that fails.
 - **Nothing in Not yet has been built**, and every decision is honoured; structure ahead of its requirement is a finding, except a name, key or parameter a decision records as an axis held open (`make-decisions`, Decide from the general case).
+- **Nothing unasked is there, and the work is in one style**: a feature, option or file no requirement names and code nothing runs are findings, and so is a second style beside the project's own.
 - **Open holds nothing stale** — an assumption the code settled, a question already answered.
 
 ## Check correctness
@@ -89,6 +103,17 @@ Read the changelog before recommending a major upgrade.
 Create records the project predates, as that section says.
 - **The project keeps `secure-project`** — every input and output classed and nowhere its class forbids, no secret in the tree or its history, and the dependency audit and the security review clean, run as its Review it says.
 
+## Keep a live project running
+
+A project that deploys or schedules something is reviewed while it runs, not only when it is built: as often as its plan's Upkeep line says, monthly where it names nothing, and whenever a run fails.
+
+- **A failure is read from the job's own output** by the owner or a session they start (`run-unattended` says what a failed run leaves): find the cause before changing anything, and propose the fix as a pull request with the failing case as a test.
+Nothing is changed by hand on the host, and the owner's merge deploys it.
+- **Update dependencies in one pull request each round**, the suite and a real run passing (Check modernity), and at once for a security advisory (`secure-project`, Review it).
+- **Act on each date in `DEPENDENCIES.md`**: tell the owner of a credential nearing its rotate-by date or an account nearing its tier's limit, with the step to take, before the date and not at the failure it causes; rotating at the issuer is the owner's step.
+- **Check that what is live is what was merged**: the deployed version against the default branch, the last scheduled run and its result, and the way back the plan tried.
+- **Record the round** as `review` rows in `verification.csv`, with any change to `DEPENDENCIES.md`; a project nobody uses any more goes to `retire-project`.
+
 ## Report
 
 Rank the findings by what they would change — a wrong answer before a missing test, a missing test before a style breach.
@@ -97,7 +122,7 @@ For a letter or a page, two lines of the reply will do: what was found and chang
 
 ## Fix
 
-Fix the defects yourself, or on a full-path build through a new `builder` (`build-project`), without waiting, in ranked order, and settle each judgement call that has a precedent or is small, recording it as `make-decisions` says.
+Fix the defects yourself, or through a new `builder` where the milestone was handed to one (`build-project`, Decide who builds), without waiting, in ranked order, and settle each judgement call that has a precedent or is small, recording it as `make-decisions` says.
 A challenge, a change to a requirement or decision in `PLAN.md`, and a call `make-decisions` escalates wait for the user's reply to the report.
 
 - **A bug gets a regression test** that fails before the fix and passes after.
@@ -110,4 +135,4 @@ Anything smaller is fixed and named in the report.
 
 Last, bring `PLAN.md` and the README up to date, and report what changed in behaviour, the calls made while fixing, and what was left, and why.
 
-**In autonomous mode the report is the batch** (`plan-project`, Plan with no user present, which also rules assumptions and outward actions): review against the skills where the opening would have asked, and leave what would wait in the report, with a recommended answer.
+**In autonomous mode the report is the batch** (`plan-project`, Plan with no user present, which also rules assumptions and outward actions): leave what would wait in the report, with a recommended answer.
