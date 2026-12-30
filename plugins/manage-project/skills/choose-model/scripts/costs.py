@@ -12,6 +12,7 @@ import dataclasses
 import datetime
 import decimal
 import json
+import os
 import pathlib
 import re
 import sys
@@ -35,6 +36,7 @@ _COLUMNS: typing.Final[tuple[str, ...]] = (
 )
 _FAST: typing.Final = decimal.Decimal(2)
 _MILLION: typing.Final = decimal.Decimal(1_000_000)
+_NOT_FOUND: typing.Final = 3
 _SESSION: typing.Final = "session"
 
 
@@ -83,6 +85,15 @@ def _describe_efforts(efforts: collections.Counter[str]) -> str:
     return "/".join(f"{effort}:{count}" for effort, count in efforts.most_common())
 
 
+def _fail(reason: str) -> typing.NoReturn:
+    """Stop with the code that says nothing was found to total.
+
+    :param reason: The line to print on standard error.
+    """
+    print(reason, file=sys.stderr)
+    raise SystemExit(_NOT_FOUND)
+
+
 def _find_root(agent: str, *, parents: collections.abc.Mapping[str, str]) -> str:
     """Return the top-level subagent a nested one was spawned under.
 
@@ -97,20 +108,29 @@ def _find_root(agent: str, *, parents: collections.abc.Mapping[str, str]) -> str
     return agent
 
 
-def _find_transcript(cwd: pathlib.Path) -> pathlib.Path | None:
-    """Return the newest session transcript Claude Code keeps for a directory.
+def _find_transcript(
+    cwd: pathlib.Path, *, projects: pathlib.Path, session: str
+) -> pathlib.Path | None:
+    """Return the running session's transcript, wherever Claude Code keeps it.
 
-    :param cwd: The directory the session ran in.
-    :returns: The transcript, or None where the directory has none.
+    A session keeps its transcript under the directory it started in, which need
+    not be the one this runs in, so the newest for a directory can be another
+    session's; it is used only where no session is named.
+
+    :param cwd: The directory to fall back to.
+    :param projects: The folder holding one folder of transcripts per directory.
+    :param session: The running session's id, empty where it is not known.
+    :returns: The transcript, or None where there is none.
     """
-    folder = (
-        pathlib.Path.home()
-        / ".claude"
-        / "projects"
-        / re.sub(r"[^A-Za-z0-9]", "-", str(cwd))
+    files = (
+        projects.glob("*/*.jsonl")
+        if session
+        else (projects / re.sub(r"[^A-Za-z0-9]", "-", str(cwd))).glob("*.jsonl")
     )
     return max(
-        folder.glob("*.jsonl"), key=lambda file: file.stat().st_mtime, default=None
+        (file for file in files if not session or file.stem == session),
+        key=lambda file: file.stat().st_mtime,
+        default=None,
     )
 
 
@@ -376,7 +396,8 @@ def main() -> None:
         "transcript",
         nargs="?",
         type=pathlib.Path,
-        help="session .jsonl; default: the newest for this directory",
+        help="session .jsonl; default: the running session's, else this directory's "
+        "newest",
     )
     parser.add_argument(
         "--agent",
@@ -386,7 +407,8 @@ def main() -> None:
     parser.add_argument(
         "--limit",
         type=decimal.Decimal,
-        help="dollars: print the session's spend against it, exit 1 once reached",
+        help="dollars: print the session's spend against it; exit 0 within it, "
+        "1 once reached, 3 where no transcript is found",
     )
     parser.add_argument(
         "--no-header",
@@ -397,16 +419,23 @@ def main() -> None:
         "--stage", default="", help="with --agent, the stage's name, e.g. M2"
     )
     arguments = parser.parse_args()
-    path = arguments.transcript or _find_transcript(pathlib.Path.cwd())
-    if path is None:
-        raise SystemExit("no session transcript for this directory")
+    config = os.environ.get("CLAUDE_CONFIG_DIR") or pathlib.Path.home() / ".claude"
+    path = arguments.transcript or _find_transcript(
+        pathlib.Path.cwd(),
+        projects=pathlib.Path(config) / "projects",
+        session=os.environ.get("CLAUDE_CODE_SESSION_ID", ""),
+    )
+    if path is None or not path.is_file():
+        _fail(f"no transcript found: {path or 'this session, or this directory'}")
+    print(f"read {path}", file=sys.stderr)
+    agent = "" if arguments.limit is not None else arguments.agent
+    rows = total_session(path, agent=agent, stage=arguments.stage)
+    if not rows:
+        _fail(f"nothing to total for agent {agent!r} in {path}")
     if arguments.limit is not None:
-        line, reached = check_limit(total_session(path), limit=arguments.limit)
+        line, reached = check_limit(rows, limit=arguments.limit)
         print(line)
         raise SystemExit(1 if reached else 0)
-    rows = total_session(path, agent=arguments.agent, stage=arguments.stage)
-    if not rows:
-        raise SystemExit(f"no messages for agent {arguments.agent!r} in {path}")
     writer = csv.DictWriter[str](sys.stdout, fieldnames=_COLUMNS, lineterminator="\n")
     if not arguments.no_header:
         writer.writeheader()

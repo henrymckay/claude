@@ -72,7 +72,7 @@ A brief says to return before such a step; the main session runs it and sees wha
 Give it in the terms the user pays in: on a subscription, the share of the plan's allowance (`/usage`), with list-price dollars only as a proxy; on the API, dollars.
 - **A limit the user sets is fixed.** Check spend as each stage closes and before any step that could pass the limit; stop at a clean commit before passing it, and report what is done, what is left and what the rest would cost.
 Never raise it, split the work to get under it or leave a check out to fit; those are the user's choices.
-- **Check it with one command**: `uv run --script <base>/scripts/costs.py --limit <dollars>` prints the session's spend so far against the limit and exits 1 once it is reached; `<base>` is this skill's directory, and a job that spans sessions takes off what `costs.csv` already holds.
+- **Check it with one command**: `uv run --script <base>/scripts/costs.py --limit <dollars>` prints which transcript it read and the spend so far, and exits 1 once the limit is reached, 3 where it found nothing to read, which is no pass; `<base>` is this skill's directory, and a job that spans sessions takes off what `costs.csv` already holds.
 - **With no limit set, the estimate is what you report against**: say so as soon as spend passes it, and why.
 - **A headless run takes `--max-budget-usd` as its backstop**, which spend can pass, so leave headroom; a cloud session has no spend cap, so there the check above is the only brake and the cost is read afterwards.
 
@@ -99,7 +99,7 @@ Every request re-sends the whole conversation, at the cache-read price while the
 
 **Use what Claude Code has first**: `/usage`, which the user runs, for the session's cost and its share of the plan's allowance, and Anthropic's `session-report` plugin, where installed, for tokens, cache use, subagents and the dearest prompts within a session.
 **`scripts/costs.py` is for what neither gives: the rows of a project's `costs.csv`, one per stage and model**, added as each stage closes so the next estimate rests on evidence: the plan, each milestone, each judge and review, and last the main session.
-Total it with the script, never by hand, in the project's directory, whose newest session it reads: `uv run --script <base>/scripts/costs.py --agent <id> --stage M2 --no-header >> costs.csv`, the id coming from the Agent tool's result.
+Total it with the script, never by hand; it reads the running session (`CLAUDE_CODE_SESSION_ID`), or the directory's newest where that is unset: `uv run --script <base>/scripts/costs.py --agent <id> --stage M2 --no-header >> costs.csv`, the id coming from the Agent tool's result.
 
 - **`--agent session`** totals the main session's own messages, which is also a small job's one-line figure, no `--agent` every stage at once, and leaving out `--no-header` prints a new ledger's header.
 - **An agent the main session started gets its own row**, a judge included; one a subagent started counts in that subagent's, and a restarted one wherever its file lies, so an interrupted build still totals.
