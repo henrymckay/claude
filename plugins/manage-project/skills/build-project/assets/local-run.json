@@ -16,7 +16,8 @@
         "<absolute path of the project>"
       ],
       "denyWrite": [
-        "/private/tmp/claude-<uid>/-*"
+        "/private/tmp/claude-<uid>/-*",
+        "/private/tmp/claude-<uid>/s/*"
       ]
     },
     "network": {

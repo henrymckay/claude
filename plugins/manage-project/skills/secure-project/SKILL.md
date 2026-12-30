@@ -52,7 +52,7 @@ A class looser than private is the user's call, raised as a question in the plan
 | Destination | Public | Licensed | Private | Personal |
 |---|---|---|---|---|
 | A public repository, its workflow logs and artifacts | yes | as the terms allow | no | no |
-| A private repository | yes | yes | yes | only what the project needs |
+| A private repository | yes | as the terms allow | under a signed-off decision | under a signed-off decision |
 | A public host: GitHub Pages, a public dashboard, a static bundle | yes | as the terms allow | no | no |
 | The owner's machine | yes | yes | yes | only what the project needs |
 | An access-controlled host | yes | as the terms allow | under a signed-off decision naming it | under a signed-off decision naming it |
@@ -60,7 +60,7 @@ A class looser than private is the user's call, raised as a question in the plan
 | An outside service: a hosted database, an LLM API, a connector | yes | as the terms allow | under a signed-off decision naming it | under a signed-off decision naming it |
 | An issue, skill feedback, a public tracker | yes | no | no | no |
 
-- **A project holding any private or personal data lives in a private repository** and keeps the data itself out of it, as `deploy-project`'s private-data picks do.
+- **A project holding any private or personal data lives in a private repository** and keeps the data itself out of it, as `deploy-project`'s private-data picks do, unless a signed-off decision puts it there.
 - **Read "as the terms allow" strictly.** Terms that allow personal use only, or that say nothing about where the data may be held, make licensed data private for every row above, since a hosted copy is one the licensor never allowed, however few can see it.
 - **A signed-off decision means the user's**, never one left proposed in autonomous mode, since a row sent out on a guess cannot be called back.
 - **A public repository's workflow logs and artifacts are readable by anyone signed in to GitHub**, so on one they carry public data only (GitHub docs, 2026-11-11).
@@ -137,8 +137,8 @@ Four things hold meanwhile:
 
 - **`auto`, the mode a terminal session starts in, "does not guarantee safety"**, and `bypassPermissions` is never used with a credential or private data in reach.
 - **A connector's tools that order, transfer, pay, send or share stay under `ask`**, and a whole server that can act on an account is never allowed.
-- **Only the sandbox with its unsandboxed retry off keeps a script from a secret**: a deny rule stops Claude's file tools and a named command, not a one-liner that reads the file another way.
-- **The template is merged by the owner into their user settings only**, since in a project's settings its asks would stop a cloud run for an answer it cannot get.
+- **Only the sandbox, its unsandboxed retry off and the secret's path under `sandbox.filesystem.denyRead`, keeps a script from a secret**: a deny rule stops Claude's file tools and a named command, not a one-liner that reads the file another way.
+- **The template is merged by the owner into their user settings, or the `--settings` file of a local unattended run**, never a project's, since there its asks would stop a cloud run for an answer it cannot get.
 
 ## Review it
 
