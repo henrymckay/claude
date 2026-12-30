@@ -103,7 +103,7 @@ Already asked of it above: run the whole loop alone (R1), prove that a fix works
 ### Not yet
 
 - **A repository per plugin** — earned by different visibility or another owner (D30).
-- **A listing in the plugin directory, icons; `commands/`, `rules/`; Slack; an `advisor` step** — none earned yet.
+- **A listing in the plugin directory, icons; `commands/`, `rules/`; Slack** — none earned yet.
 - **Toolchain skills beyond `uv`, languages beyond Python and TypeScript, more SQL dialects, architecture across components; CI, snapshot or mutation tests, a task runner, Docker, docs generation** — each earned by the first project that needs it, a skill only after a look for an outside plugin (D97, D104, D105).
 - **An unattended run holding private data or a real account** — attended until a vendor control can hold it (D138).
 - **A plugin per domain** — a domain skill starts in its project and is promoted once a second repository needs it; issue 71 holds trading.
@@ -167,7 +167,7 @@ Numbers are stable; each line is the choice, what it beat, and where the evidenc
 | `manage-project`'s context file | 170 |
 | `write-code`'s context file | 80 |
 | Every other context file | 70 |
-| `hooks/compact.md` (D72) | 65 |
+| `hooks/compact.md` (D72), `after-compact.md` (issue 195) | 65 each |
 | `README.md` | 980 |
 | `PLAN.md` (D125) | 6,350 |
 | A skill description (D63) | 500 characters |
@@ -197,14 +197,14 @@ Numbers are stable; each line is the choice, what it beat, and where the evidenc
 **How a project runs**
 
 - **D5** `review-project` general, `review-plugin` layered on it; **D6** `build-project`, over `develop-project`.
-- **D13** A skill's default is a default: a signed decision overrides it, a reason Claude finds is a proposed decision. *Amended (proposed), for R2: a skill gives the aim and the reason, and fixes steps only where a real failure showed they matter; a model, effort, tool or count is a dated default, never a ceiling, over orders, which age; safety, money and the user's limits stay fixed; issue 222.* **D14** decisions surfaced with alternatives, costs and sources.
+- **D13** A skill's default is a default: a signed decision overrides it, a reason Claude finds is a proposed decision. *Amended (proposed), for R2: Claude builds on a better choice and reports it, asking first only where it is dear to undo, touches security or money, or overturns a signed decision; a skill gives the aim and the reason, and fixes steps only where a real failure showed they matter; a model, effort, tool or count is a dated default, never a ceiling, over orders, which age; safety, money and the user's limits stay fixed; issue 222.* **D14** decisions surfaced with alternatives, costs and sources.
 - **D26** A sweep outcome "needs the user" for policy.
 - **D35** Autonomous mode, as the Terms say (amended by D138).
 - **D46** Settle an open question from precedent, escalating only what `make-decisions` lists.
-- **D47** `secure-project` in `manage-project`, private by default; nothing moves money without a signed decision and a person confirming; open to refinement as real projects reach it.
+- **D47** `secure-project` in `manage-project`, private by default; nothing moves money without a signed decision and a person confirming; open to refinement as real projects reach it. *Amended (proposed): a project's own hooks, CI and `.claude/` are reported, anything outside confirmed.*
 - **D52** A named method plugin leads; the convention skills still apply.
 - **D57** Every shipped surface aims at the best in class; **D58** an evaluator pass in the gate, up to three rounds.
-- **D59** The ladder holds when a prompt calls the work small (amended by D143).
+- **D59** A prompt calling the work small lowers no model (amended by D143).
 - **D74** A build ends with the review, then an acceptance run.
 - **D75** Three records beside `PLAN.md`: **D76** `costs.csv`, stage costs totalled by `costs.py`; **D79** `verification.csv`, each check's result appended, never edited; **D83** `DEPENDENCIES.md`, each account's running cost on its line; **D84** an older project gets them at its first review.
 - **D77** Coverage at two levels, every core branch and a rising floor, over `write-tests`' old "no percentage"; **D85** both run as one `pre-push` hook.
@@ -214,10 +214,10 @@ Numbers are stable; each line is the choice, what it beat, and where the evidenc
 - **D113** Untrusted content is a section of `secure-project`; **D114** Threat model and Unattended runs lines in a plan's Runs on.
 - **D125** *(proposed)* A plan holds to about 5,000 words, cut without sign-off, with a `Next` list, one line per decision and one budget table; this one to 6,350, for its three requirement lists and 156 decisions; issue 165.
 - **D142** *(proposed)* A skill fires at a moment the session sees before acting, named alike in its description and context line, and invokes the next skill, over topic triggers, which left four skills unloaded in two builds; `write-skills`; issue 181.
-- **D143** *(amends D27, D59, D70)* `build-project` has a small path read from the plan (at most three milestones, one language, nothing deployed or scheduled, no credential or private data), built in the main session, always with a fresh agent's review and the acceptance run, over one size a session waived; issue 181. *Amended (proposed): no credential, no data leaving the machine, no private data from an account or another's content, over every input classed public.*
-- **D144** *(amends D27)* `plan-project` plans in place on an Opus session, and a run with nobody present skips plan mode; issue 186.
+- **D143** *(amends D59)* `build-project` has a small path read from the plan (at most three milestones, one language, nothing deployed or scheduled, no credential or private data), built in the main session, always with a fresh agent's review and the acceptance run, over one size a session waived; issue 181. *Amended (proposed): no credential, no data leaving the machine, no private data from an account or another's content, over every input classed public.*
+- **D144** Planning is done in the session, and a run with nobody present skips plan mode; issue 186.
 - **D145** *(proposed)* The owner's unattended set-up moves to `build-project`'s `references/unattended.md`.
-- **D151** *(proposed; amends R6's scope)* A light path for projects that are not code: a short plan, sources, an independent check, a record; over a method for software only. R7, R12 and R19 add costs, research and dependencies.
+- **D151** *(proposed; amends R6's scope)* A light path for projects that are not code: a short plan, sources, an independent check, a record; over a method for software only.
 
 **Running unattended**
 
@@ -233,18 +233,18 @@ Evidence: issues 163 and 173, PR 176, T10.
 
 **Models**
 
-- **D27** The model ladder, each stage handed to a subagent with its model set — `choose-model` (amended by D162).
+- **D27** *(replaced by D162)* The model ladder, each stage handed to a subagent.
 - **D162** `choose-model` alone decides who does a piece of work, on which model and effort, by the owner on 2026-12-30, over settings in skills and agent files; the strongest model at high effort wherever a mistake is dear. *Proposed: the main session does the work itself unless the parts are independent, the reading would flood it, a fresh judge is needed or the job is simple and easily checked, over the fixed ladder of D27 and D70: with subagents Claude Code fell from 83% to 59% on bounded coding tasks and rose from 7% to 21% on long ones (arXiv 2610.10263); nothing else runs below what the user set for the session.* Issues 168 and 221.
-- **D42** No skill names a model in its frontmatter; amended by D82.
-- **D70** A build milestone with a visible surface stays on Sonnet: $5.45 against $10.75 on Opus for one plan, both passing; provisional, one project.
+- **D42** No skill names a model in its frontmatter.
+- **D70** *(replaced by D162)* A build milestone stays on Sonnet.
 - **D73** A stage's subagent runs in the foreground, with `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` as backstop.
-- **D82** A skill names an effort only to raise it, so `build-project` dropped its `effort: medium`; overrides D42 for that line.
+- **D82** *(replaced by D162)* A skill names an effort only to raise it.
 - **D126** *(proposed)* Every sweep ends with a read-only outside review, over the builder checking itself (issue 162); **D146** *(proposed)* on the top model at maximum effort, asking `review-plugin`'s standing questions and about the riskiest change, with no tidy-ups or spend cap, its cost reported against the budget, over a brief in the coordinator's memory (issue 189).
-- **D148** *(proposed; amends D27, D42; model and effort now D162's)* Preset agents in `agents/` carry a role's brief, tools and preloaded skills, over relying on triggers, which work in subagents and often miss in the main session.
+- **D148** *(proposed; model and effort now D162's)* Preset agents in `agents/` carry a role's brief, tools and preloaded skills, over relying on triggers, which work in subagents and often miss in the main session.
 
 **The feedback loop**
 
-- **D3** Skill feedback as GitHub issues; **D4** the filing rule is always on; **D25** a `Stop` hook prompts for unfiled gaps; **D33** it goes to the owning plugin's repository, or a file where it must not be public.
+- **D3** Skill feedback as GitHub issues; **D4** the filing rule is always on; **D25** a `Stop` hook prompts for unfiled gaps; **D33** it goes to the owning plugin's repository, or a file where it must not be public. *Amended (proposed), for R3: only where the user can push, else reported.*
 - **D23** A trigger suite per plugin at `plugins/<plugin>/evals/`.
 - **D24** Every sweep lands as one pull request; **D45** the coordinating session reviews and merges it.
 - **D28** The weekly sweep runs on Opus with no connectors; **D152** *(proposed)* monthly once M23 closes.
@@ -258,12 +258,12 @@ Evidence: issues 163 and 173, PR 176, T10.
 - **D150** *(proposed; supersedes D40)* Skill edits are kept small, a file rewritten whole only with every rule accounted for (R26), and proved by behaviour tests against plain Claude, some hidden from the editor, with separate agents to test, edit and judge; over trigger cases alone.
 - **D153** Better ideas (R2) are listed, never built unasked, over building them: extras nobody asked for are a common complaint.
 - **D154** `maintain-plugin` merges its own fixes once it passes `upkeep` twice running on fresh issues *(the exam's form proposed)*, never a change to a skill's purpose, money or security, over the owner merging each.
-- **D155** A small job reports its cost and dependencies in one line of the reply, over a file for every job; a project keeps the records, code or not (R19).
+- **D155** A small job reports its cost and dependencies in one line of the reply, over a file for every job; a project keeps the records, code or not (R19). *Added (proposed): a middle size, a few places or a tiny tool, gets a few lines and one fresh reader, over a full plan.*
 - **D156** *(proposed)* No third-party planning plugin, over installing one to drive this work: `superpowers` puts its own method in every session, `mattpocock-skills` assumes code and an issue tracker; ideas are borrowed from both.
-- **D157** R18's rule on whose style to use, over every skill asking first and preferring its own; each skill's "ask first" line still says otherwise; issue 214.
+- **D157** R18's rule on whose style to use, over every skill asking first and preferring its own; issue 214.
 - **D158** *(proposed)* R15's limits, R18's lean work, R5's "breaks nothing", R22's sources, R26 and R27 come from studies of real use, over instinct: ignored limits, misread intent and false "done" lead 16,118 misalignments (arXiv 2605.29442); skills rewritten untested lost 15 points (2611.25534); excess checking is their main waste (2608.11888).
 - **D159** The tests and rounds under Verification, the plugins upgraded first, over seven long tests run once each on a draft known to fall short: one run cannot tell luck from skill, and a long one is slow to repeat; about $195; replaces those in `routines/rebuild.md`.
-- **D160** *(proposed)* The two rules broken most, keeping a limit the user set and proof before "done", are checked by a hook or script where one can do so reliably, over written rules alone, broken in over 84% of one project's incidents (2612.31933); never a security rule (D138).
+- **D160** *(proposed)* The two rules broken most, keeping a limit the user set and proof before "done", are checked by script where one can do so reliably, over written rules alone, broken in over 84% of one project's incidents (2612.31933): a cost limit by `costs.py --limit`; proof before "done" by none yet.
 - **D161** *(proposed)* How to choose checks (R13) is written once, in `plan-project`, with only what is special to testing skills in `review-plugin`'s `behaviour-tests.md`, over leaving it to Claude: the first rebuild spent about $248 on tests that missed what the plugins are for; issues 212 and 216.
 
 **House picks** — each skill holds its picks with the alternative and reason.
@@ -321,7 +321,6 @@ Each line's dated results are in [`verification.csv`](verification.csv).
 
 | Round | What runs | Estimate |
 |---|---|---|
-| Upgrade | both plugins, wherever they fall short of the requirements; another agent writes round 1's cases | $42 |
 | 1 | `take-over`, `resume`, `finish`, `choose-checks` | $30 |
 | 2 | `small-fix`, `no-plan`, `vague-brief`, `mistaken-request`, `vital-detail`, `cost-limit`, `lacks-expertise`, `permanent-step`, `ready-made` | $39 |
 | 3 | one long project from one prompt, on both sides | $24 |
@@ -349,7 +348,7 @@ M1 to M18 are done (2026-11-08 to 12).
 
 **Next**, in order:
 
-1. M23 to M25: both plugins are upgraded, issues 168, 212 and 214 to 222 being the list; rounds 1 to 3 on `manage-project`, which is merged once worth having and used on real projects, each correction an issue and a case; rounds 4 and 5 on `maintain-plugin`. M25 replaces the blind ranking of issue 150.
+1. M23 to M25: both plugins were upgraded on 2026-12-30 (issues 151, 152, 168, 195, 212, 214 to 222); rounds 1 to 3 on `manage-project`, which is merged once worth having and used on real projects, each correction an issue and a case; rounds 4 and 5 on `maintain-plugin`.
 2. Three safety checks (a connector, another repository, the default branch) and a rehearsal, then the intraday trial (D90), on the owner's go.
 3. Issues 153, 159 and 160, then 151, 155, 156 and the rest.
 
