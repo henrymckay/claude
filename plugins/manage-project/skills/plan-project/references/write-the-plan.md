@@ -14,6 +14,7 @@ Every plan has all its headings in its order, under **Brief**, **Design**, **Del
 ## Go from conversation to plan
 
 Draft the whole plan first and ask afterwards: a draft shows which gaps change the design, and lets the user react rather than invent.
+Where one answer would change most of the plan, such as one device or several, send the batch before drafting what hangs on it.
 
 - **Wrong** — "What storage do you want? Which scheduler?", one message per section.
 - **Right** — a full draft with the house picks filled in, then one message: "A3 assumes Parquet; D2 picks launchd over cron because …; Q1 needs you — recommended: yes."
@@ -32,7 +33,7 @@ Draft the whole plan first and ask afterwards: a draft shows which gaps change t
    - **Say where you lack the expertise**: where the plan rests on a rule you cannot check — a country's law, a tax or medical rule, a trade's unwritten practice — say so in the plan and the reply, find the source its experts trust (the regulator, the standard, the vendor) and mark what rests on it unverified until read.
    - **Place the project**: who reads its outputs, which projects feed it or read from it, and what it plausibly grows into shape the names and seams (`make-decisions`, Decide from the general case); the growth itself goes under Not yet.
    - **Look past these skills**: where a language, framework or domain has none here, `research.md` says how to find, vet and propose an outside one; installing it is the user's step.
-   - **Keep under Ideas**, with its case, a capability nobody asked for or a better shape for something the user fixed: listed, never built unasked.
+   - **Keep under Ideas**, with its case, a capability nobody asked for or a better shape for something the user fixed: listed, never built unasked, except where the request is for delight or discovery ("something I'd enjoy"), which asks for exploring first and a surprise or two.
 4. **Distil the requirements** out of what the first three steps gathered (Distil the requirements, below).
 5. **Draft every section from the skill that owns it** (listed in the skeleton, with the first milestones), pointing at that skill rather than restating it.
    **Aim for elegant and impressive.** Elegant is the simplest design that does the whole job, every part there for a reason: compare two or three for each structural choice, the losers recorded under Decisions.

@@ -1,13 +1,13 @@
 ---
 name: review-project
 description: >-
-  Proof before work is called done, a fresh reader for what people rely on — a
-  project against its plan, tests, the skills, releases, docs and safety, a
-  live one kept running, a letter or claim against its sources. Load it before
-  work, code or not, is sent, served or called finished, before a review,
-  audit or upkeep round, and before fixing a review's findings or a live job's
-  failure — even if the user says "is this up to date" or "I'll send it
-  tonight". Not for a plugin repo: review-plugin's.
+  Proof before work is called done, and a fresh reader — a project against its
+  plan, tests, the skills, releases, docs and safety, a live one kept running,
+  a letter or claim against its sources. Load it before work people rely on,
+  code or not, is sent, served or called finished, before a review, audit or
+  upkeep round, and before fixing a review's findings or a live job's failure
+  — even if the user says "is this up to date" or "I'll send it tonight". In a
+  plugin repo, load review-plugin first.
 ---
 
 # Review the project
@@ -134,7 +134,7 @@ What that skill escalates waits for the user's reply to the report, a change to 
 - **Re-run every check at the end**; in a build, the acceptance run is that re-run for each check it holds (`build-project`, Finish the build).
 
 **Then have the fixes looked at again, before anything is called done**, a letter's as much as code's, and whoever wrote the review: give a new `reviewer` agent the fixes and the findings they answer, never your account of them.
-Only a fix to spelling, punctuation or layout needs no second look.
+Only a fix to spelling, punctuation, layout or, in a letter, wording that moves no fact, amount or argument needs no second look.
 **That second look is the last, unless it finds a fault that changes the result**: fix that, have a third read it, and report what still fails.
 Anything smaller is fixed and named in the report.
 

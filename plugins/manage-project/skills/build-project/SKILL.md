@@ -89,7 +89,7 @@ The session or a fresh `builder` fixes what they and the final review find and r
 In a new session or after a compaction, invoke them and this skill again.
 - **Write its checks as failing tests first** — each Verification line the milestone covers, through `write-tests` — since a test written after the code tends to assert what it does, not what was asked.
 A check that is not a test is run once before the work, to see it fail (`plan-project`'s `references/write-the-plan.md`, Choose the checks).
-- **Build only what its requirements need.** Structure for a later milestone or anything in Not yet waits; a seam later work will need is noted under Ideas, not built.
+- **Build only what its requirements need**, delight being one where the user asked for it. Structure for a later milestone or anything in Not yet waits; a seam later work will need is noted under Ideas, not built.
 
 ## Build it
 
@@ -166,11 +166,11 @@ After the last milestone, before the final report and in this order, autonomous 
 
 1. **Have the build reviewed by an agent that did not write it**, however strong the session's model.
 On the full path, invoke `review-project` against the plan.
-On the small path, run `secure-project`'s Review it whole, the security review of the whole project included, and beside it give one fresh `reviewer` the work, the plan and its sources, to judge too any surface no `evaluator` saw by `design-interface`'s criteria; then have the fixes of both looked at again (`review-project`, Fix).
+On the small path, run `secure-project`'s Review it whole, the security review of the whole project included (in a project that already existed, of what the work changed and what that reaches), and beside it give one fresh `reviewer` the work, the plan and its sources, to judge too any surface no `evaluator` saw by `design-interface`'s criteria; then have the fixes of both looked at again (`review-project`, Fix).
 2. **Run the acceptance run**: every line of the plan's Verification on the final commit, the Acceptance line's commands included, after the review's fixes so it proves what ships; a full-size line that already passed on that commit is recorded from that run.
 Each line goes into `verification.csv` with the stage `acceptance`, and the report lists each as Close it says, any not run with its reason, and both coverage levels with any uncovered branch named; without the list the build is not reported complete.
 
-**Open the report with the path taken and every step that did not run, and why**, a build with no review called unreviewed.
-Next comes what the user can open: the command that starts the surface and its address, the folder of the last round's screenshots, and the deployed address once the deploy is allowed; then the batch, escalations first (`plan-project`, Plan with no user present).
+**Open the report with what the user can open**: the command that starts the surface and its address, the folder of the last round's screenshots, and the deployed address once the deploy is allowed; a build with no review is called unreviewed in that first line.
+Next come the path taken and every step that did not run, and why; then the batch, escalations first (`plan-project`, Plan with no user present).
 What the user must read or decide stays within one screen (`review-project`, Report).
 **Report what the build cost** from `costs.csv`, per stage and per model, beside the estimate given before it started, and point at each record, naming anything `DEPENDENCIES.md` gained since the plan.

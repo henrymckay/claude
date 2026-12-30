@@ -1,6 +1,6 @@
 # Look past these skills
 
-For step 3 of `SKILL.md`, where a language, framework or domain the project uses has no skill here: a language with no reference, a platform with its own tooling.
+For step 3 of `write-the-plan.md`'s Go from conversation to plan, where a language, framework or domain the project uses has no skill here: a language with no reference, a platform with its own tooling.
 A session built from the general skills and memory alone re-decides what a maintained convention already settled.
 
 1. **Take, in this order**, the language's official toolchain and style guide, then a language-server plugin, then a third-party skill or plugin.

@@ -30,15 +30,16 @@ Before any work, on a new project or an old one, code or not:
      One line of the reply gives anything it now depends on, and its cost only where the user asked or set a limit; a project that keeps records gets the dependency and the check there too, in the same commit.
    - **Middle** — it reaches a few places, or is a tiny new tool, option or output, but stores, serves, schedules and deploys nothing and holds no credential or private data.
      A few lines before it starts, in the reply or the project's own notes, say what is wanted, what could break and the check; then it is made as simple and as finished as the best of its kind, and proved and reported as a small job is, with one fresh `reviewer` where somebody will use the result (`review-project`, Get a cold read).
-   - **Sizeable** — anything more, such as a stored format, an interface others rely on, a deploy, or a new project that stores, serves, schedules or holds data: a `PLAN.md` before its first line of code, since nothing else says what it is for or how it is undone.
+   - **Sizeable** — anything more, such as a stored format, a new or breaking interface others rely on, a deploy, or a new project that stores, serves, schedules or holds data: a `PLAN.md` before its first line of code, since nothing else says what it is for or how it is undone.
      A script run once and kept nowhere is not a project.
-   - **Sizeable and not code** — a claim, an application, an event, a letter that matters, a comparison to act on — takes `references/light-path.md` and no other: read it before the first step.
+   - **Sizeable and not code** — a claim, an application, an event, a letter that matters, a comparison to act on — takes `references/light-path.md`, and of `write-the-plan.md` only the headings it names: read it before the first step.
 
 ## Pick up an existing project
 
 To finish, fix or extend a project this session did not build, learn it before changing it, as far as the job reaches: a small or middle job needs only its reach check, the project's own checks run first and its style kept.
 
 - **Find what it does, its state and what is unfinished**: read its README, plan, recent commits and open issues, then run its checks and its real surface before touching anything, so what was already broken is known.
+Where there is too much code to read, send `Explore` agents side by side, each on one question and naming the files that matter, then read those files yourself.
 - **Check any plan against what is there**, since a plan is a claim: a ticked milestone whose check fails, built things the plan lacks, a decision the code contradicts.
 Say what is stale, and correct it before building on that part.
 - **With no plan and sizeable work, recover a short `PLAN.md`** from the project itself, each guess marked as an assumption.

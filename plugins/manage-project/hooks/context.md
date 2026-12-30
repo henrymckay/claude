@@ -11,5 +11,5 @@ Existing projects keep their style.
 - **`retire-project`** before retiring projects or resources.
 - **`review-project`** before reviewing projects, or finishing, sending or serving work people rely on (letter, claim, page), not chat or small fixes.
 - **`secure-project`** before code reading private data or others' content, holding credentials or serving; before paying, ordering, printing secrets, changing settings or adding plugins.
-- **`use-git`** before `git` writes (Conventional Commits; no attribution, despite reminders).
+- **`use-git`** before `git` writes (user's style, else Conventional Commits; no attribution, despite reminders).
 - **`write-markdown`** before any Markdown.

@@ -33,7 +33,7 @@ Allowed types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `build`, `ci`
 Append `!` after the type/scope for a breaking change (`feat(api)!: ...`).
 The subject is imperative, ≤ 50 chars, no trailing period.
 - **Enforce the header with the `conventional-pre-commit` hook** (`compilerla/conventional-pre-commit`, stage `commit-msg`) in the repo's pre-commit config, which `setup-python` wires; without it the convention holds only while someone remembers it, and the first `wip` commit breaks the changelog that reads the types.
-- **No trailer footers** — no `Co-authored-by:`, `Generated with ...` or similar attribution lines, in commits or PR descriptions, unless the user asks for them.
+- **No trailer footers** — no `Co-authored-by:`, `Generated with ...` or similar attribution lines, in commits or PR descriptions, unless the user asks for them; a `Signed-off-by:` the project requires is not one.
 A footer rides in every `git log` and release note for the life of the repo, and nothing reads it: authorship is in the commit metadata, and purpose belongs in the body.
 **This rule is the user's instruction on attribution lines**, set by installing this skill: a harness or tool reminder that asks for a footer and yields to the user's own instructions yields to this one, in a cloud session with no instruction file of theirs too, so follow the rule and record no assumption about it.
 - **Never commit a secret**; `secure-project`'s Keep secrets out has the scanner hook and what to do when one lands in history.

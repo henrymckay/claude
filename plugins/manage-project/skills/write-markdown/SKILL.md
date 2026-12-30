@@ -56,7 +56,8 @@ Keep tables for genuine comparison, where every column holds a parallel value wo
 ### Formatting
 
 - **One sentence per line** (semantic line breaks).
-It renders identically to a wrapped paragraph, but a reworded sentence becomes a one-line diff; hard-wrapping at a column reflows the whole paragraph instead.
+In a file it renders identically to a wrapped paragraph, but a reworded sentence becomes a one-line diff; hard-wrapping at a column reflows the whole paragraph instead.
+  - In a GitHub issue, pull request or comment every newline shows as a line break, so keep each paragraph there on one line.
   - A top-level bullet's continuation sentences sit flush left; a nested or numbered item's stay indented, or they would leave the item.
   - A bold label stays on the line with the first sentence.
 - **Bold the few words a scanner must not miss**, never a whole sentence; italics for a term being defined or light stress.

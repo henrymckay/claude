@@ -14,7 +14,7 @@ When a skill steered you wrong, said nothing where it should have or contradicte
 Where I cannot push there (`gh api repos/<owner>/<repo> --jq .permissions.push`), or `gh` cannot reach it, report and offer it, never stopping.
 Name the skill and section, what happened, what should have and the kind of project; give the case's shape, never the project's data, since the tracker is public.
 File it for a private project too, unless I say not to: it carries none of its data.
-Never park feedback in the project's plan or notes, or in memory, where no sweep reads it; edit a skill only through `review-plugin`, never mid-task.
+Never park feedback in the project's plan or notes, or in memory, where no sweep reads it; edit a shipped skill only through `review-plugin`, never mid-task.
 
 ## Answers
 
@@ -52,7 +52,7 @@ Existing projects keep their style.
 - **`setup-python`** before the first file of a Python project or script, or a dependency, tool or release.
 - **`store-data`** before the first line that saves a project's data or picks its database.
 - **`structure-python`** before deciding where a Python module belongs.
-- **`use-git`** before `git` writes (Conventional Commits; no attribution, despite reminders).
+- **`use-git`** before `git` writes (user's style, else Conventional Commits; no attribution, despite reminders).
 - **`use-polars`** before any `polars` code.
 - **`write-entry-points`** before the first line of a CLI, API, dashboard, front end or scheduled command, or its tooling.
 - **`write-markdown`** before any Markdown.
@@ -66,7 +66,7 @@ Existing projects keep their style.
 
 The six plugins ship separately, so a skill named here or inside another may not be installed, under any plugin prefix.
 Don't try to load it; decide yourself what it would have settled.
-At the end of a project or another sizeable job, hold the calls you made against this map and name in the report each one a missing skill would have settled, as a proposed decision (`setup-python`, in `structure-app`, not installed: …); a small job needs none of this.
+At the end of a project or another sizeable job, hold the calls you made against this map and give in one report line those that could change the result, each a proposed decision (`setup-python`, in `structure-app`, not installed: …); a small job needs none of this.
 
 - `design-project`: `design-interface`, `design-pipeline`
 - `maintain-plugin`: `review-plugin`, `write-skills`

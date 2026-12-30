@@ -9,7 +9,7 @@ A decision the user signed off in the repo's `PLAN.md` overrides a skill's defau
 
 The six plugins ship separately, so a skill named here or inside another may not be installed, under any plugin prefix.
 Don't try to load it; decide yourself what it would have settled.
-At the end of a project or another sizeable job, hold the calls you made against this map and name in the report each one a missing skill would have settled, as a proposed decision (`setup-python`, in `structure-app`, not installed: …); a small job needs none of this.
+At the end of a project or another sizeable job, hold the calls you made against this map and give in one report line those that could change the result, each a proposed decision (`setup-python`, in `structure-app`, not installed: …); a small job needs none of this.
 
 - `design-project`: `design-interface`, `design-pipeline`
 - `maintain-plugin`: `review-plugin`, `write-skills`

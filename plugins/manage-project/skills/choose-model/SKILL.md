@@ -74,7 +74,7 @@ A brief says to return before such a step; the main session runs it and sees wha
 Give it in the terms the user pays in: on a subscription, the share of the plan's allowance (`/usage`), with list-price dollars only as a proxy; on the API, dollars.
 - **A limit the user sets is fixed.** Check spend as each stage closes and before any step that could pass the limit; stop at a clean commit before passing it, and report what is done, what is left and what the rest would cost.
 Never raise it, split the work to get under it or leave a check out to fit; those are the user's choices.
-- **Check it with one command**: `uv run --script <base>/scripts/costs.py --limit <dollars>` prints which transcript it read and the spend so far, and exits 1 once the limit is reached, 3 where it found nothing to read, which is no pass; `<base>` is this skill's directory, and a job that spans sessions takes off what `costs.csv` already holds.
+- **Check it with one command**: `uv run --script <base>/scripts/costs.py --limit <dollars>` prints which transcript it read and the spend so far, and exits 1 once the limit is reached, 3 where it found nothing to read, which is no pass; `<base>` is this skill's directory, and a job that spans sessions takes off what `costs.csv` already holds; it prices an older pinned model at the current one's rates, so there the figure may be low.
 - **With no limit set, the estimate is what you report against**: say so as soon as spend passes it, and why.
 - **A headless run takes `--max-budget-usd` as its backstop**, which spend can pass, so leave headroom; a cloud session has no spend cap, so there the check above is the only brake.
 
@@ -123,14 +123,14 @@ Current models start at `medium` and ignore a plain `effortLevel` in user settin
 
 ## Know the prices
 
-Per million tokens on the API, read from platform.claude.com/docs/en/about-claude/pricing on 2026-12-30:
+Dollars per million tokens on the API, read from platform.claude.com/docs/en/about-claude/pricing on 2026-12-30:
 
 | Model | Input | Output | Cache read |
 |---|---|---|---|
-| Fable 5.2 (`fable`) | $8 | $40 | $0.20 |
-| Opus 5.6 (`opus`) | $4 | $20 | $0.20 |
-| Sonnet 5.6 (`sonnet`) | $2 | $10 | $0.10 |
-| Haiku 5.5 (`haiku`), prompts to 100k | $0.10 | $0.50 | $0.01 |
+| Fable 5.2 (`fable`) | 8 | 40 | 0.20 |
+| Opus 5.6 (`opus`) | 4 | 20 | 0.20 |
+| Sonnet 5.6 (`sonnet`) | 2 | 10 | 0.10 |
+| Haiku 5.5 (`haiku`), prompts to 100k | 0.10 | 0.50 | 0.01 |
 
 The `fable` alias resolves to the current Fable, so a session pinned to an older full model ID pays more for less; on a subscription a dearer model uses the shared allowance faster, or bills to usage credits (Pick the model and effort).
 Check the prices against the current pricing page before quoting them; a release moves them, and `scripts/costs.py` holds the same table, changed with this one.
