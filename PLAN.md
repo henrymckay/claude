@@ -349,7 +349,7 @@ M1 to M18 are done (2026-11-08 to 12).
 
 **Next**, in order:
 
-1. M23 to M25: both plugins were upgraded on 2026-12-30 (issue 226 and those it follows); rounds 1 to 3 on `manage-project`, which is merged once worth having and used on real projects, each correction an issue and a case; rounds 4 and 5 on `maintain-plugin`.
+1. M23 to M25: both plugins upgraded 2026-12-30 (issue 226 and those it follows); rounds 1 to 3 on `manage-project`, merged as no worse than before (agreed 2026-12-30), used on real projects, each correction an issue and a case; rounds 4 and 5 on `maintain-plugin`.
 2. Three safety checks (a connector, another repository, the default branch) and a rehearsal, then the intraday trial (D90), on the owner's go.
 3. Issues 153, 159 and 160, then 151, 155, 156 and the rest.
 

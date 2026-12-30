@@ -165,3 +165,5 @@ agents,cache_read,cache_write,dollars,effort,input,model,output,session,source,s
 4,,,2.37,medium,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,claude plugin eval's own cost report,"test round 1: short manage-project, four cases once",2026-12-30,3.9
 3,,,0.10,,,claude-haiku-4-5,,af22668b-d3fa-40d7-853f-3a6c448dd793,claude -p's own cost report,settings template: rules tried,2026-12-30,
 0,,,2.76,,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,"the session's replies since the last row, at costs.py's prices",settings template and the three-way comparison: coordinator,2026-12-30,
+87,,,21.92,medium,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,claude plugin eval's own cost report,"older tests: plain Claude, the upgrade, the version in use and the short manage-project",2026-12-30,
+0,,,4.69,,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,"the session's replies since the last row, at costs.py's prices, and a $0.04 probe",older tests and two fixes: coordinator,2026-12-30,
