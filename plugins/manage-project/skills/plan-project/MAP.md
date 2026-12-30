@@ -1,6 +1,6 @@
 # Map of plan-project
 
-Sizes a job, learns an existing project before changing it, and turns a loose conversation into one `PLAN.md`, or a short plan for work that is not code; loads before a new project's first file, the first change to a project the session did not start, such work, and any plan change. Limit: 3,250 words, since it gained three sections; what matters most comes first.
+Sizes a job, learns an existing project before changing it, and turns a loose conversation into one `PLAN.md`, or a short plan for work that is not code; loads before a new project's first file, the first change to a project the session did not start, such work, and any plan change. Limit: 3,300 words, since it gained three sections; what matters most comes first.
 
 | Section | Adds | Holds | Does not hold, and where that goes | Limit | Tests |
 |---|---|---|---|---|---|

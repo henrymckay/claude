@@ -1,6 +1,6 @@
 # Map of review-project
 
-Proves work before it is called done, has what people rely on read by someone who did not make it, fixes what they find, and keeps a live project running; loads before anything is sent, served or called finished, and before a review's or an upkeep round's first check. Limit: 2,200 words.
+Proves work before it is called done, has what people rely on read by someone who did not make it, fixes what they find, and keeps a live project running; loads before anything is sent, served or called finished, and before a review's or an upkeep round's first check. Limit: 2,250 words.
 
 | Section | Adds | Holds | Does not hold, and where that goes | Limit | Tests |
 |---|---|---|---|---|---|
@@ -16,5 +16,5 @@ Proves work before it is called done, has what people rely on read by someone wh
 | Check modernity | Challenges outdated tools, the skills' own picks included | Releases, deprecations, house picks | Fixing a challenge: Fix | 115 | untested |
 | Check documentation and safety | Runs the README's commands; compares records with reality | README, `CLAUDE.md`, records, safety | Length: `write-markdown`, For LLMs. What records hold: `build-project`, Keep the records. Safety: `secure-project`, Review it | 250 | untested |
 | Keep a live project running | Proposes a failure's fix by pull request, updates dependencies on a cadence and acts on rotation and tier dates before they bite | When a live project is looked at, failures, updates, dates, live against merged, the record | What a failed run leaves, and its alert: `run-unattended`, `send-messages`. The Upkeep line: `plan-project`'s `references/skeleton.md`. Retiring: `retire-project` | 215 | untested |
-| Report | Ranks findings by what they would change | Order, and kinds of finding | Evidence for a claim: `build-project`, Close it | 80 | untested |
+| Report | Puts what the user must read or decide first, within one screen; ranks findings by what they would change | The user's part first, order, and kinds of finding | Evidence for a claim: `build-project`, Close it | 80 | untested |
 | Fix | Has a new `reviewer` look at the fixes; in the starting scores nobody looked again | Who fixes, what is fixed unasked, what waits, the second look and when it ends | A handed-over milestone's fixes: `build-project`, Decide who builds. What to ask, and how a call is recorded: `make-decisions`. A run with nobody present: `plan-project`, Plan with no user present | 245 | `look-again-after-fixing-a-review` |

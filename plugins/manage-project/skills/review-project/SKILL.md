@@ -73,7 +73,7 @@ Report it with the evidence and a proposed change.
 - **Run the real surface** — every command, endpoint or screen against real input — and read the counts, not the exit code (see `write-tests`).
 - **Measure what the plan budgets** — time and memory on input of the size Inputs gives, against each performance requirement.
 Without a budget, time the real surface and flag only what is slow at its real input size, profiling before naming a cause.
-- **Hunt for bugs with `/code-review`** on the codebase rather than a diff, at a medium level unless the user named one.
+- **Hunt for bugs with `/code-review`** on the codebase rather than a diff, at its medium level by default, since each level above starts more reviewers, or at the level the user named.
 
 ## Check the tests
 
@@ -116,6 +116,7 @@ Nothing is changed by hand on the host, and the owner's merge deploys it.
 
 ## Report
 
+**Put first, within one screen and in plain words, what the user must read or decide**: what was done, what is not proven and what waits for them; the detail follows or stays in the records.
 Rank the findings by what they would change — a wrong answer before a missing test, a missing test before a style breach.
 Separate defects from judgement calls and challenges, list the checks skipped and why, and back every pass and every fix as `build-project`'s Close it says.
 For a letter or a page, two lines of the reply will do: what was found and changed, and what the user must settle.
@@ -130,6 +131,7 @@ A challenge, a change to a requirement or decision in `PLAN.md`, and a call `mak
 - **Re-run every check at the end.**
 
 **Then have the fixes looked at again, before anything is called done**, a letter's as much as code's, and whoever wrote the review: give a new `reviewer` agent the fixes and the findings they answer, never your account of them.
+A fix that changes no fact, figure, commitment or behaviour, such as a typo, needs no second look.
 **That second look is the last, unless it finds a fault that changes the result**: fix that, have a third read it, and report what still fails.
 Anything smaller is fixed and named in the report.
 

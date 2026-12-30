@@ -1,6 +1,6 @@
 # Map of build-project
 
-Builds a planned project; loads before its first code, before a page it made is handed over, and before it is called finished. Limit: 3,200 words, since it gained the stops, the early look and the records' rules; what matters most comes first.
+Builds a planned project; loads before its first code, before a page it made is handed over, and before it is called finished. Limit: 3,300 words, since it gained the stops, the early look and the records' rules; what matters most comes first.
 
 | Section | Adds | Holds | Does not hold, and where that goes | Limit | Tests |
 |---|---|---|---|---|---|

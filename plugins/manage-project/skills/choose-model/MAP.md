@@ -1,6 +1,6 @@
 # Map of choose-model
 
-Decides who does each piece of work, on which model and effort, how it is briefed and checked, and what it may cost; loads before work is handed to an agent, a model or effort is chosen, or a cost is estimated or reported. Limit: 2,600 words.
+Decides who does each piece of work, on which model and effort, how it is briefed and checked, and what it may cost; loads before work is handed to an agent, a model or effort is chosen, or a cost is estimated or reported. Limit: 2,650 words.
 
 No other skill and no agent file sets a model or an effort (PLAN D162): a line that does belongs here.
 

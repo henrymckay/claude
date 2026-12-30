@@ -23,15 +23,16 @@ Before any work, on a new project or an old one, code or not:
 1. **Write down what is wanted**: every goal and requirement in the user's words, and each assumption or guess you add, with what changes if it is wrong; in the plan where there will be one, else in the first reply, so a wrong reading is caught before the work.
 2. **Say so first where the request looks mistaken or a much simpler way would do**, and ask the one thing only the user knows that changes the result (`make-decisions`, Turn to the user only when it matters).
 3. **Check the job's reach before calling it small**, by searching and not from the prompt's word for it: who calls or reads what the change alters, what stored data or format it rewrites, which interface, document or person relies on it.
-   - **Small** — one place, nothing new that a person or program reads, undone by one edit.
-     It gets no plan: find the cause before changing anything, make the change, prove it — run for real, held against what was asked, nothing that worked broken (`review-project`, Prove it) — and give its cost and anything it now depends on in one line of the reply.
+   - **Small** — one place, nothing new that a person or program reads, undone by one edit; or, where it is not code, a page or less that commits the user to nothing hard to take back.
+     It gets no plan: find the cause before changing anything, make the change, prove it — run for real, held against what was asked, nothing that worked broken (`review-project`, Prove it) — and give its cost and anything it now depends on in one line of the reply (`choose-model`, Record what a stage cost).
    - **It reaches further** — a second caller, a stored format, an interface, a deploy: say so and plan it, and a job that proves bigger midway stops and is planned then.
-   - **A new project, however tiny, is never small**: it gets its `PLAN.md` before its first line of code, and so does any build that adds an input, output or interface.
+   - **A new project, however tiny, is never small**, since nothing yet says what it is for or how it is undone: it gets its `PLAN.md` before its first line of code, and so does any build that adds an input, output or interface.
+     A throwaway script, run once and kept nowhere, is not a project.
    - **Sizeable work that is not code** — a claim, an application, an event, a comparison to act on — takes `references/light-path.md` and no heading below: read it before the first step.
 
 ## Pick up an existing project
 
-To finish, fix or extend a project this session did not build, with a plan or without, learn it before changing it:
+To finish, fix or extend a project this session did not build, with a plan or without, learn it before changing it, as far as the job reaches: a small fix needs only its reach check, the project's own checks run first and its style kept.
 
 - **Find what it does, its state and what is unfinished**: read its README, plan, recent commits and open issues, then run its own checks and its real surface before touching anything, so what was already broken is known.
 - **Check any plan against what is there**, since a plan is a claim: a ticked milestone whose check fails, built things the plan lacks, a decision the code contradicts.
@@ -109,7 +110,7 @@ Every requirement gets a check that would catch its failure, in the cheapest set
    Each check names the requirements it covers; a requirement with no check and a check with no requirement are both findings.
 3. **Show that each check fails on a deliberately bad version before its pass counts**: break the thing the way the failure would, and watch the check catch it; one that passes both ways proves nothing.
 4. **Run the cheap ones first and stop once the answer is clear**; a dear check runs only on what the cheap ones passed.
-5. **Show the user the set, its cost and what it leaves unchecked before any costly run** (step 9); a small fault knowingly left unchecked is named with the reason, never passed over in silence.
+5. **Show the user the set, its cost and what it leaves unchecked before any costly run** (step 9); a small fault knowingly left unchecked is named, with the reason.
 
 ## Plan with no user present
 
@@ -133,9 +134,9 @@ Reread the Brief and Open at the start of each session and milestone and after a
 - **Change a requirement or decision yourself only with the user's sign-off.** When work would overturn a decision, add a requirement, build something from Not yet or override a skill, say so in a plan-mode plan, so the approval covers the change.
 - **Give an added requirement the skeleton's letter, its cost and its Verification line in the same edit**: R, D, M, A, Q and I are the only letters, a component's requirements grouped under a label, never a new one.
 Merge an addition into a line that already covers it, and reread the plan whole after each round: 54 requirements added at the ends of lists under made-up letters had neither cost nor check, and several said the same thing.
-- **To re-plan around a restated aim, rewrite the plan whole** through the same steps, since git keeps the old one, **keeping every requirement's and decision's number**: commits, issues and `verification.csv` cite them, so a dropped one is marked superseded and its number never reused (`references/skeleton.md`, Trim a plan).
-- **Hold the plan to about 5,000 words, and cut it back as soon as it passes, without waiting for sign-off**, since a longer one is read in part; trim at each sign-off too.
-Cut text, never an ID or a decision's substance, as `references/skeleton.md`, Trim a plan, says; a cut that would change one is raised like any other change.
+- **To re-plan around a restated aim, rewrite the plan whole** through the same steps, since git keeps the old one, **keeping every requirement's and decision's number** (`references/skeleton.md`, Trim a plan).
+- **Hold the plan to about 5,000 words, and cut it back as soon as it passes, without waiting for sign-off**, since a longer one is read in part.
+Cut text, never an ID or a decision's substance, as `references/skeleton.md`, Trim a plan, says.
 - **Update it with the work.** Tick the milestone, move out of Not yet what the user signed off building, record the build's assumptions, its calls as proposed decisions and its ideas, keep what comes next in a `Next` list under Milestones (the skeleton has its form), and commit `PLAN.md` with the change that made it true.
 A proposed decision that only fills a gap the skills leave is built on and raised in the milestone report.
 The plan is ticked off, never turned into a log of work done: what was run and what it cost go in the records.

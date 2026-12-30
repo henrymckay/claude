@@ -1,6 +1,6 @@
 # Map of secure-project
 
-Decides where data and credentials may go; loads before code that reads private data or others' content, holds a credential or serves something. Limit: 3,300 words, down from 4,021; what a slip cannot take back comes first.
+Decides where data and credentials may go; loads before code that reads private data or others' content, holds a credential or serves something. Limit: 3,320 words, down from 4,021; what a slip cannot take back comes first.
 
 | Section | Adds | Holds | Does not hold, and where that goes | Limit | Tests |
 |---|---|---|---|---|---|

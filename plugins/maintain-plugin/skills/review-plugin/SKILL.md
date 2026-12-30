@@ -30,6 +30,7 @@ Open reports record what a real run got wrong; the checks below find only what r
 List them with `gh issue list -R <owner>/<repo> --label skill-feedback`, in the repository the user's `CLAUDE.md` names for skill feedback and the `repository` of the plugin's `.claude-plugin/plugin.json`.
 Read `~/.claude/skill-feedback.md` too, where the machine keeps one, and delete each entry once settled.
 Take first what cost the user most: a wrong result, lost work or a rescue, then wasted money, then untidiness.
+A change the user asks for directly is settled the same way, their request standing in for the issue.
 
 1. **Judge whether the issue is right, before any test**: check its evidence against the files, and read the rule it wants changed, its reason and any neighbour that says the opposite.
    A test written to a wrong request fails, then passes, and proves nothing.
@@ -47,7 +48,7 @@ Take first what cost the user most: a wrong result, lost work or a rescue, then 
 5. **Run the tests**: the new one, then all of that skill's, every test kept from an earlier fix among them.
 6. **Compare the rules**, old with new, flagging any change in meaning, lost exception or drop `write-skills` does not allow.
 7. **Review it, then merge or send it back** (Merge, park or stop).
-   Where a change only moves or merges text, the comparison stands in for the reviewer.
+   Where a change only moves or merges text, the comparison stands in for the reviewer; one that mends only a typo or a pointer skips steps 3 and 6, and the reviewer reads its diff.
 
 Each report, or the part the job owns, ends one of five ways:
 
@@ -74,6 +75,7 @@ So a sweep, and any session asked how the plugins are doing, also reads what hap
 
 Nobody judges their own work, so each job has its own agent, a file in this plugin's `agents/` that sets its brief, tools and skills.
 Which model and effort each runs on is `choose-model`'s to say; without that plugin each runs on the session's own, and the outside reviewer on the strongest model available at its highest effort.
+Start each by its scoped name (`maintain-plugin:reviewer`), since `manage-project` has a `reviewer` of its own.
 
 | Agent | Job | Never sees |
 |---|---|---|
@@ -135,7 +137,7 @@ A sweep runs monthly, or when asked: the open issues, what real use shows, every
 - **Take an issue only while the plan's remaining budget still covers every check, the review and the pull request**; one settled in full costs an estimated $6 to $10, and the rest wait for the next sweep.
 Over budget, take no new issue, but finish the checks and the re-run, and report why; the outside review has its own figure.
 - **Run the checks on the model and effort `choose-model` gives a review, never below the session's own**: in the coordinating session where that is what it runs on, else in one agent briefed as the sweep's own that returns findings for the editors.
-- **Brief the cold read** (`review-project`, Get a cold read), spawned by the coordinating session on the user's everyday model, since the skills must read clearly to the model that follows them, with `write-skills` and `write-markdown` as the standard, asking for duplicates, contradictions, dead pointers and description gaps.
+- **Brief the cold read** (`review-project`, Get a cold read), spawned by the coordinating session, with `write-skills` and `write-markdown` as the standard, asking for duplicates, contradictions, dead pointers and description gaps.
 - **Before the merge, re-run rather than read**: a fresh test runner runs every suite, and you run `claude plugin validate --strict`, open each run's result file and each artefact the report cites (a branch, a CI run, a transcript), and take on an agent's word only what it read (a docs page, a count).
 The merge note names what was re-run.
 - **Handle an automated review's findings, and write the report and records, as `references/report-and-records.md` says**.
@@ -147,7 +149,7 @@ On another owner's plugin, hold each check to that plugin's own conventions and 
 
 ## Review it from outside
 
-**End every sweep with one read-only review by a fresh `outside-reviewer`, on the strongest model available at its highest effort**, briefed as `references/outside-review.md` says, since a builder checked by its own model and effort finds what it already looked for.
+**End every sweep with one read-only review by a fresh `outside-reviewer`, on what `choose-model` gives an outside review, today the strongest model at its highest effort**, briefed as `references/outside-review.md` says, since a builder checked by its own model and effort finds what it already looked for.
 
 ## Undo a bad update
 

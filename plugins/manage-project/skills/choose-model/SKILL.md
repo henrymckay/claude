@@ -42,7 +42,7 @@ The cost is part of the estimate below, never a reason to judge on less in silen
 - **A cheaper model only for work that is simple and easily checked**, and never for a judgement.
 Where it fails its check twice, the work comes back to the session's model, recorded with that check under Decisions.
 - **The session cannot change its own model or raise its own effort.** Where the work in hand merits more than the session has, say so once, naming it ("set `/effort xhigh` before the plan"), and carry on; with nobody present, carry on and give the hardest judgement to a fresh agent on that model and level.
-- **A test of whether a skill fires, or of what plain Claude does, runs on the user's everyday model and effort**, never a stronger one, since a skill that fires for a stronger model can stay silent there.
+- **A test of whether a skill fires, or of what plain Claude does, runs on the user's everyday model and effort**, the ones their sessions start on (this session's, unless they name another), never a stronger one, since a skill that fires for a stronger model can stay silent there.
 
 Today's names, to check against Anthropic's own pages before relying on them (code.claude.com/docs/en/model-config, read 2026-12-30): `fable` is the most capable, "for your hardest and longest-running tasks", at twice the price of `opus`, the recommended start for complex work; `sonnet` suits lighter, well-scoped tasks and `haiku` simple ones.
 Efforts run `low`, `medium`, `high`, `xhigh`, `max`; `max` "is prone to overthinking", so keep it for the calls named above.
@@ -58,7 +58,7 @@ Efforts run `low`, `medium`, `high`, `xhigh`, `max`; `max` "is prone to overthin
 - **Write the brief as you would for a capable stranger**, since the agent sees none of the conversation: the goal, the limits (what it may not touch or spend), what was observed, with paths and the user's words verbatim, the skills the work calls for by name, and what to return.
 Never your theory of the answer: an agent handed a hypothesis tends to return it confirmed.
 Tell a general agent to do the work itself, or it hands the job on again.
-- **Run it in the foreground**, with `run_in_background: false` where the tool offers it, since the default is the background.
+- **Run it in the foreground**, with `run_in_background: false` where the tool offers it, since the default is the background; in the background only while a person is present and there is other work or relaying to do meanwhile.
 - **Never end a turn while it is running, above all in a headless run**: after the last turn `claude -p` waits ten idle minutes for background work, then drops the partial result (docs, headless).
 `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` waits indefinitely, and `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` keeps subagents in the foreground but removes background commands too: backstops, not substitutes.
 An interactive session cannot wait while fork mode is on, the default (`CLAUDE_CODE_FORK_SUBAGENT=0` turns it off): report, tick and build nothing on the work until its notification arrives.
@@ -97,11 +97,11 @@ Every request re-sends the whole conversation, at the cache-read price while the
 
 ## Record what a stage cost
 
-**Use what Claude Code has first**: `/usage` for the session's cost and its share of the plan's allowance, and Anthropic's `session-report` plugin, where installed, for tokens, cache use, subagents and the dearest prompts within a session.
+**Use what Claude Code has first**: `/usage`, which the user runs, for the session's cost and its share of the plan's allowance, and Anthropic's `session-report` plugin, where installed, for tokens, cache use, subagents and the dearest prompts within a session.
 **`scripts/costs.py` is for what neither gives: the rows of a project's `costs.csv`, one per stage and model**, added as each stage closes so the next estimate rests on evidence: the plan, each milestone, each judge and review, and last the main session.
 Total it with the script, never by hand, in the project's directory, whose newest session it reads: `uv run --script <base>/scripts/costs.py --agent <id> --stage M2 --no-header >> costs.csv`, the id coming from the Agent tool's result.
 
-- **`--agent session`** totals the main session's own messages, no `--agent` every stage at once, and leaving out `--no-header` prints a new ledger's header.
+- **`--agent session`** totals the main session's own messages, which is also a small job's one-line figure, no `--agent` every stage at once, and leaving out `--no-header` prints a new ledger's header.
 - **An agent the main session started gets its own row**, a judge included; one a subagent started counts in that subagent's, and a restarted one wherever its file lies, so an interrupted build still totals.
 A build done in the session has one `session` row for all its milestones, since the script cannot split it.
 - **The columns**, alphabetical as `store-data` keeps a stored table: `agents`, `cache_read`, `cache_write`, `dollars` (list price, from Know the prices), `effort`, `input`, `model`, `output`, `session`, `stage`, `started`, `wall_minutes`.

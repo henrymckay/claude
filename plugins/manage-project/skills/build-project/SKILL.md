@@ -30,7 +30,7 @@ Go from one milestone to the next without asking; stop only when:
 
 - **the work would change a requirement or decision, build something from Not yet, or override a skill where the approved plan records no override** — raise it with the change proposed (`plan-project`, Keep it current), since a workaround buries the decision where the plan can't record it;
 - **a question `make-decisions` escalates blocks this milestone or the next**, one about a costly requirement included;
-- **a gate check still fails after two fixes aimed at its cause** — report what was tried rather than trying a third;
+- **a gate check still fails after two fixes aimed at its cause** — report what was tried rather than trying a third, which is usually aimed at a cause not yet found;
 - **the next step would pass a cost limit the user set** (`choose-model`, Say what it will cost, and hold to the limit).
 
 **In autonomous mode the first two stops become records, and an outward action is left undone** (`plan-project`, Plan with no user present); a failing gate or a cost limit still stops the build.
@@ -43,7 +43,8 @@ Go from one milestone to the next without asking; stop only when:
 
 **Only the user's words or a signed decision change the path or drop a step of it**, never a proposed decision or anyone's view of the project's size: an unattended build that recorded "small, so build in the main session" ran no review and shipped two high defects.
 
-**Without a `PLAN.md`, invoke `plan-project` before any code**: it sizes the job, and one it finds small is made with no plan and none of this skill but Evaluate the running surface; anything larger comes back here once the plan is written.
+**Without a `PLAN.md`, invoke `plan-project` before any code**: it sizes the job, and anything larger than small comes back here once the plan is written.
+A job it finds small, in a project with a plan or without, is made with no plan and none of this skill but Evaluate the running surface.
 
 ## Pick the path
 
@@ -51,7 +52,7 @@ Go from one milestone to the next without asking; stop only when:
 An app that keeps what its one user enters on that user's machine passes whatever the data's class, since the steps the small path drops guard a boundary it never crosses.
 The test reads the plan, never the prompt; a milestone that adds any of these moves the rest of the build to the full path.
 
-- **Small path** — one session builds every milestone and makes every fix, and starts no agent but the judges and the security review's.
+- **Small path** — one session builds every milestone and makes every fix itself; only the judges and the security review are fresh agents.
 Each milestone gets failing tests first and the gate, the `evaluator` judging any page or screen; its fresh reader and its security review wait for Finish the build, where one fresh `reviewer` reads the whole.
 - **Full path** — every milestone goes through the whole gate before it is ticked.
 
@@ -164,4 +165,5 @@ Each line goes into `verification.csv` with the stage `acceptance`, and the repo
 
 **Open the report with the path taken and every step that did not run, and why**, a build with no review called unreviewed.
 Next comes what the user can open: the command that starts the surface and its address, the folder of the last round's screenshots, and the deployed address once the deploy is allowed; then the batch, escalations first (`plan-project`, Plan with no user present).
+What the user must read or decide stays within one screen (`review-project`, Report).
 **Report what the build cost** from `costs.csv`, per stage and per model, beside the estimate given before it started, and point at each record, naming anything `DEPENDENCIES.md` gained since the plan.

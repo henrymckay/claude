@@ -1,6 +1,7 @@
 # Plan work that is not code
 
-A claim, an application, an event or a comparison to act on takes this file and none of `SKILL.md`'s headings after Size the job first; it holds what the start-up list loads `choose-model`, `make-decisions`, `review-project` and `write-markdown` for.
+A claim, an application, an event or a comparison to act on takes this file and none of `SKILL.md`'s headings after Size the job first.
+Its steps are the short form of what `make-decisions` (steps 3 and 4), `choose-model` and `review-project` (step 6) say in full; open one where a step here leaves a question.
 The aim is the same as for code: work an expert in the subject would sign, proved right before anyone acts on it, and left so a later session can carry on.
 
 1. **Write a short plan in one file beside the work**, the notes already there if any: what done looks like and by when, in the user's words; the sources; the steps; and what was assumed, each with what changes if it is wrong.
