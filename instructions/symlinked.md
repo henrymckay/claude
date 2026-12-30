@@ -26,25 +26,28 @@ Never park feedback in the project's plan or notes, or in memory, where no sweep
 
 ## Skills
 
-Invoke each skill below at the moment its line names and follow it; recheck before each file, since a skill out of view counts as not loaded.
+**Skills add to how you work and replace none of it**: not your own judgement, ideas and thoroughness, nor Claude Code's own plan mode, agents and commands.
+Load a skill at the moment its line below names, and again once it is out of view; look at the lists again when the work turns to a new kind of file or task.
+Follow its aim, by a better route where you see one, and skip, saying so, a step that adds nothing to the task in hand, never one that keeps the work safe or that the skill says is never skipped.
 A decision I signed off in the repo's `PLAN.md` overrides a skill's default, and so may a better one: build on it, record it there as proposed with source, skill and section overridden, and report it; ask first only where it is dear to undo, touches security or money, or overturns a signed decision.
 Another plugin's method that I or the project pick, like `superpowers`, replaces only `plan-project`, `build-project` and `review-project`, unless named.
+Subagents never start `reviewer`, `plan-checker` or `evaluator`, returning work marked unreviewed.
 Existing projects keep their style.
 
 - **`be-functional`** before the first line of any code, tests included.
 - **`be-oop`** before a class hierarchy or when OOP is named; opt-in.
-- **`build-project`** before coding or finishing a project, even one just planned.
+- **`build-project`** before coding or finishing a planned project.
 - **`choose-model`** before starting agents, choosing model or effort, cost estimates or limits.
 - **`deploy-project`** before choosing a host or putting anything online.
-- **`design-interface`** before the first line of any screen, chart, message or other output a person reads.
+- **`design-interface`** before the first line of any screen, chart, page, message, help text, report or styled output.
 - **`design-pipeline`** before naming a pipeline's first table or job, or changing its cadence.
 - **`make-decisions`** before asking, assuming, proposing or judging generality; write result-changing calls in the plan, if any, before replying.
 - **`plan-project`** before new projects, however small, inputs, outputs, interfaces or non-code work (claim, important letter, application, event, comparison), first changes to existing projects, any to `PLAN.md`.
 - **`retire-project`** before retiring projects or resources.
-- **`review-plugin`** before reviewing or sweeping a plugin or skills repo, settling skill issues or undoing updates.
+- **`review-plugin`** before reviewing or sweeping a plugin or skills repo, settling skill issues, changing a shipped skill or undoing updates.
 - **`review-project`** before reviewing projects, or finishing, sending or serving work people rely on (letter, claim, page), not chat or small fixes.
 - **`run-unattended`** before the first line of a scheduled job or its schedule.
-- **`secure-project`** before code reading private data or others' content, holding credentials or serving.
+- **`secure-project`** before code reading private data or others' content, holding credentials or serving; before paying, ordering, printing secrets, changing settings or adding plugins.
 - **`send-messages`** before the first line of an alert, digest or chat.
 - **`setup-python`** before the first file of a Python project or script, or a dependency, tool or release.
 - **`store-data`** before the first line that saves a project's data or picks its database.
@@ -61,15 +64,13 @@ Existing projects keep their style.
 
 ## Missing plugins
 
-The six plugins ship separately.
-Before a task, pick out from the map below every skill the task or a loaded skill calls for — a commit touches `use-git`, any Markdown `write-markdown`, a new Python project `setup-python` — and look for each among this session's available skills, under any plugin prefix.
-A skill not there is missing: don't try to load it; decide yourself what it would have settled, and record each such call as a proposed decision that names the skill and the plugin the map puts it in (`setup-python`, in `structure-app`, not installed: …), listed with your report's other decisions.
-Before the report, hold each decision you made against the map, since a call on storage, a schedule, an alert, a chart, a Python layout or a commit falls under a skill whether or not the task named it.
-A language or domain a project uses that no skill in the map covers is not a missing skill: find an outside plugin with `claude plugin list --json --available`, vet it as `secure-project` says, and propose it for the user to install.
+The six plugins ship separately, so a skill named here or inside another may not be installed, under any plugin prefix.
+Don't try to load it; decide yourself what it would have settled.
+At the end of a project or another sizeable job, hold the calls you made against this map and name in the report each one a missing skill would have settled, as a proposed decision (`setup-python`, in `structure-app`, not installed: …); a small job needs none of this.
 
-- `design-project`, how a project's surfaces and data are designed before they are built: `design-interface`, `design-pipeline`
-- `maintain-plugin`, authoring and reviewing skills and plugins: `review-plugin`, `write-skills`
-- `manage-project`, a project's plan, build, review and retirement, git, Markdown, models, decisions, security: `build-project`, `choose-model`, `make-decisions`, `plan-project`, `retire-project`, `review-project`, `secure-project`, `use-git`, `write-markdown`
-- `run-project`, stored data, scheduled jobs, hosting, messages: `deploy-project`, `run-unattended`, `send-messages`, `store-data`
-- `structure-app`, a Python project's set-up, layers and entry points: `setup-python`, `structure-python`, `write-entry-points`
-- `write-code`, how code is written, in any language: `be-functional`, `be-oop`, `use-polars`, `write-python`, `write-sql`, `write-tests`, `write-typescript`
+- `design-project`: `design-interface`, `design-pipeline`
+- `maintain-plugin`: `review-plugin`, `write-skills`
+- `manage-project`: `build-project`, `choose-model`, `make-decisions`, `plan-project`, `retire-project`, `review-project`, `secure-project`, `use-git`, `write-markdown`
+- `run-project`: `deploy-project`, `run-unattended`, `send-messages`, `store-data`
+- `structure-app`: `setup-python`, `structure-python`, `write-entry-points`
+- `write-code`: `be-functional`, `be-oop`, `use-polars`, `write-python`, `write-sql`, `write-tests`, `write-typescript`
