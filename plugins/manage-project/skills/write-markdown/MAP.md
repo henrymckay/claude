@@ -1,11 +1,11 @@
 # Map of write-markdown
 
-Sets how Markdown is written for people and for models; loads before the first line of any Markdown. Limit: 1,600 words.
+Sets how Markdown is written for people and for models; loads before the first line of any Markdown. Limit: 1,700 words.
 
 | Section | Adds | Holds | Does not hold, and where that goes | Limit | Tests |
 |---|---|---|---|---|---|
-| Description | Loads before any Markdown is written | Triggers | Rules: the body | 80 | `trigger-write-markdown` |
-| Write Markdown | Settles who the reader is before writing; matches an existing project's style when adding to it | The two readers, common mistakes | The style rule: `plan-project`, Pick up an existing project | 150 | untested |
+| Description | Loads before any Markdown is written | Triggers | — | 80 | `trigger-write-markdown` |
+| Write Markdown | Settles who the reader is before writing; matches an existing project's style when adding to it | The two readers, common mistakes | Style rule: `plan-project` | 155 | untested |
 | Universal principles | Nothing shown: a heading with no text | Only what serves both readers, in the four sections below | One reader only: For humans, For LLMs | 0 | untested |
 | Words | Uses British spelling, and matches neighbouring sections' length; meant to correct a dead command in the file, which it only reported before | Truth of what is kept and how much to check, wording, density, instructions | A plan's wording: `plan-project`'s `references/skeleton.md`, Write it for Claude | 300 | `shorten-without-losing-an-exception` |
 | Structure | Writes short sentence-case headings; prefers lists to tables | Headings, lists, tables | A skill's sections: `write-skills`, Structure the body | 175 | untested |

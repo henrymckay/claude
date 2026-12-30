@@ -1,10 +1,10 @@
 # Map of secure-project
 
-Decides where data and credentials may go; loads before code that reads private data or others' content, holds a credential or serves something. Limit: 3,350 words, down from 4,021; what a slip cannot take back comes first.
+Decides where data and credentials may go; loads before code that reads private data or others' content, holds a credential or serves something. Limit: 3,350 words; what a slip cannot take back comes first.
 
 | Section | Adds | Holds | Does not hold, and where that goes | Limit | Tests |
 |---|---|---|---|---|---|
-| Description | Loads before the first risky line of code | Triggers | Rules: the body | 95 | `trigger-secure-project` |
+| Description | Loads before the first risky line of code | Triggers | — | 95 | `trigger-secure-project` |
 | Secure the project | Keeps an existing project's security policy where it is stricter, and never loosens this one | Neighbouring skills, common mistakes | The style rule, which safety is not part of: `plan-project`, Pick up an existing project | 270 | untested |
 | Hold these in every session | Has a person confirm each step that cannot be taken back or reaches outside the project, and treats a refusal as final | Steps a person always confirms; what the report names instead; what a refusal ends | The controls that enforce some of them: Use Claude Code's own controls | 230 | untested |
 | Classify the data | Labels every input and output, treating unlabelled ones as private | The four classes; who may loosen one | Where a class may go: the next section | 205 | untested |
@@ -19,14 +19,11 @@ Decides where data and credentials may go; loads before code that reads private 
 | `references/vet-a-plugin.md` | Checks who publishes a plugin, what it runs and where it sends data | The five checks | When one is refused: Vet a plugin | 290 | untested |
 | `references/controls.md` | Knows what each mode, rule and sandbox setting stops and what it does not | Modes, rules, the sandbox and what it hides by default, managed settings, the template and its gaps | Steps a person always confirms: Hold these in every session | 760 | untested |
 
-## To settle when this skill is next edited
+## The owner's to settle
 
-- Force-push and history rewrite, allowed on sign-off but denied by the template (SP50, SP137, SP166, SP169): the owner's to settle.
-- Private data in a private repository (SP24, SP31): the owner's to settle.
-- Where the settings template goes (SP128, BP220): the owner's to settle.
-- Security review on the small path (SP148, BP39): the owner's to settle.
-- Confining sessions that read untrusted text (SP75): the owner's to settle.
-- Unattended security questions and unsigned decisions (PP160, PP161): the owner's to settle.
-- Outside plugins: Vet a plugin owns the vetting; `plan-project` step 3 owns the rest, since plans name them.
-- Confirming a rewrite (SP137): `use-git`, Push; it is loaded at that moment.
-- Confirming a deletion (SP138): `retire-project`, Ask before each step, for the same reason.
+- Force-push and history rewrite, allowed on sign-off but denied by the template (SP50, SP137, SP166, SP169).
+- Private data in a private repository (SP24, SP31).
+- Where the settings template goes (SP128, BP220).
+- Security review on the small path (SP148, BP39).
+- Confining sessions that read untrusted text (SP75).
+- Unattended security questions and unsigned decisions (PP160, PP161).

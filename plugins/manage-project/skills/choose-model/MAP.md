@@ -6,8 +6,8 @@ No other skill and no agent file sets a model or an effort (PLAN D162): a line t
 
 | Section | Adds | Holds | Does not hold, and where that goes | Limit | Tests |
 |---|---|---|---|---|---|
-| Description | Loads before an agent starts, a model is picked, or cost comes up | Triggers | Rules: the body | 85, and 500 characters | `trigger-choose-model` |
-| Choose the model | Treats every named model and price as a dated default; keeps a project's pinned settings | What this skill alone decides, common mistakes, what stays fixed | The style rule for existing projects: `plan-project`, Pick up an existing project | 200 | untested |
+| Description | Loads before an agent starts, a model is picked, or cost comes up | Triggers | — | 85, and 500 characters | `trigger-choose-model` |
+| Choose the model | Treats every named model and price as a dated default; keeps a project's pinned settings | What this skill alone decides, common mistakes, what stays fixed | Style rule: `plan-project` | 200 | untested |
 | Do the work in the session | Keeps work in the session unless one of four conditions holds | The four conditions, what stays in one session, the evidence | Which piece of work it is: `build-project`, `plan-project`, `review-project`, `review-plugin` | 230 | untested |
 | Pick the model and effort | Starts a judgement at `xhigh` or above on the session's model or a stronger one; the most capable model waits for a call dear to undo and, unattended, for the user's yes | The floor, a judgement's own, when cheaper will do, the session's own effort, tests on the everyday model, today's names | How each setting behaves: Set them from inside Claude | 430 | untested |
 | Hand work over | Briefs an agent with the goal, limits and observations, never a theory, and checks what returns | Which built-in fits, the brief, foreground, not ending a turn, who starts agents, checking the result | What an agent's role is: `agents/<name>.md`. Who fixes what a review finds: `build-project`, Gate it; `review-project`, Fix | 450 | untested |

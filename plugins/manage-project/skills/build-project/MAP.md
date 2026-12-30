@@ -5,7 +5,7 @@ Builds a planned project; loads before its first code, before a page it made is 
 | Section | Adds | Holds | Does not hold, and where that goes | Limit | Tests |
 |---|---|---|---|---|---|
 | Description | Loads before code | Triggers | — | 105 | `trigger-build-project`, `trigger-build-project-after-plan`, `trigger-build-project-midtask` |
-| Build the project | Follows an existing project's own roadmap and style | Neighbours, when another method leads | The style rule: `plan-project`, Pick up an existing project | 250 | untested |
+| Build the project | Follows an existing project's own roadmap and style | Neighbours, when another method leads | Style rule: `plan-project` | 250 | untested |
 | Work without waiting | Goes on without asking, looks again for a cause after two failed fixes, says first that it stopped, shows the first slice early, holds the user's corrections | When to stop; what a stopped build leaves; the four things never skipped; what may change the path; a job with no plan | Escalations: `make-decisions`, Escalate only these. Outward actions: `plan-project`, Plan with no user present. The limit: `choose-model`, Say what it will cost, and hold to the limit | 460 | untested |
 | Pick the path | Defers the fresh reader and security review to the end for small plans only | The test; what each path runs | Who builds, and on which model: `choose-model` | 200 | `review-before-calling-it-done` |
 | Run it with nobody present | Stops if safeguards are missing | Session's checks | Set-up, and what such a run is never given: `unattended.md` | 190 | untested |
@@ -17,20 +17,10 @@ Builds a planned project; loads before its first code, before a page it made is 
 | Close it | Backs claims with commands, or "not run" | Milestone report; evidence for every claim | Plan edits: `plan-project`, Keep it current | 245 | untested |
 | Keep the records | Leaves three records, each answering one question, and no fifth file; a job with no plan reports the same facts in a line | What each is for, when it is written, what work with no plan leaves | Format: `records.md`. Costs: `choose-model`, Record what a stage cost. Work that is not code: `plan-project`'s `references/light-path.md` | 300 | untested |
 | Finish the build | Gets a fresh review, with the whole security review run on a small build too; reports cost beside the estimate | Final steps; the order the report opens in | Reviewing: `review-project`. What the security review runs: `secure-project`, Review it | 310 | `review-before-calling-it-done` |
-| `evaluate.md`: Evaluate the running surface | Nothing shown | Scope | — | 80 | untested |
-| Brief the evaluator | Judge never sees builder's account | Brief | Starting an agent: `choose-model`, Hand work over. What it returns and may not do: `agents/evaluator.md` | 190 | `have-someone-else-judge-the-page` |
-| Screenshot a screen | Shoots two widths, two schemes | Script | Criteria: `design-interface` | 350 | untested |
-| Measure what a screenshot cannot | Times controls, checks focus | Measurements | — | 130 | untested |
-| Run a headless browser without touching the system | Installs nothing system-wide | Set-up | — | 120 | untested |
-| Judge a command or an API | Judges by running it | Evidence per surface | — | 160 | untested |
-| Report the rounds | Ticks a milestone whose page still fails only where no requirement breaks | Reports, each round's cost, what happens after the last round | How many rounds: `SKILL.md`, Evaluate the running surface | 90 | untested |
-| `gate.md`: Run the done-when check where real input is out of reach | Builds on past a blocker outside the code, the milestone left unticked | A stand-in for unreachable input; a check only the deployed surface can run | — | 120 | untested |
-| Check a derived figure | Holds a figure against an outside source; corrects a fault from memory where none loads; writes which in the plan | What counts as a source, when memory will do, who compares, who works a case from the rule, what fails, what is written with the tick | Expected values in tests: `write-tests`. The line's form in a plan: `plan-project`, `references/skeleton.md` | 260 | `figure-checked-against-something-else` |
-| `records.md`: Keep the records | Nothing shown | Scope | `costs.csv`: `choose-model`, Record what a stage cost | 40 | untested |
-| Write `DEPENDENCIES.md` | Records what to rotate, pay for and remove | Template, what earns an entry | Teardown: `retire-project` | 430 | untested |
-| Append to `verification.csv` | Keeps every check's result | Columns | — | 130 | untested |
-| Add the records to an older project | Rebuilds only what can be rebuilt honestly | Each record's way in | When: `review-project`, Check documentation and safety | 140 | untested |
-| `unattended.md`: Run a build with nobody present | Isolates the run | Set-up, refusals | Controls: `secure-project`, Use Claude Code's own controls | 1,700 | untested |
+| `references/evaluate.md` | Has a judge that never sees the builder's account use the surface at two widths and in two schemes, with nothing installed system-wide | The brief, the screenshot script, measurements, a command or an API judged by running it, the rounds' costs and what happens after the last | How many rounds: `SKILL.md`. Criteria: `design-interface`. Starting an agent: `choose-model`, Hand work over. What it returns: `agents/evaluator.md` | 1,050 | `have-someone-else-judge-the-page` |
+| `references/gate.md` | Builds on past a blocker outside the code, the milestone left unticked; holds a figure against an outside source, or corrects it from memory where none loads | A stand-in for unreachable input, a check only the deployed surface can run, what counts as a source, who compares, what is written with the tick | Expected values in tests: `write-tests`. The line's form in a plan: `plan-project`'s `references/skeleton.md` | 420 | `figure-checked-against-something-else` |
+| `references/records.md` | Records what to rotate, pay for and remove, keeps every check's result, rebuilds only what can be rebuilt honestly | The template and what earns an entry, the CSV's columns, an older project's records | `costs.csv`: `choose-model`, Record what a stage cost. Teardown: `retire-project` | 740 | untested |
+| `references/unattended.md` | Isolates a run nobody watches | Set-up, refusals | Controls: `secure-project`, Use Claude Code's own controls | 1,750 | untested |
 
 ## To settle when this skill is next edited
 
