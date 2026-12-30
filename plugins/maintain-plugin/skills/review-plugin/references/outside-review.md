@@ -1,7 +1,7 @@
 # Review it from outside
 
 The brief for the outside review, run by a new `skill-reviewer` agent once the edits are finished and before the merge.
-Give it the diff, the plan and the questions below, asking for no tidy-ups, and none of any agent's reasoning or report.
+Give it the diff, the plan, the last outside review's proposals, the recent builds' tables of skills invoked and the questions below, asking for no tidy-ups, and none of this sweep's reasoning or reports.
 Twelve sweeps passed their own checks while such a review found unproven claims graded proven, a boundary tested less than its second layer and a plan too long to act on.
 
 ## Two parts

@@ -6,8 +6,8 @@ description: >-
   map and size, old compared with new so no rule is lost, a description that
   fires on an observable moment, the aim and reason before any steps, dated
   defaults, references. Load it before the first edit to a SKILL.md, its
-  references, a description or an agent file — even if the user just says
-  "make a skill" or "fix this description".
+  references or description, or an agent file — even if the user just says
+  "make a skill" or "fix this skill's description".
 ---
 
 # Write skills
@@ -79,7 +79,7 @@ A skill patched one line per incident grows until the rule that matters is hard 
 3. **Edit the section as a whole**, merging the rule with what is there, never adding a line at the end, which is how a section comes to say one thing twice.
 4. **Simplify what you wrote, every time**: run `/simplify` on the changed files, told that they are instructions to a model and that no rule, exception, number or reason may go; for an edit of a few lines, or where it cannot run, reread the whole section as a stranger would.
    Take out what says nothing (general advice waits for step 5), says it twice or strays from the section's job, and join what belongs together, since an edit leaves text around it that nobody reread.
-5. **Compare old with new, rule by rule**, against the old file (`git show HEAD:<path>`) and not from memory: mark each rule kept, moved, merged, reworded or dropped, and put back any exception that went missing.
+5. **Compare old with new, rule by rule**, against the old file (`git show HEAD:<path>`, or a copy made before the first edit where git holds none) and not from memory: mark each rule kept, moved, merged, reworded or dropped, and put back any exception that went missing.
    A text short enough to read at once, such as a start-up line, is compared whole.
    - **Drop a rule only when it is a duplicate, is out of date, or a test shows it does harm**; "no test covers it", "Claude would do it anyway" and a tie in a short test are not reasons, since a short test runs without the long task, the pressure or the rare case the rule was written for.
    A rule stating what Claude could not know unaided — the owner's choice, a measured fact, a trap met in real work — stays until it is out of date, and one you doubt that no case reaches stays too.

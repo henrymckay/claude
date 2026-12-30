@@ -5,7 +5,7 @@ The fixed forms a skill takes in a library that has adopted these conventions: i
 
 ## Name it
 
-A skill's name is verb-first (`SKILL.md`, Name it), with one of these prefixes:
+A skill's name is verb-first (`SKILL.md`, Name it), with one of these prefixes where it fits, else the plain verb for the job (`secure-project`, `send-messages`):
 
 - **`be-`** — a style to adopt (`be-functional`).
 - **`build-`** — carry a plan out (`build-project`).

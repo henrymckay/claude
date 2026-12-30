@@ -22,7 +22,7 @@ The message carries `Fixes #<n>` where the fix is proven and settles the whole i
 
 ## The records
 
-A plugin repo keeps `review-project`'s records too (The records are true), each created where missing:
+A plugin repo keeps `review-project`'s records too (The records are true), each created where missing in the user's own repository, and in another's only if asked:
 
 - **`DEPENDENCIES.md`** lists the Claude Code version the hooks were last proved on, the validators and eval tool, each hook's interpreter and the oldest version it supports, any scheduled sweep (by name, never its id in a public repo) and the tracker.
 - **`costs.csv`** holds a row per sweep, trial build and outside review, per model, totalled with `choose-model`'s script from the transcripts.

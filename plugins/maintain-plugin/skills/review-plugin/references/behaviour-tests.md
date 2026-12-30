@@ -1,7 +1,7 @@
 # Write and run the tests
 
 How a case for `claude plugin eval` is chosen, graded and run, whether it checks what a skill makes Claude do or only that the skill fires.
-Use the tool as it is, never a runner of your own: `claude plugin eval init` drafts a suite, `claude plugin eval init --bare <name>` a blank case, and code.claude.com/docs/en/plugin-evals lists every field.
+Use the tool as it is, never a runner of your own, except for a personal skill that is in no plugin, tried in fresh sessions in a scratch repository: `claude plugin eval init` drafts a suite, `claude plugin eval init --bare <name>` a blank case, and code.claude.com/docs/en/plugin-evals lists every field.
 Choosing checks in general — the failures that matter most, the cheapest check that catches each, each shown to fail on a bad version, the set and its cost shown before a costly run — is `plan-project`'s `references/write-the-plan.md`, Choose the checks; this file holds what is particular to testing a skill.
 
 ## Choose the case
@@ -58,7 +58,7 @@ claude plugin eval . --case <name> --runs 3 --model <model> --judge-model sonnet
 Every plugin folder a change touched runs its whole suite, and each case passes:
 
 ```bash
-claude plugin eval . --ablation none --no-publish --trust-plugin
+claude plugin eval . --model <everyday model> --ablation none --no-publish --trust-plugin
 ```
 
 - **Add `--scaffold` where a case names a `scaffold_script`**, which otherwise runs in an empty folder, and `--allow-tools Write` where a case writes a file.

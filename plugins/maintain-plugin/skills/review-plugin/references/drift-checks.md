@@ -29,10 +29,10 @@ Two claiming one prompt need a sharper boundary; none claiming it needs a wider 
 
 ## Check the instruction files
 
-- **The always-on skill list matches the skills both ways**, and each entry agrees with that skill's description: the list is each plugin's `hooks/context.md`, printed into every session and subagent, and the owner's instruction file where the skills are symlinked; where both exist they carry the same line for a skill.
+- **The always-on skill list matches the skills both ways**, and each entry agrees with that skill's description: where the plugins print one, the list is each plugin's `hooks/context.md`, printed into every session and subagent, and the owner's instruction file where the skills are symlinked; where both exist they carry the same line for a skill.
 - **Judge the README, each instruction file, `PLAN.md` and each context file whole against `write-markdown`**, for length and organisation as well as truth, never only the lines a fix touched.
 One patched sweep after sweep reads as drip-fed even when every line is true; rewrite it whole from today's repo.
-- **Hold each always-on file to a word budget**, the plan's or one the sweep sets and records there, kept as `write-markdown` says; one over it is a finding, and so is a default Claude follows anyway.
+- **Hold each always-on file to a word budget**, the plan's or one the sweep sets and records there, kept as `write-markdown` says; one over it is a finding, and so is a default Claude follows anyway, which costs every session here and stays in a skill (`write-skills`, Change a skill).
 - **The README is true**: it lists every skill as its skill describes itself, and its setup, configuration and feedback sections hold against the repo and the plan; a section describing something a `PLAN.md` decision, proposed or signed off, removes is a finding even while the thing still exists.
 - **A routine's prompt the repo holds is true** against the repo, the plan and this skill, since one kept only in the scheduled task went stale unseen.
 - **`PLAN.md`'s Decisions agree with the skills both ways**; a decision a skill contradicts, or a skill default the plan overrides without saying so, is a finding.

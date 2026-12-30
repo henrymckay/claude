@@ -3,10 +3,10 @@ name: review-plugin
 description: >-
   How a Claude Code plugin, marketplace or skills repo is improved from issues
   and real use and reviewed for drift — a failing test first, separate agents
-  to test, edit and judge, each fix's test kept, when to merge, park or undo,
-  the sweep, the outside review. Load it before a review, audit or sweep of
-  one, a change to a skill it ships, asked for or from an issue, or undoing an
-  update — even if the user says "check the skills for drift". Not for vetting
+  to test, edit and judge, when to merge, park or undo, the sweep. Load it
+  before a review, audit or sweep of one, judging how its skills do in use, a
+  change to a skill it ships, asked for or from an issue, or undoing an update
+  — even if the user says "check the skills for drift". Not for vetting
   a plugin to install: secure-project's.
 ---
 
@@ -27,7 +27,7 @@ Asked for a review, an audit or a sweep, or to get a plugin ready for others, ru
 ## Settle an issue
 
 Open reports record what a real run got wrong; the checks below find only what reading can.
-List them with `gh issue list -R <owner>/<repo> --label skill-feedback`, in the repository the user's `CLAUDE.md` names for skill feedback and the `repository` of the plugin's `.claude-plugin/plugin.json`.
+List them with `gh issue list -R <owner>/<repo> --label skill-feedback --limit 500`, in the repository the user's `CLAUDE.md` names for skill feedback and the `repository` of the plugin's `.claude-plugin/plugin.json`.
 Read `~/.claude/skill-feedback.md` too, where the machine keeps one, and delete each entry once settled.
 Take first what cost the user most: a wrong result, lost work or a rescue, then wasted money, then untidiness.
 A change the user asks for directly is settled the same way, their request standing in for the issue.
@@ -118,7 +118,7 @@ An unproven fix merges only where no case can run at all, two reviewers agree, o
 A changed description or start-up line first has question 8 of `references/outside-review.md` run, except one description reworded alone.
 **Every change a plugin ships moves its `version`** in the same pull request, in `plugin.json` and any marketplace entry that states one, since an installed copy updates only when that string changes (code.claude.com/docs/en/plugins/loading, read 2026-12-30); `claude plugin tag --dry-run` shows whether the two agree, and cutting the release tag is the owner's.
 The plan says who merges; without one, the user does, told each step the merge leaves them (Land it as one pull request).
-Unattended, this plugin opens pull requests and never merges them, whatever the plan says, until the owner records in `PLAN.md` that it passed its exam.
+Unattended, this plugin opens pull requests and never merges them, whatever the plan says, until the owner records in this marketplace's own `PLAN.md` that it may.
 - **Send back** what the review refuses, with its findings: redo the edit, tests and rule comparison.
 On a second refusal, settle what nobody disputes and park the rest, or a sound rule is lost to its draft's extras; a third parks it all.
 - **Park, and carry on with the rest**: whatever would change a skill's purpose or a `PLAN.md` decision, settle policy, touch a security or money rule, or add a skill, hook or script the plan omits.
@@ -132,7 +132,7 @@ Leave the issue open with a recommended answer, never decided unattended; a smal
 A sweep runs monthly, or when asked: the open issues, what real use shows, every check under Check for drift and `review-project`'s own, the outside review, then the pull request.
 **Run every check in every sweep, whatever the brief names**: one briefed as "settle these issues" that stops there leaves the drift no issue reported, such as a README still describing a removed folder.
 
-- **Take an issue only while the plan's remaining budget still covers every check, the review and the pull request**; one settled in full costs an estimated $6 to $10, and the rest wait for the next sweep.
+- **Take an issue only while the plan's remaining budget still covers every check, the review and the pull request**; one settled in full costs an estimated 6 to 10 dollars, and the rest wait for the next sweep.
 Over budget, take no new issue, but finish the checks and the re-run, and report why; the outside review has its own figure.
 - **Run the checks on the model and effort `choose-model` gives a review, never below the session's own**: in the coordinating session where that is what it runs on, else in one agent briefed as the sweep's own that returns findings for the editors.
 - **Brief the cold read** (`review-project`, Get a cold read), spawned by the coordinating session, with `write-skills` and `write-markdown` as the standard, asking for duplicates, contradictions, dead pointers and description gaps.

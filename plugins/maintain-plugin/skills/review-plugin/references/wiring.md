@@ -18,4 +18,4 @@ Confirm each count in both transcripts' hook records: every plugin's list and th
 - **`.gitignore` covers what should never be committed**: editor folders, caches, OS files, folders synced in by other tools.
 - **No sync-conflict copies** (`name 2.ext` from iCloud and the like) sit in the tree.
 - **Each trigger suite passes** in the run before the merge, from every plugin folder the sweep touched (`references/behaviour-tests.md`, Run the trigger suites).
-- **The feedback wiring works**: the `skill-feedback` label exists on the plugin's repository and `gh issue list` runs authenticated (`gh api` where GraphQL is blocked).
+- **The feedback wiring works**, where the plugin collects issues by label: the `skill-feedback` label exists on the plugin's repository and `gh issue list` runs authenticated (`gh api` where GraphQL is blocked).
