@@ -29,7 +29,7 @@ Before any work, on a new project or an old one, code or not:
      No plan: find the cause before changing anything, make the change, and prove it: run for real, held against what was asked, nothing that worked broken, a figure it works out checked against an outside source, and a bug fixed where there is a suite leaving a test that failed before.
      One line of the reply gives its cost and anything it now depends on; a project that keeps records gets the dependency and the check there too, in the same commit.
    - **Middle** — it reaches a few places, or is a tiny new tool, option or output, but stores, serves, schedules and deploys nothing and holds no credential or private data.
-     A few lines before it starts, in the reply or the project's own notes, say what is wanted, what could break and the check; then it is proved and reported as a small job is.
+     A few lines before it starts, in the reply or the project's own notes, say what is wanted, what could break and the check; then it is proved and reported as a small job is, with one fresh `reviewer` where somebody will use the result (`review-project`, Get a cold read).
    - **Sizeable** — anything more, such as a stored format, an interface others rely on, a deploy, or a new project that stores, serves, schedules or holds data: a `PLAN.md` before its first line of code, since nothing else says what it is for or how it is undone.
      A script run once and kept nowhere is not a project.
    - **Sizeable and not code** — a claim, an application, an event, a letter that matters, a comparison to act on — takes `references/light-path.md` and no heading below: read it before the first step.

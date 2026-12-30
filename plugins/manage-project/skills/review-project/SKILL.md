@@ -29,12 +29,12 @@ Nothing is called done without proof, whatever its size, and a proof is somethin
 - **It agrees with an independent source on each fact that matters** — a figure, a date, a rule, a name (`build-project`'s `references/gate.md`, Check a derived figure).
 - **It stands up to a fresh reader**, where somebody will rely on it (Get a cold read).
 
-A small or middle job (`plan-project`, Size the job first) takes the first three in minutes, and the fourth where it works out a figure.
+A small job (`plan-project`, Size the job first) takes the first three in minutes, and the fourth where it works out a figure; a middle one takes the fifth too, where somebody will use it.
 The reply says which proofs ran and what each showed, and names what was not checked and why, since silence reads as a pass.
 
 ## Get a cold read
 
-**Before work somebody will rely on (a project, full-path milestone, letter, claim or page) is sent, served or called finished, and so before the reply that hands it over, have a new `manage-project:reviewer` agent read it**, on what `choose-model` gives a judgement, code or not, whoever asked for it; a chat answer, or a small or middle job, needs none. Fresh readers found 17 bugs in one build whose tests passed.
+**Before work somebody will rely on (a project, full-path milestone, letter, claim or page) is sent, served or called finished, and so before the reply that hands it over, have a new `manage-project:reviewer` agent read it**, on what `choose-model` gives a judgement, code or not, whoever asked for it; a chat answer or a small job needs none, and a middle one gets one short look. Fresh readers found 17 bugs in one build whose tests passed.
 
 - **Give it the finished work, the plan or the request in the user's words, and the sources**, never your conclusions, which it would tend to confirm.
 - **Scale it to the work**: minutes for a one-page letter, the checks below for a project.
