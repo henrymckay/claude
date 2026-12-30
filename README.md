@@ -11,7 +11,7 @@ When a skill steers Claude wrong, the gap is filed and a sweep fixes it.
 Each plugin installs on its own and names any skill it needs from a plugin you left out.
 
 - **`manage-project`** — a project's life, code or not, from a loose conversation to checked work.
-  - [`plan-project`](plugins/manage-project/skills/plan-project) sizes a job and drafts one `PLAN.md`, with one batch of questions and a fresh agent's challenge.
+  - [`plan-project`](plugins/manage-project/skills/plan-project) sizes a job and distils one `PLAN.md`, with one batch of questions and a fresh agent's challenge.
   - [`build-project`](plugins/manage-project/skills/build-project) builds it milestone by milestone behind a gate that runs the product.
   - [`review-project`](plugins/manage-project/skills/review-project) has an agent that did not make the work check it, then fixes what it finds.
   - [`retire-project`](plugins/manage-project/skills/retire-project) tears a project down from its records, confirming each removal.
@@ -20,6 +20,7 @@ Each plugin installs on its own and names any skill it needs from a plugin you l
   - [`secure-project`](plugins/manage-project/skills/secure-project) keeps private data and credentials where their class allows, and says how to set Claude Code's own permission controls and sandbox.
   - [`use-git`](plugins/manage-project/skills/use-git) sets branching and [Conventional Commits](https://www.conventionalcommits.org).
   - [`write-markdown`](plugins/manage-project/skills/write-markdown) writes Markdown for humans and for models.
+  - Four agents work apart from the session: `plan-checker` challenges a plan, `builder` builds one milestone, `evaluator` uses a page as its reader would and `reviewer` reads finished work.
 - **`design-project`** — what a project shows and holds, settled before it is built.
   - [`design-interface`](plugins/design-project/skills/design-interface) sets one house look and a bar for every surface: screen, alert, command line, API, README.
   - [`design-pipeline`](plugins/design-project/skills/design-pipeline) shapes each table's grain, loads and freshness, daily or intraday.
@@ -43,6 +44,7 @@ Each plugin installs on its own and names any skill it needs from a plugin you l
 - **`maintain-plugin`** — keeping plugins like these healthy, yours or anyone's.
   - [`write-skills`](plugins/maintain-plugin/skills/write-skills) decides whether a need wants a skill and how one is written.
   - [`review-plugin`](plugins/maintain-plugin/skills/review-plugin) works through skill feedback and checks a plugin for drift.
+  - Three agents keep whoever edits a skill from judging it: `skill-tester`, `skill-editor` and `skill-reviewer`.
 
 ## 🛠️ Install
 
@@ -72,14 +74,15 @@ With symlinks, merge the `Stop` entry of `maintain-plugin`'s [`hooks.json`](plug
 
 - **Feedback** — `/plugin configure maintain-plugin@henrymckay` sets `feedback` to `issues` (the default), `file` or `off`.
   Use `file` on a machine whose work must not reach a public tracker.
+  `off` drops the rule, but not the check a small model makes after each reply.
 - **`CLAUDE.md`** — only your own rules with the plugins installed, since each plugin prints its skill list into sessions and working subagents, like the owner's [`installed.md`](instructions/installed.md); with symlinks, [`symlinked.md`](instructions/symlinked.md) adds the skill list, plugin map and feedback rule.
 
 ## 🧩 Companions
 
 From Anthropic's [official marketplace](https://github.com/anthropics/claude-plugins-official); each skill using one works without it.
 
-- **`skill-creator`** tests a skill with and without it and tunes its description, for `write-skills`.
-- **`plugin-dev`** checks hooks, manifests, agents and commands, for `review-plugin`.
+- **`skill-creator`** drafts and tests a skill and tunes its description, for `write-skills`.
+- **`plugin-dev`** checks hooks, manifests, agents and skills, for both `maintain-plugin` skills.
 - **`commit-commands`** runs the commit and pull request flows `use-git` sets conventions for.
 - **`pyright-lsp`**, **`typescript-lsp`** and **`claude-security`** for type errors and security.
 
