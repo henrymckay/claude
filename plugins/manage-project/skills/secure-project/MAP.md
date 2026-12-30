@@ -24,6 +24,5 @@ Decides where data and credentials may go; loads before code that reads private 
 - Force-push and history rewrite, allowed on sign-off but denied by the template (SP50, SP137, SP166, SP169).
 - Private data in a private repository (SP24, SP31).
 - Where the settings template goes (SP128, BP220).
-- Security review on the small path (SP148, BP39).
 - Confining sessions that read untrusted text (SP75).
 - Unattended security questions and unsigned decisions (PP160, PP161).

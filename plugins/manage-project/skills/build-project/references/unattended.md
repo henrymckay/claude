@@ -25,7 +25,7 @@ The session's git proxy refuses tags and branch deletions but does not limit whi
 
 **Give it nothing it could spend, leak or damage**, since an instruction slipped into something it reads acts with whatever it holds; a run that needs any of these stays attended:
 
-- **Private or personal data** (`secure-project`, Classify the data).
+- **Private or personal data** (`secure-project`, Classify the data), except what the owner agreed to for a run on their own machine (`SKILL.md`, Run it with nobody present).
 - **A credential for an account with money in it**, as an environment variable or anywhere else.
 - **A second repository**, or `/web-setup`'s token, which reaches every repository the owner's `gh` login can.
 - **A connector**: a scheduled task includes every connector on the account by default, writes included, and connector traffic skips the network list (routines, cloud-environments), so remove each from the task; the template's `mcp__*` deny refuses any that remains in a session with one repository (documented; tried locally, not yet in a cloud session).
@@ -36,7 +36,7 @@ The session's git proxy refuses tags and branch deletions but does not limit whi
 - **Put the workflow on the default branch before the first unattended build** (`setup-python`, Toolchain), so CI runs what the owner wrote, not only what the session did.
 - **Keep secrets out of reach of the branch's CI**: GitHub withholds secrets only from workflows triggered from a fork, so a workflow the session edits runs on its own branch with the repository's secrets; a deploy's secrets go in a GitHub environment whose deployment branches allow the default branch alone, which on GitHub Free exists for public repositories only (docs.github.com, Using secrets, Deployments and environments, Managing environments for deployment, read 2026-11-22).
 
-**A local run nobody watches is the lesser option, for low-risk public work only**, configured with Claude Code's own controls and no code of ours (code.claude.com/docs/en/permissions, permission-modes, sandboxing and cli-reference, read 2026-11-22):
+**A local run nobody watches is the lesser option, for low-risk public work or what the owner agreed to before leaving**, configured with Claude Code's own controls and no code of ours (code.claude.com/docs/en/permissions, permission-modes, sandboxing and cli-reference, read 2026-11-22):
 
 - **One settings file, passed with `--settings`**: `assets/local-run.json` with `secure-project`'s permission rules merged into it and its placeholders filled; sandbox keys given that way, or by managed settings, are ones the project's own settings cannot loosen.
 It turns the sandbox on with no unsandboxed retry and no run without it, denies sandboxed commands the home folder but the project, denies writes to other sessions' folders under `/private/tmp/claude-<uid>/`, those in its `s/` included (Claude Code 2.1.358 keeps scratch folders there; an append to one got through until that path was added, 2026-12-30; on macOS; Linux takes no wildcard there, so name each), leaves the network list empty and refuses every connector.

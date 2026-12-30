@@ -34,16 +34,15 @@ The reply says which proofs ran and what each showed, and names what was not che
 
 ## Get a cold read
 
-**Before work somebody will rely on (a project, full-path milestone, letter, claim, or page whose facts matter) is sent, served or called finished, and so before the reply that hands it over, have a new `manage-project:reviewer` agent read it**, on what `choose-model` gives a judgement, code or not, whoever asked for it; a chat answer or a small job needs none, and a middle one gets one short look.
+**Before work somebody will rely on (a project, a milestone that needs its own review, a letter, a claim, or page whose facts matter) is sent, served or called finished, and so before the reply that hands it over, have a new `manage-project:reviewer` agent read it**, on what `choose-model` gives a judgement, code or not, whoever asked for it; a chat answer or a small job needs none, and a middle one gets one short look.
 A page is also used on screen by `build-project`'s `evaluator`: this reader checks its facts, that one its use, and neither stands in for the other.
- Fresh readers found 17 bugs in one build whose tests passed.
 
 - **Give it the finished work, the plan or the request in the user's words, and the sources**, never your conclusions, which it would tend to confirm.
 - **Scale it to the work**: minutes for a one-page letter, the checks below for a project.
 - **Start it even when told to "do the work yourself"**, which forbids passing the work on whole, not a second reader.
 - **Put the rules themselves in the brief where it may not read the skills' directories**, and report a read that never saw the standard as partial.
 - **Hand a whole project's checks, from Set the standard to Check documentation, to one `reviewer`**, with the repository, the plan and this file's path.
-It changes nothing and starts no agent, so the session meanwhile runs `/code-review`, the security review and, except on `build-project`'s small path, a second reader, given the files and the standard but not the findings, who says what breaks the plan or the skills; the session writes what a check changes (an untick, a record's row) and sees to the fixes (Fix).
+It changes nothing and starts no agent, so the session meanwhile runs `/code-review` for bugs and the security review for safety, one agent or tool to each question and never two to one; the session writes what a check changes (an untick, a record's row) and sees to the fixes (Fix).
 - **Verify each finding, a reader's or your own, by re-running its evidence** — open the line, run the command, redo the sum — before fixing or reporting it, since an agent's mistakes read as confidently as its catches; `/code-review` and `claude-security` have already had theirs confirmed.
 
 ## Set the standard

@@ -44,17 +44,19 @@ Go from one milestone to the next without asking; stop only when:
 
 
 
-## Pick the path
+## Decide what gets reviewed
 
-**Take the small path only where the plan shows all of these, and the full path otherwise**: at most three milestones, one language, nothing deployed or scheduled, no credential held, no data leaving the machine, and no private or personal data read from an account or from content another person writes (`secure-project`, Classify the data); where the plan classes nothing, class its data first.
-An app that keeps what its one user enters on that user's machine passes whatever the data's class, since the steps the small path drops guard a boundary it never crosses.
-The test reads the plan, never the prompt; a milestone that adds any of these moves the rest of the build to the full path.
+**Every milestone passes its own checks before its tick (Gate it), and one thorough review, by agents that did not write the work, comes at the end (Finish the build).**
+A milestone gets a fresh reader and a security review of its own, before its tick, only where a fault in it would do harm before the end comes:
 
-- **Small path** — one session builds every milestone and makes every fix itself, with failing tests first, the gate at each and the `evaluator` judging any page or screen; the fresh reader and the security review run once, in Finish the build.
-- **Full path** — every milestone goes through the whole gate before it is ticked.
+- it moves money or holds a credential;
+- it serves private or personal data or sends it off the machine, or reads content another person writes (`secure-project`, Classify the data) — an app that keeps what its one user enters on that user's machine does neither;
+- it changes what cannot be put back, such as stored data or something already live.
+
+Read this from the plan, never the prompt; where the plan classes nothing, class its data first.
 
 **Four things are never skipped where they apply: the fresh reader, the security review, the acceptance run and, for a derived figure, the outside source or the line saying none was reached.**
-Only the user's words or a signed decision drop one or change the path, never a proposed decision or a view of the project's size: an unattended build that recorded "small, so build in the main session" ran no review and shipped two high defects.
+Only the user's words or a signed decision drop one, never a proposed decision or a view of the project's size, since a build that sizes itself down skips the review that would find its defects.
 
 ## Know where the session runs
 
@@ -68,7 +70,12 @@ Push each step that works to the session's branch, and show a screenshot or, onc
 ### Run it with nobody present
 
 **A build nobody watches runs as a Claude Code cloud session on the project's repository alone, the plugins loaded by the pinned start-up hook in `assets/`, set up by the owner before the first run as `references/unattended.md` says**.
-The building session follows three of its lines:
+**On the owner's own machine only under an agreement made before they leave**, for a build that needs what the cloud cannot reach, such as their private data or a job that runs there nightly.
+In one message, name each piece of data and each read-only key it will read, the hosts it will call, the one schedule it will add and what could stall it (a permission prompt, a sleeping machine), and wait for the yes.
+It covers those and nothing else: never a key to an account with money in it or one that can write, and no other outward action.
+Record the key and the schedule in `DEPENDENCIES.md` with how each is removed; with no yes, build on made-up data and leave those steps for them.
+
+The building session follows three of the set-up's lines:
 
 - **Stop and say so if you can see a connector's tools, a credential for an account with money in it or a second repository**, since seeing one means the owner's set-up failed.
 - **Return the work as a branch, the one outward action allowed** (`plan-project`, Plan with no user present), each milestone's branch merged into it rather than into the default branch.
@@ -78,9 +85,9 @@ The building session follows three of its lines:
 
 **The session builds each milestone itself unless `choose-model` says an agent pays** (Do the work in the session); one that goes to an agent goes to a `builder`, side by side with others or on a cheaper model where that section allows it, briefed as the agent's description says.
 
-- **Read the skills its files call for from the plan and each file's language and surface** — the language's skill and `be-functional` for any code, `write-tests` for its tests, `secure-project`, `write-entry-points` and `deploy-project` for a served API, `design-interface` for a screen, `write-markdown` for the README — since builders briefed without one loaded only this skill.
+- **Read the skills its files call for from the plan and each file's language and surface** — the language's skill and `be-functional` for any code, `write-tests` for its tests, `secure-project`, `write-entry-points` and `deploy-project` for a served API, `design-interface` for a screen, `write-markdown` for the README — since `builder` preloads only this one and may miss them.
 - **The `builder` works from Start a milestone to Close it**, runs the suite, the done-when check and the dependency audit, commits, and returns the milestone unticked.
-- **The handing session checks that report against the repo, records included, then runs the gate's other checks on the milestone's branch**, since builders told to run the whole gate judged their own work and left nine problems for the final review.
+- **The handing session checks that report against the repo, records included, then runs the gate's other checks on the milestone's branch**, since a builder running the whole gate judges its own work.
 The session or a fresh `builder` fixes what they and the final review find and re-runs the suite; the handing session ticks the milestone once every check passes.
 
 ## Start a milestone
@@ -106,34 +113,33 @@ Reread it as the next person to change it, take out what it turned out not to ne
 ## Gate it
 
 Before ticking a milestone, answer five questions with evidence, since a drift caught later is fixed through everything built on top.
-The checks under each are the usual way to answer it, and their number follows the risk: one check may answer two questions, one that cannot fail for this milestone is skipped and named as skipped, never one of the four under Pick the path, and a risk the list misses earns its own, the cheap ones first (`plan-project`'s `references/write-the-plan.md`, Choose the checks).
+The checks under each are the usual way to answer it, and their number follows the risk: one check may answer two questions, one that cannot fail for this milestone is skipped and named as skipped, never one of the four under Decide what gets reviewed, and a risk the list misses earns its own, the cheap ones first (`plan-project`'s `references/write-the-plan.md`, Choose the checks).
 Start the agents that judge the same commit side by side.
-On the full path `/simplify` comes before them all, on a diff large enough to hide a repeat, and the suite runs again after it where it had already run, so that every check and reader sees the code that ships; on any other the reviewer's read covers it.
 In a library or a content repo, read each check as `references/gate.md` says.
 
 1. **Does it do the job?**
    - **The milestone's done-when check passes on real input** — run it and read the counts (`write-tests`).
    - **Each figure worked out by a rule and acted on agrees with a source outside the project** — an amount, a rate, a date, a score, not a value passed through or a count of the run — since code and tests written from one misreading pass together.
    - **Read `references/gate.md` once one of these arises**: real input that cannot be reached, which is no failing gate; a check only the deployed surface can run; a figure to check, for what counts as its source and the line its tick writes under Verification.
-   - **The `evaluator` passes each page or screen the milestone changed** by more than a few words (Evaluate the running surface), and on the full path anything else a person uses: a command's output, an API's docs, a message, the README.
+   - **The `evaluator` passes each page or screen the milestone finishes** (Evaluate the running surface); until a page is finished, open it and use it yourself.
    - **The full-size run passes**, last of all, and any performance requirement the milestone covers is met, measured on input of the size Inputs gives.
 2. **Does everything that worked still work?**
    - **The suite passes**, earlier milestones' tests included, with the linter and type checker clean and branch coverage at both of `write-tests`' levels (Coverage and speed); in a project that was there before, each of its checks that passed before the change still passes.
 3. **Is it what the plan asked for?** On every path, read by the session itself:
    - **The diff, fixes included, reads true to the plan** — names from Terms, nothing beyond the milestone's requirements, no second copy of an existing helper, every decision honoured, one style throughout, the project's own where it had one, and every limit and correction the user gave held, each written into the plan as they gave it (`plan-project`, Keep it current), since a long build loses an early one first.
-4. **Does a fresh reader find no fault?** Pick the path says when it and the security review run:
+4. **Does a fresh reader find no fault?** Only for a milestone Decide what gets reviewed names:
    - **A fresh `reviewer` reads the diff** against the plan; fix each confirmed bug with a regression test, and have the fixes looked at again (`review-project`, Fix).
      Only findings, or "no findings" said outright, show that it ran.
 5. **Are data and money safe, where the milestone touches them?**
    - **The dependency audit passes**, wherever `secure-project`'s Review it calls for it.
-   - **The security review passes**, wherever `secure-project`'s Review it calls for it, its fixes looked at again too.
+   - **The security review passes** for a milestone Decide what gets reviewed names, its fixes looked at again too.
 
 ### Evaluate the running surface
 
-**Hand a page or screen to a fresh `evaluator` agent before it is shown, put to use or ticked**, on either path, planned or not: a builder grading its own page passes what it meant to build.
+**Hand a page or screen to a fresh `evaluator` agent before it is shown as finished or put to use**, planned or not: a builder grading its own page passes what it meant to build.
 A change of a few words or one value on a page needs only your own look at it.
 Before the first round read the first two sections of `references/evaluate.md`, the brief and the rounds; the rest is the evaluator's, which reads it itself.
-**Fix the failures, then evaluate again with a fresh evaluator**, at most three rounds, two on the small path or with no plan; a fix that would loosen another rule is reported, not made (`design-interface`, Set the bar).
+**Fix the failures, then evaluate again with a fresh evaluator**, at most three rounds, two with no plan; a fix that would loosen another rule is reported, not made (`design-interface`, Set the bar).
 
 ## Close it
 
@@ -164,9 +170,9 @@ Start it from the plan's Inputs and Runs on at the first milestone, and add each
 
 After the last milestone, before the final report and in this order, autonomous and headless runs included:
 
-1. **Have the build reviewed by an agent that did not write it**, however strong the session's model.
-On the full path, invoke `review-project` against the plan.
-On the small path, run `secure-project`'s Review it whole, the security review of the whole project included (in a project that already existed, of what the work changed and what that reaches), and beside it give one fresh `reviewer` the work, the plan and its sources, to judge too any surface no `evaluator` saw by `design-interface`'s criteria; then have the fixes of both looked at again (`review-project`, Fix).
+1. **Have the build reviewed by agents that did not write it**, however strong the session's model, after `/simplify` on a build large enough to hide a repeat, so that they read the code that ships.
+Side by side, give a fresh `reviewer` the work, the plan and its sources, to judge too any surface no `evaluator` saw by `design-interface`'s criteria, and run `secure-project`'s Review it whole (in a project that already existed, on what the work changed and what that reaches); then have the fixes of both looked at again (`review-project`, Fix).
+Invoke `review-project` for the rest of its checks where the build is deployed, scheduled, holds a credential or is more than one reader can take in.
 2. **Run the acceptance run**: every line of the plan's Verification on the final commit, the Acceptance line's commands included, after the review's fixes so it proves what ships; a full-size line that already passed on that commit is recorded from that run.
 Each line goes into `verification.csv` with the stage `acceptance`, and the report lists each as Close it says, any not run with its reason, and both coverage levels with any uncovered branch named; without the list the build is not reported complete.
 

@@ -18,7 +18,7 @@ For a library the real surface is its public API from a fresh interpreter; for a
 
 - **Use the source the plan's Verification names, or look one up**: a worked example or table from the rule's publisher or the user, a reference tool, someone else's implementation; never the builder's own expected values, an earlier run or a reader's agreement.
 - **Where none can be reached, correct the code from a published value you know well**, once a second form of the rule or a worked case bears it out: a known fault never waits for a page that will not load.
-- **With only the rule's text to go on, a `reviewer` works a case from it before opening the code**: the gate's fresh reader on the full path, the final review's on the small one, the Verification line saying "case due" until then.
+- **With only the rule's text to go on, a `reviewer` works a case from it before opening the code**: the milestone's fresh reader where it has one, else the final review's, the Verification line saying "case due" until then.
 - **The session running the gate compares at least one case per rule**; a difference beyond the source's own rounding fails it.
 - **Ticking is one edit in two places: the box, and a line per rule under Verification** with the source, its value and the project's, which the report repeats.
 Write that line even where the box stays empty, since the next session reads the plan, not the reply.

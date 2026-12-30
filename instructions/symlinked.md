@@ -42,7 +42,7 @@ Existing projects keep their style.
 - **`design-interface`** before the first line of any screen, chart, page, message, help text, report or styled output.
 - **`design-pipeline`** before naming a pipeline's first table or job, or changing its cadence.
 - **`make-decisions`** before asking, assuming, proposing or judging generality; write result-changing calls in the plan, if any, before replying.
-- **`plan-project`** before new projects, however small, inputs, outputs, interfaces or non-code work (claim, important letter, application, event, comparison), first changes to existing projects, any to `PLAN.md`.
+- **`plan-project`** before new projects, however small, inputs, outputs, interfaces or non-code work (claim, important letter, application, event, comparison), any `PLAN.md` change, and changes to existing projects, unless a search shows one place nothing else relies on: there, find the cause, fix, run, say what you checked.
 - **`retire-project`** before retiring projects or resources.
 - **`review-plugin`** before reviewing or sweeping a plugin or skills repo, settling skill issues, changing a shipped skill or undoing updates.
 - **`review-project`** before reviewing projects, or finishing, sending or serving work people rely on (letter, claim, page), not chat or small fixes.

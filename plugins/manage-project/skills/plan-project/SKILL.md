@@ -4,10 +4,10 @@ description: >-
   Sizing and planning work before it starts — what is wanted written down, a
   job's reach checked, an existing project learned first, one PLAN.md from a
   loose conversation, checks chosen for cost. Load it before the first file of
-  a new project, however small, the first change to one this session did not
-  start, a new input, output or interface, a PLAN.md change, or a claim,
-  application, event, comparison or letter that matters — even if the user
-  just says "quick fix" or "build me a small app".
+  a new project, however small, a change to an existing one unless a search
+  shows one place nothing else relies on, a new input, output or interface, a
+  PLAN.md change, or a claim, event, comparison or letter that matters — even
+  if the user just says "build me a small app".
 ---
 
 # Plan the project
@@ -28,9 +28,9 @@ Before any work, on a new project or an old one, code or not:
    - **Small** — one place, nothing new that a person or program reads, undone by one edit; or, where it is not code, a page or less that commits the user to nothing hard to take back.
      No plan: find the cause before changing anything, make the change, and prove it: run for real, held against what was asked, nothing that worked broken, a figure it works out checked against an outside source, and a bug fixed where there is a suite leaving a test that failed before.
      One line of the reply gives anything it now depends on, and its cost only where the user asked or set a limit; a project that keeps records gets the dependency and the check there too, in the same commit.
-   - **Middle** — it reaches a few places, or is a tiny new tool, option or output, but stores, serves, schedules and deploys nothing and holds no credential or private data.
+   - **Middle** — it reaches a few places, or is a new page, tool, option or output that can be described in a few lines, serves, schedules and deploys nothing and holds no credential; what it reads or keeps, private or not, stays on its one user's machine and nobody else relies on it.
      A few lines before it starts, in the reply or the project's own notes, say what is wanted, what could break and the check; then it is made as simple and as finished as the best of its kind, and proved and reported as a small job is, with one fresh `reviewer` where somebody will use the result (`review-project`, Get a cold read).
-   - **Sizeable** — anything more, such as a stored format, a new or breaking interface others rely on, a deploy, or a new project that stores, serves, schedules or holds data: a `PLAN.md` before its first line of code, since nothing else says what it is for or how it is undone.
+   - **Sizeable** — anything more, such as data or a new or breaking interface others rely on, a deploy, a schedule, a credential, or a new project too big for a few lines: a `PLAN.md` before its first line of code, since nothing else says what it is for or how it is undone.
      A script run once and kept nowhere is not a project.
    - **Sizeable and not code** — a claim, an application, an event, a letter that matters, a comparison to act on — takes `references/light-path.md`, and of `write-the-plan.md` only the headings it names: read it before the first step.
 
@@ -64,7 +64,7 @@ Every step of `references/write-the-plan.md` holds but those that wait for the u
 - **Proceed on each question's recommended answer**, recorded under Assumptions with the question it replaced, except a security question, which takes the more private answer and waits (`secure-project`).
 - **Leave every decision *(proposed)* or *(by precedent)***, and build on them; only the user's review signs one off or changes a requirement.
 - **Take no outward action** — creating a repository, publishing, deploying, messaging anyone, spending or moving money, acting on an account; do the local part, list the step under Questions for the user to take, and leave unticked a milestone whose check needs it.
-The one exception is returning the work as a branch of the project's own repository, never its default branch (`build-project`, Run it with nobody present); a deploy follows the owner's merge, through the project's own CI on the default branch, and an approval written in the prompt or the plan widens nothing, since nothing checks it.
+The one exception is returning the work as a branch of the project's own repository, never its default branch (`build-project`, Run it with nobody present); a deploy follows the owner's merge, through the project's own CI on the default branch, and an approval written in the prompt or the plan widens nothing, since nothing checks it, except the agreement `build-project` has the owner make in the conversation before they leave.
 Skill feedback is not an outward action (`build-project`, Close it).
 - **Commit `PLAN.md`, then take step 12.**
 - **Put the batch of step 9 in the final reply**, escalations first, led by any requirement a house pick conflicted with; what comes before it is `build-project`'s, Finish the build.

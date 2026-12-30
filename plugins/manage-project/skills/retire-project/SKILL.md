@@ -12,41 +12,22 @@ description: >-
 
 # Retire the project
 
-Taking a finished or abandoned project off every account it touched, in an order that loses nothing worth keeping and leaves nothing running, billing or able to sign in.
-It reads `DEPENDENCIES.md`, which `build-project` keeps, and the Teardown line `plan-project` writes under Runs on; `secure-project` says what a credential's revocation must reach, `deploy-project` and `run-unattended` say how each artefact was put up, so its removal is read from them, and `use-git` keeps the repository's history.
-Three mistakes account for most bad teardowns: a store deleted before its data was archived, a credential's stored copies deleted while the credential itself still works at the issuer, and a step reported done that never took, such as a schedule that still fires.
+Takes a finished or abandoned project off every account it touched, losing nothing worth keeping and leaving nothing that still runs, bills or can sign in.
+Follow the project's own teardown notes where it has them; the rules in bold hold either way.
 
-- **Wrong** — the token is removed from the repository's secrets and the keychain, and the teardown is reported complete; the token still opens the database to anyone holding an old copy.
-- **Right** — the token is revoked in the database's own console, a request made with it is refused, and only then are its stored copies deleted.
-
-**In an existing project, follow its own runbook or teardown notes** where it has them, adding what this skill covers and they leave out (`plan-project`, Pick up an existing project); archiving before deleting, revoking at the issuer and Ask before each step hold whichever is followed.
-
-## Start from the record
-
-- **Read the checklist off `DEPENDENCIES.md`**: each account's holdings and how each is removed, each credential and where it is revoked, each tool installed for the project alone.
-- **Without a record, build one first** from the repository, its workflows and settings, each host's own listing of what the account holds, the keychain and the scheduler's units, and show it to the user before removing anything; a teardown from memory misses whatever it never knew about.
-- **Read the plan's Teardown line** for what is kept and what stays standing; where the plan has none, ask, recommending that the plan, the records and every store's data are kept.
-
-## Ask before each step
-
-**Every step is an outward action**, so none runs in autonomous mode or a scheduled run; such a run writes the checklist into its report for the user and stops.
-
-- **One go-ahead covers the reversible steps together** — disabling a schedule, pausing a service, taking down a served page whose address and data are kept (redeploying restores it), archiving a repository.
-- **Each irreversible step needs its own confirmation when it is reached**, naming the thing and what it holds — deleting a store, a bucket, a repository, an account or a service account, or revoking a credential — since none can be taken back, and a yes to "the teardown" is not a yes to each.
-An account the owner uses for anything else is never closed; only the project's resources on it are removed.
+- **Work from the record, never from memory**: `DEPENDENCIES.md` (`build-project`, Keep the records), and the plan's Teardown line for what is kept.
+Without a record, build the list first from the repository, its workflows, each host's own listing, the keychain and the scheduler, and show it before removing anything; without a Teardown line, ask, recommending that the plan, the records and every store's data are kept.
+- **One yes covers the reversible steps together** (a schedule disabled, a service paused, a page taken down that a redeploy restores), **and each irreversible one needs its own when it is reached**, naming the thing and what it holds: deleting a store, a bucket, a repository or an account, or revoking a credential.
+An account the owner uses for anything else is never closed, and with nobody present nothing is removed: the list goes in the report.
 
 ## Take it down in order
 
-1. **Stop what runs** — disable each scheduled workflow (`gh workflow disable`), unload each launchd or systemd unit, stop each service — so nothing writes while the rest comes down and no failed night alerts the reader.
-2. **Take down what serves** — the API, the dashboard's host, a static site — so nothing reads a store about to go.
-3. **Archive what is kept** — export each store the Teardown line names to the owner's machine in its own format (`store-data`), and check the archive opens and its row counts match the store's before the store is touched.
-4. **Remove the stores, their shares and the other resources each account holds** — buckets, topics, service accounts.
-5. **Revoke each credential at its issuer, then delete every stored copy** — the host's secret store, the repository's secrets, the keychain, any `.env`.
-6. **Archive the repository** (`gh repo archive`) rather than delete it, unless the owner asks, since it holds the plan and the records.
+1. **Stop what runs**, so nothing writes while the rest comes down.
+2. **Take down what serves.**
+3. **Archive what is kept** on the owner's machine, and check that it opens and its row counts match before the store is touched.
+4. **Remove the stores, their shares and whatever else each account holds.**
+5. **Revoke each credential at its issuer, show that a request with it is now refused, then delete its stored copies**, since deleting the copies alone leaves an old one working.
+6. **Archive the repository** rather than delete it, unless the owner asks, since it holds the plan and the records.
 
-## Confirm each removal
-
-**A removal counts only once a command shows it gone**: the resource's listing or a request for it answers not found, a request with a revoked credential is refused, a disabled workflow shows as disabled in `gh workflow list --all` and starts no run at its next scheduled time.
-Mark each entry in `DEPENDENCIES.md` `removed <date>, confirmed by <command>`, commit the records before the repository is archived, and close `PLAN.md` with a line saying the project was retired, when, and where its archive is.
-
-**Report** each step as `build-project`'s Close it says, one not confirmed as not done, and everything left standing with the reason.
+**A removal counts only once a command shows it gone**: a listing without it, a request refused, no run at the next scheduled time.
+Mark each entry in `DEPENDENCIES.md` `removed <date>, confirmed by <command>` and close `PLAN.md` with when it was retired and where its archive is, before the repository is archived; report what is left standing, and why.
