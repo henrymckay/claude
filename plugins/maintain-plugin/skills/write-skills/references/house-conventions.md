@@ -34,7 +34,7 @@ Every skill opens with these parts, in order:
 
 1. **Placement** — a line or two saying what the skill is, the skills it **builds on** and the skills it **hands off to** ("for scaffolding, see `setup-python`"), as bare backticked names.
    A skill whose work runs on into another's, as a plan into its build, ends its steps with one that says to invoke the next by name before doing its work, since a hand-off named only in this line went unfollowed.
-2. **Failure modes** — the two or three mistakes behind most of what goes wrong.
+2. **Failure modes** — the few mistakes behind most of what goes wrong.
    Take them from what a real run got wrong; a mistake nobody makes spends attention the real ones needed.
 3. **Language pointer**, only with a language reference — `**Language-agnostic here.** The Python specifics live in references/python.md.`
 4. **Caveat**, one of two fixed shapes, omitted only for a skill that applies to nothing but the user's own material, or a review skill whose opening says what it does with another owner's work:

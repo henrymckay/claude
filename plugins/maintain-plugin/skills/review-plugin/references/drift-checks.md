@@ -1,7 +1,6 @@
 # Check for drift
 
 Every check a sweep runs on the skills, the instruction files and memory, for `SKILL.md`'s Check for drift; `references/wiring.md` holds the checks on manifests, hooks and suites.
-On another owner's plugin, hold each check to that plugin's own conventions.
 
 ## Take an inventory
 
@@ -13,11 +12,11 @@ Look first at a skill that grew while the others held steady; a top-level file t
 ## Check each skill
 
 - **Description against body, both ways**, and within its character limit (`write-skills`, Write the description).
-- **Overfitting**: names, data and edge cases from one project, restated in a domain any reader knows or cut (`write-skills`, Keep examples general).
-- **The default test**: flag each line Claude would follow unprompted, which word counts miss, and keep it unless `write-skills` lets it go (Change a skill, step 4).
+- **Overfitting**: names, data and edge cases from one project, restated in a domain any reader knows or cut (`write-skills`, Choose what goes in).
+- **The default test**: flag each line Claude would follow unprompted, which word counts miss, and keep it unless `write-skills` lets it go (Change a skill, step 5).
 - **The claims.** Re-run every code block and library claim as `write-skills` requires, even in skills nobody edited, since a release that removes an API or changes a default breaks one silently.
 Check every free-tier limit and price quoted against the vendor's plan page and update its date, since tiers move without a release.
-- **The map**, where the repo keeps them: a true row per section.
+- **The map**, where the repo keeps them: a true row per section, and no two rows, in this skill or a neighbour, adding the same thing.
 
 ## Check across skills
 

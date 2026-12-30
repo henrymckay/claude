@@ -1,6 +1,6 @@
 # Review it from outside
 
-The brief for the outside review, run by the `outside-reviewer` agent once the edits are finished and before the merge.
+The brief for the outside review, run by a new `skill-reviewer` agent once the edits are finished and before the merge.
 Give it the diff, the plan and the questions below, asking for no tidy-ups, and none of any agent's reasoning or report.
 Twelve sweeps passed their own checks while such a review found unproven claims graded proven, a boundary tested less than its second layer and a plan too long to act on.
 
@@ -14,7 +14,7 @@ Twelve sweeps passed their own checks while such a review found unproven claims 
    5. Can a fresh session act on the plan at its current size?
    6. What is the weakest part of the whole approach to a sceptical outsider, and what would they do instead?
    7. What did the last review propose, and was it done, declined with a reason, or dropped silently?
-   8. Given the recent builds' tables of skills invoked against skills called for (`references/trial-build.md`) and every description and start-up line, which triggers are likeliest to miss or misfire, and what prompt would show each?
+   8. Given the recent builds' tables of skills invoked against skills called for (`SKILL.md`, Look through real use) and every description and start-up line, which triggers are likeliest to miss or misfire, and what prompt would show each?
 2. **The sweep's riskiest change, chosen per sweep**: code that runs, a boundary, or the skill a build depends on most, reviewed from the diff.
 
 ## Question 8 needs a run

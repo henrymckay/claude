@@ -33,7 +33,7 @@ Each record answers one question and no fact sits in two; a summary across them,
 
 ## Findings from an automated review
 
-A commit security review on push, say, goes back to the editor one finding at a time, each fixed after the test writer's test fails, or rebutted with one showing the case already refused, weighed by layer:
+A commit security review on push, say, goes back to the editor one finding at a time, each fixed after the tester's test fails, or rebutted with one showing the case already refused, weighed by layer:
 
 - **A way past a boundary a skill relies on** (the vendor's isolation as a skill sets it up, a credential's scope) blocks the merge.
 - **A weakness in a second layer** is fixed in the sweep where that is cheap and filed where it is not.

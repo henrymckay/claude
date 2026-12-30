@@ -2,7 +2,7 @@
 
 How a case for `claude plugin eval` is chosen, graded and run, whether it checks what a skill makes Claude do or only that the skill fires.
 Use the tool as it is, never a runner of your own: `claude plugin eval init` drafts a suite, `claude plugin eval init --bare <name>` a blank case, and code.claude.com/docs/en/plugin-evals lists every field.
-Choosing checks in general — the failures that matter most, the cheapest check that catches each, each shown to fail on a bad version, the set and its cost shown before a costly run — is `plan-project`'s Choose the checks; this file holds what is particular to testing a skill.
+Choosing checks in general — the failures that matter most, the cheapest check that catches each, each shown to fail on a bad version, the set and its cost shown before a costly run — is `plan-project`'s `references/write-the-plan.md`, Choose the checks; this file holds what is particular to testing a skill.
 
 ## Choose the case
 
@@ -25,8 +25,8 @@ Start their names with `method-` or `skill-fired`, and report them apart as "met
 
 ## Lock it
 
-A new case is locked, before the skill is edited, once somebody other than its writer has checked it: the coordinating session for one issue's case, by seeing it fail today for the reason the issue gives, and the outside reviewer for a new suite.
-Only the test writer changes a locked case, only when it is wrong rather than failed, and the report lists each change.
+A new case is locked, before the skill is edited, once somebody other than its writer has checked it: the coordinating session for one issue's case, by seeing it fail today for the reason the issue gives, and a `skill-reviewer` for a new suite.
+Only a tester changes a locked case, only when it is wrong rather than failed, and the report lists each change.
 
 ## Pin the settings
 
@@ -62,7 +62,7 @@ claude plugin eval . --ablation none --no-publish --trust-plugin
 ```
 
 - **Add `--scaffold` where a case names a `scaffold_script`**, which otherwise runs in an empty folder, and `--allow-tools Write` where a case writes a file.
-- **Each skill has a case that should fire it.**
+- **Each skill has a case that should fire it**, in the words the user would type.
 A skill with a near neighbour that could claim its prompts also gets one that should not, a `tool_used` grader on `Skill` with `min: 0` and `max: 0`, added only where the two are likeliest to be confused, since every case is a paid session.
 - **A case whose skill hands its work to a subagent lists `Agent` under `disallowed_tools`** in its `prompt.md`, since `allowed_tools` does not withhold it and the subagent runs the whole stage after the `Skill` call has already passed, at many times the cost and up to the cap.
 One whose skill works at length inline raises `timeout_seconds` above the 300-second default instead.
