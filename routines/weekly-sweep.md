@@ -5,17 +5,19 @@ Nobody is here to answer questions.
 The scheduled task's stored prompt only tells you to follow this file, so this file is the prompt, and a sweep keeps it true (`review-plugin`, Hold the other files against today's repository).
 The file keeps its first name, `weekly-sweep.md`, because that stored prompt points at it.
 
-The repo holds the plugins listed in `.claude-plugin/marketplace.json`, each under `plugins/<plugin>/` with its skills, hooks, agents and evals.
+The repo holds the plugins that `.claude-plugin/marketplace.json` lists by a relative path, each under `plugins/<plugin>/` with its skills, hooks, agents and evals.
 The top-level `skills/` folder holds only a symlink per skill, so edit the real files under `plugins/<plugin>/skills/`.
 The instruction files are `instructions/installed.md` and `instructions/symlinked.md`; there is no root `CLAUDE.md`.
 
-Read `PLAN.md`, `plugins/develop-plugin/skills/review-plugin/SKILL.md`, `plugins/manage-project/skills/review-project/SKILL.md`, `plugins/develop-plugin/skills/write-plugin/SKILL.md`, `plugins/manage-project/skills/write-markdown/SKILL.md`, `plugins/manage-project/skills/choose-model/SKILL.md` and `plugins/manage-project/skills/use-git/SKILL.md` first, and each `references/` file when a skill sends you to it.
+`develop-plugin` is in a repository of its own: clone https://github.com/henrymckay/claude-develop-plugin at the commit the list pins, outside this clone, to read and never to edit; its issues are not part of this sweep.
+
+Read `PLAN.md`, in that clone `plugins/develop-plugin/skills/review-plugin/SKILL.md` and `plugins/develop-plugin/skills/write-plugin/SKILL.md`, and here `plugins/manage-project/skills/review-project/SKILL.md`, `plugins/manage-project/skills/write-markdown/SKILL.md`, `plugins/manage-project/skills/choose-model/SKILL.md` and `plugins/manage-project/skills/use-git/SKILL.md` first, and each `references/` file when a skill sends you to it.
 Then carry out `review-plugin`'s Run a sweep as written: the open issues, stopping while the budget still covers the rest (Hold to the budget), then every other check in the skill.
 The skill is the method; where this file and the skill differ on how a check is done, the skill wins.
 What follows is only what this environment changes, and step 7's skips are the only checks left out.
 
 1. You are the coordinating session, on the model the owner set for this task, so run the checks here rather than handing them to a subagent; a subagent here cannot spawn agents of its own.
-   The plugins are not loaded, so start the fresh reader yourself as `review-plugin`'s Run the agents says for that case, on the model and effort `choose-model` gives its job, with this clone's path in place of `${CLAUDE_PLUGIN_ROOT}`.
+   The plugins are not loaded, so start the fresh reader yourself as `review-plugin`'s Run the agents says for that case, on the model and effort `choose-model` gives its job, with that plugin's cloned path in place of `${CLAUDE_PLUGIN_ROOT}`.
    Spawn the cold read yourself too, giving it the files and the standard (`write-plugin`, `write-markdown`), never your conclusions, and verify each of its findings before applying one.
    Wait for every agent's result before you end a turn.
 2. Work on a branch named `claude/sweep-<YYYY-MM-DD>` (today's UTC date), never on `main`, with one editor at a time.

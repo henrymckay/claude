@@ -3,7 +3,8 @@
 # Copy to .claude/hooks/load-plugins.sh on the project's default branch, register it with
 # settings.json beside this file, and fill in the placeholders below.
 # It installs nothing unless the marketplace's checkout is exactly the pinned commit and every
-# plugin it installs comes from a relative path inside that checkout.
+# plugin it installs comes from a relative path inside that checkout, or from a repository the
+# checkout's own list pins to one full commit SHA.
 # It prints nothing when every step works. A failed step first undoes what the hook did — the
 # plugins it installed, the marketplace it added, the project's settings file as it found it —
 # then prints one instruction on standard output and exits 0, since only a SessionStart hook's
@@ -59,12 +60,14 @@ head=$(git -C "$where" rev-parse HEAD 2>/dev/null) || fail "the checkout's commi
 [ "$head" = "$sha" ] || fail "the checkout is at $head, not the pinned $sha."
 
 outside=$(python3 -c '
-import json, sys
+import json, re, sys
 listed = {p.get("name"): p.get("source") for p in json.load(open(sys.argv[1])).get("plugins", [])}
 inside = lambda s: isinstance(s, str) and s.startswith("./") and ".." not in s.split("/")
-print(" ".join(n for n in sys.argv[2:] if not inside(listed.get(n))))
+pinned = lambda s: (isinstance(s, dict) and s.get("source") in ("git-subdir", "github", "url")
+                    and re.fullmatch("[0-9a-f]{40}", str(s.get("sha"))))
+print(" ".join(n for n in sys.argv[2:] if not (inside(listed.get(n)) or pinned(listed.get(n)))))
 ' "$where/.claude-plugin/marketplace.json" $plugins) || fail "the marketplace's plugin list could not be read."
-[ -z "$outside" ] || fail "these plugins are missing or come from outside the pinned commit: $outside."
+[ -z "$outside" ] || fail "these plugins are missing, or neither inside the pinned commit nor pinned by it to a commit of their own: $outside."
 
 for plugin in $plugins; do
   claude plugin install "$plugin@$marketplace" --scope project >/dev/null 2>&1 ||
