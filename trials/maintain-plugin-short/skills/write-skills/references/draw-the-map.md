@@ -22,4 +22,4 @@ The plugins' split is written in their manifests' descriptions, the skills' in t
 **To rework a skill, start from its rules, not its headings**: list them all, draw the map afresh, place each rule under one row, then write each section whole.
 Asked for something smaller, rework only the sections it touches and say what reworking the rest would mend.
 
-**To shorten one**, take out general advice, repeats, stale facts and loose wording; only if it is still over its limit, move what one moment needs to a reference, each exception staying beside its rule, or it is read after the mistake it prevents.
+**To shorten one**, take out general advice (only where the user asked for a shorter skill), then repeats, stale facts and loose wording; only if it is still over its limit, move what one moment needs to a reference, each exception staying beside its rule, or it is read after the mistake it prevents.
