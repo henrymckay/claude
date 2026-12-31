@@ -102,7 +102,6 @@ Already asked of it above: run the whole loop alone (R1), prove that a fix works
 
 ### Not yet
 
-- **A repository per plugin** — earned by different visibility or another owner (D30).
 - **A listing in the plugin directory, icons; `commands/`, `rules/`; Slack** — none earned yet.
 - **Toolchain skills beyond `uv`, languages beyond Python and TypeScript, more SQL dialects, architecture across components; CI, snapshot or mutation tests, a task runner, Docker, docs generation** — each earned by the first project that needs it, a skill only after a look for an outside plugin (D97, D104, D105).
 - **An unattended run holding private data or a real account** — attended until a vendor control can hold it (D138), but for D163.
@@ -183,7 +182,7 @@ Numbers are stable; each line is the choice, what it beat, and where the evidenc
 - **D10** Not yet lives here, over `enhancement` issues.
 - **D11** The README is for humans and points here.
 - **D12** Memory holds only what this plan doesn't. *Amended (proposed): next steps live in `Next`.*
-- **D30** One repo as a marketplace, over one plugin or a repo each; **D31** plugins named verb-first, `use-git` and `write-markdown` in `manage-project`; **D88** a sixth, `design-project`, amends both and D55.
+- **D30** *(amended 2026-12-31)* Each area's plugins get a `claude-` repo of their own, listed here and pinned by commit, over one repo for all; **D31** plugins named verb-first, `use-git` and `write-markdown` in `manage-project`; **D88** a sixth, `design-project`, amends both and D55.
 - **D32** Always-on lists printed by hooks, over a plugin `CLAUDE.md`; **D92** into every subagent too; **D93** the shared rules once per start; PR 146.
 - **D34** A toolchain's commands live in the skill that owns it.
 - **D41** A release is a tag `v<major>.<minor>` on `main` after a merged sweep, cut by the owner; overrides `use-git`, Release; **D60** the install line looks up the newest.
@@ -350,7 +349,7 @@ M1 to M18 are done (2026-11-08 to 12).
 
 **Next**, in order:
 
-1. M23 to M25: `develop-plugin`, rewritten by its own rules 2026-12-31, improves `manage-project`, merged 2026-12-30 as no worse than before; `manage-project` then checks both, once; then real projects, each correction an issue and a case.
+1. M23 to M25: `develop-plugin`, in its own repo since 2026-12-31, improves `manage-project`, merged 2026-12-30 as no worse than before; `manage-project` then checks both, once; then real projects, each correction an issue and a case.
 2. Three safety checks (a connector, another repository, the default branch) and a rehearsal, then the intraday trial (D90), on the owner's go.
 3. Issues 153, 159 and 160, then 151, 155, 156 and the rest.
 
