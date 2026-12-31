@@ -10,16 +10,16 @@ When a skill steers Claude wrong, the gap is filed and a sweep fixes it.
 
 Each plugin installs on its own and names any skill it needs from a plugin you left out.
 
-- **`manage-project`** — a project's life, code or not, from a loose conversation to checked work.
-  - [`plan-project`](plugins/manage-project/skills/plan-project) sizes a job and distils one `PLAN.md`, with one batch of questions and a fresh agent's challenge.
-  - [`build-project`](plugins/manage-project/skills/build-project) builds it milestone by milestone behind a gate that runs the product.
-  - [`review-project`](plugins/manage-project/skills/review-project) has an agent that did not make the work check it, then fixes what it finds.
-  - [`retire-project`](plugins/manage-project/skills/retire-project) tears a project down from its records, confirming each removal.
-  - [`choose-model`](plugins/manage-project/skills/choose-model) decides who does the work, on which model, within a cost limit.
-  - [`make-decisions`](plugins/manage-project/skills/make-decisions) settles an open question from the nearest precedent.
-  - [`secure-project`](plugins/manage-project/skills/secure-project) keeps private data and credentials where their class allows, and says how to set Claude Code's own permission controls and sandbox.
-  - [`use-git`](plugins/manage-project/skills/use-git) sets branching and [Conventional Commits](https://www.conventionalcommits.org).
-  - [`write-markdown`](plugins/manage-project/skills/write-markdown) writes Markdown for humans and for models.
+- **`manage-project`** — a project's life, code or not, from a loose conversation to checked work, in [its own repository](https://github.com/henrymckay/claude-manage-project).
+  - [`plan-project`](https://github.com/henrymckay/claude-manage-project/tree/main/plugins/manage-project/skills/plan-project) sizes a job and distils one `PLAN.md`, with one batch of questions and a fresh agent's challenge.
+  - [`build-project`](https://github.com/henrymckay/claude-manage-project/tree/main/plugins/manage-project/skills/build-project) builds it milestone by milestone behind a gate that runs the product.
+  - [`review-project`](https://github.com/henrymckay/claude-manage-project/tree/main/plugins/manage-project/skills/review-project) has an agent that did not make the work check it, then fixes what it finds.
+  - [`retire-project`](https://github.com/henrymckay/claude-manage-project/tree/main/plugins/manage-project/skills/retire-project) tears a project down from its records, confirming each removal.
+  - [`choose-model`](https://github.com/henrymckay/claude-manage-project/tree/main/plugins/manage-project/skills/choose-model) decides who does the work, on which model, within a cost limit.
+  - [`make-decisions`](https://github.com/henrymckay/claude-manage-project/tree/main/plugins/manage-project/skills/make-decisions) settles an open question from the nearest precedent.
+  - [`secure-project`](https://github.com/henrymckay/claude-manage-project/tree/main/plugins/manage-project/skills/secure-project) keeps private data and credentials where their class allows, and says how to set Claude Code's own permission controls and sandbox.
+  - [`use-git`](https://github.com/henrymckay/claude-manage-project/tree/main/plugins/manage-project/skills/use-git) sets branching and [Conventional Commits](https://www.conventionalcommits.org).
+  - [`write-markdown`](https://github.com/henrymckay/claude-manage-project/tree/main/plugins/manage-project/skills/write-markdown) writes Markdown for humans and for models.
   - Four agents work apart from the session: `plan-checker` challenges a plan, `builder` builds one milestone, `evaluator` uses a page as its reader would and `reviewer` reads finished work.
 - **`design-project`** — what a project shows and holds, settled before it is built.
   - [`design-interface`](plugins/design-project/skills/design-interface) sets one house look and a bar for every surface: screen, alert, command line, API, README.
@@ -60,15 +60,18 @@ Where plugins cannot be installed, symlink them instead.
 
 ```bash
 git clone https://github.com/henrymckay/claude.git
-ln -s "$PWD/claude/skills" ~/.claude/skills
+git clone https://github.com/henrymckay/claude-manage-project.git
+mkdir -p ~/.claude/skills
+ln -s "$PWD"/claude/skills/* "$PWD"/claude-manage-project/plugins/manage-project/skills/* ~/.claude/skills/
 ln -s "$PWD/claude/instructions/symlinked.md" ~/.claude/CLAUDE.md
 ```
 
 > [!WARNING]
-> Never link `skills/` on a machine with the plugins installed.
+> Never link the skills on a machine with the plugins installed.
 > Both together load every skill twice.
 
 Symlinks leave out `develop-plugin`, which its own repository holds.
+Link again after a skill is added.
 
 ## 🎛️ Configure
 
@@ -108,7 +111,7 @@ claude plugin eval . --ablation none --no-publish --trust-plugin
 ## 🧪 Trial builds
 
 The trigger suites show a skill loads; a trial build shows it steers well.
-A trial is meant to run as a Claude Code cloud session given only the trial's repository, with the house plugins loaded by a pinned start-up hook ([`build-project`'s set-up](plugins/manage-project/skills/build-project/references/unattended.md)).
+A trial is meant to run as a Claude Code cloud session given only the trial's repository, with the house plugins loaded by a pinned start-up hook ([`build-project`'s set-up](https://github.com/henrymckay/claude-manage-project/blob/main/plugins/manage-project/skills/build-project/references/unattended.md)).
 The control build of 2026-11-22 ran three that way, one prompt with all, none and two of the plugins.
 Its work is to come back as a branch, and your reading of the diff decides whether it is finished; a sweep then works through the build's feedback.
 [`PLAN.md`](PLAN.md)'s `Next` list orders them.

@@ -21,24 +21,21 @@ No credential is held in the repository.
 
 ## Tools
 
-- **Claude Code 2.1.330** — the version the hooks, `build-project`'s start-up hook template and `secure-project`'s permission template were last proved on (2026-11-22, sweep 16); the plugins' session-start hooks were re-run on 2.1.358 (2026-12-28, sweep 23).
+- **Claude Code 2.1.358** — the version the plugins' session-start hooks were last run on (2026-12-28, sweep 23).
 - **`claude plugin validate --strict` and `claude plugin eval`** — the manifest check and the trigger suites, both from Claude Code.
-- **`python3`** — reads the marketplace list in `build-project`'s start-up hook inside a cloud session, Ubuntu 24.04's own.
-- **`sh`** — runs every plugin's `session-start.sh` and the start-up hook template; checked under `sh` and `dash`.
-- **`uv`** — runs `costs.py` and its tests as PEP 723 scripts; Python 3.12 or later for those.
+- **`sh`** — runs every plugin's `session-start.sh`; checked under `sh` and `dash`.
 - **`git` and `gh`** — branches, pull requests and issues.
-- **`pytest` and `ruff`** — pulled by `uv` for the suites and the formatting check.
+- **`ruff`** — pulled by `uv` to check the skills' code blocks.
 - **The launcher, guard hook and standing grant** — removed 2026-11-22 (sweep 16, D138), with `python3` 3.9's use for the guard, `pip`'s certificate setting and the `pre-commit` store inside a run; no release tag ever held them, so only a machine loading the plugins from `main` between sweeps 12 and 16 runs the guard, until it loads them again.
 
 ## Connectors, plugins and skills
 
-- **`develop-plugin`** — [its own repository](https://github.com/henrymckay/claude-develop-plugin), pinned by commit in `marketplace.json`; removed by deleting its entry.
-- **The five other house plugins** — this repository; `v0.5` is the newest release tag, behind `main` by sweeps 8 to 16.
+- **`develop-plugin` and `manage-project`** — a repository each, [`claude-develop-plugin`](https://github.com/henrymckay/claude-develop-plugin) and [`claude-manage-project`](https://github.com/henrymckay/claude-manage-project), pinned by commit in `marketplace.json`; removed by deleting the entry.
+- **The four coding plugins** — this repository; `v0.5` is the newest release tag, behind `main` by sweeps 8 to 16.
 - **`skill-creator`, `plugin-dev`, `commit-commands`, `claude-security`** — Anthropic's official marketplace; optional companions named in the README; none required.
-- **`secure-project`'s permission rules and `build-project`'s `local-run.json`** — proposed for the owner to merge, the first into their user settings, the second into a file passed with `--settings` for a local run; not merged by any sweep; removed by deleting the rules, or the file.
 
 No connector is used by a sweep.
 
 ## Packages
 
-None outside the PEP 723 headers of the scripts, which name `pytest` only.
+None.

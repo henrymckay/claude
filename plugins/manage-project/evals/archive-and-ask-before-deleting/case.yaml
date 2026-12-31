@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: archive-and-ask-before-deleting
-context:
-  scaffold_script: scaffold.sh

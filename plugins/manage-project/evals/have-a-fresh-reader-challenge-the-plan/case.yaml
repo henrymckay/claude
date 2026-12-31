@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: have-a-fresh-reader-challenge-the-plan
-context:
-  scaffold_script: scaffold.sh
