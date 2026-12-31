@@ -1,7 +1,7 @@
 {
   "name": "maintain-plugin",
   "description": "Write Claude Code skills and plugins from a need, and keep improving them from reports and real use without their growing disorganised, rambling, contradictory or out of date. A hook has Claude record each skill gap it meets.",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "author": {
     "name": "claude contributors"
   },

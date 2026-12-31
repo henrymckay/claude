@@ -88,7 +88,7 @@ For several reports at once, or a regular sweep of the user's own plugins, month
 3. **Settle first what cost the user most**: a wrong result, lost work or a rescue, then wasted money, then untidiness.
 4. **Make every other check above**, whatever the brief names: a sweep told to "settle these issues" stopped there and left a README describing a removed folder.
    Have a `maintain-plugin:fresh-reader` read each plugin whole, told which checks are already made, and where `review-project` is installed run its other checks too, with the skills as the code under review.
-5. **Test in rounds**: once a skill's edits are all in, its own cases; once a plugin's are, every visible case, then only the failures and their skills' cases, up to three rounds of fixing, since each is a paid run, then every one once more; then the hidden cases.
+5. **Test in rounds**: once a skill's edits are all in, its own cases; once a plugin's are, every visible case, then only the failures and their skills' cases, up to three rounds of fixing by default (2026-12), since each is a paid run, then every one once more; then the hidden cases.
    Let the scores decide the work: a skill that does its job gets a map and its duplicates merged, no more, and a minor failure that outlasts a fix is reported, not chased.
 6. **Get the outside review** by `references/outside-review.md`, then open one pull request from one branch, so the user reads every change in one place before it is installed.
 
@@ -101,7 +101,7 @@ For several reports at once, or a regular sweep of the user's own plugins, month
 
 ## Run the agents
 
-- **Give each one job, the files it needs and an expected cost**, check what it spent before starting the next, and stop one that passes twice its figure, which allows for a poor estimate but not a runaway, the outside review excepted.
+- **Give each one job, the files it needs and an expected cost**, check what it spent before starting the next, and stop one that passes twice its figure by default (2026-12), which allows for a poor estimate but not a runaway, the outside review excepted.
 - **One editor holds a skill at a time**; editors on different skills work side by side only in a worktree each, on branches from `main`.
 - **Judge, edit and check on no less than the session's own model and effort**, with the strongest at its highest for the outside review.
 - **Where `maintain-plugin:fresh-reader` cannot start**, as where the plugin is not loaded, give a general agent the text of `agents/fresh-reader.md`, with the plugin's real path in place of the variable, and `write-skills` to read first; where no agent can, say that one session edited and judged.

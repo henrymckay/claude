@@ -10,7 +10,7 @@ It loads before a review, an audit or a sweep of a skill, plugin or marketplace,
 | Go over the whole of it | Reads every file, makes every check that fits, and lists the faults worst first | Mending what it finds: `write-skills`, Settle what is asked | untested |
 | Check the split | Finds two plugins, skills or sections doing one job, a job with no home, a rule said both ways and a pointer that misleads | What makes a split right: `write-skills`, Give each job one home | untested |
 | Read the skills | Finds a description that no longer matches, a stale fact, an overfitted rule, a file that has grown and what a new model no longer needs | Whether a rule may then go: `write-skills`, Choose what it holds | untested |
-| Run the wiring | Runs each hook, manifest, agent and pointer rather than reading it | Shortening it: `write-skills`, Change it and lose nothing | untested |
+| Run the wiring | Runs each hook, manifest, agent and pointer rather than reading it | Shortening a file over its limit: `write-skills`'s `references/draw-the-map.md` | untested |
 | Hold the other files against today's repository | Finds a README, plan, start-up text or memory that is no longer true or has grown too long | — | untested |
 | Look through real use | Reads what sessions really did, for the skill that was skipped and never reported, and turns a decision that recurs into a default | How a trial build is run: `references/trial-build.md` | untested |
 | Run a sweep | Works through many reports in order of harm, makes every check whatever the brief names, and ends in one pull request | Settling each report: `write-skills`, Settle what is asked. Writing and scoring a test: `write-skills`'s `references/run-tests.md` | untested |

@@ -131,7 +131,7 @@ A tidy-up, a shortening or a rewrite takes the same steps; having no failing cas
 - **Never open a hidden test or an answer key while you may still edit the skill**; meeting one, stop reading and say so.
 - **End any change longer than a few lines, up to a whole plugin, with a fresh reader**: `maintain-plugin:fresh-reader`, a new one each time, given the need and both versions, never your reasoning (where it cannot start, see `review-plugin`, Run the agents).
   A rewrite, or several skills changed together, gets two, one holding old against new and one new against the need, which on one upgrade found six lost rules and twenty needs unmet.
-  An edit of a few lines needs only its diff reread and its case rerun, unless it changes a safety or money rule or answers a finding marked blocking.
+  An edit of a few lines needs no reader, only its diff reread, unless it changes a safety or money rule or answers a finding marked blocking.
 
 ## Use Anthropic's tools first
 

@@ -8,7 +8,7 @@ Each skill adds a trigger to miss and a description to a budget every plugin sha
 2. **Look for what already covers it**, be it a built-in command or setting, an installed plugin or a section of an existing skill, and use or extend that first.
    Before adding security machinery to a plugin, ask whether the vendor's own control covers it, and set that up instead: three sweeps of a home-made guard drew a finding each round, and it stopped 531 of 2,841 ordinary calls to catch 26 worth asking about, until it was removed.
 3. **Pick the lightest thing that meets it** (code.claude.com/docs/en/features-overview compares them):
-   - **nothing**, where Claude does it unasked or the need was one project's alone;
+   - **nothing**, where Claude does it unasked or the need will not come back;
    - **a line in `CLAUDE.md`** for a fact or rule wanted in every session;
    - **a hook, a permission rule or a setting** for what must happen or be refused every time, since a skill can only ask;
    - **a script** for a mechanical step that runs keep rewriting, since each rewrite is a fresh chance to get it wrong;
