@@ -37,5 +37,8 @@
       "source": "./plugins/run-project",
       "description": "Data storage, unattended jobs, free-tier deployment, messaging."
     }
-  ]
+  ],
+  "renames": {
+    "maintain-plugin": "develop-plugin"
+  }
 }
