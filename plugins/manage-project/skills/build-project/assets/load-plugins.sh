@@ -14,7 +14,7 @@
 repo='<owner>/<repo>'
 sha='<full 40-character commit SHA, reviewed>'
 marketplace='<marketplace name>'
-plugins='design-project maintain-plugin manage-project run-project structure-app write-code'
+plugins='design-project develop-plugin manage-project run-project structure-app write-code'
 
 settings="${CLAUDE_PROJECT_DIR:-$PWD}/.claude/settings.json"
 saved=

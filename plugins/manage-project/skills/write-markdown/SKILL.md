@@ -18,7 +18,7 @@ So **decide the audience first**, apply the universal rules, then the audience's
 - **Human-facing** — READMEs, docs, guides, changelogs, issue and PR descriptions.
 - **LLM-facing** — `SKILL.md`, `CLAUDE.md`, agent instructions, prompts, anything a model consumes as context.
 
-`write-skills` layers on this for authoring a skill.
+`write-plugin` has its own few rules for a skill's text.
 Three mistakes account for most weak Markdown: filler that restates what the context already fixes, prose where a heading or list would carry the structure, and polish aimed at the wrong reader.
 
 **In an existing project, match its house style** when adding to its documents, and apply this skill when starting, rewriting or restyling one, or when the user asks (`plan-project`, Pick up an existing project).

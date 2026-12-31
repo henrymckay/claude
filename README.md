@@ -41,10 +41,10 @@ Each plugin installs on its own and names any skill it needs from a plugin you l
   - [`run-unattended`](plugins/run-project/skills/run-unattended) runs a job nobody watches.
   - [`deploy-project`](plugins/run-project/skills/deploy-project) picks a free or near-free host for each artefact.
   - [`send-messages`](plugins/run-project/skills/send-messages) decides how a job reaches you.
-- **`maintain-plugin`** — keeping plugins like these healthy, yours or anyone's.
-  - [`write-skills`](plugins/maintain-plugin/skills/write-skills) decides whether a need wants a skill and how one is written.
-  - [`review-plugin`](plugins/maintain-plugin/skills/review-plugin) works through skill feedback and checks a plugin for drift.
-  - Three agents keep whoever edits a skill from judging it: `skill-tester`, `skill-editor` and `skill-reviewer`.
+- **`develop-plugin`** — making plugins like these and keeping them healthy, yours or anyone's.
+  - [`write-plugin`](plugins/develop-plugin/skills/write-plugin) makes or changes a plugin, a skill or whatever serves better, losing no rule.
+  - [`review-plugin`](plugins/develop-plugin/skills/review-plugin) works through skill feedback and checks a plugin for drift.
+  - One agent, `fresh-reader`, checks an edit it had no part in.
 
 ## 🛠️ Install
 
@@ -68,11 +68,11 @@ ln -s "$PWD/claude/instructions/symlinked.md" ~/.claude/CLAUDE.md
 > Never link `skills/` on a machine with the plugins installed.
 > Both together load every skill twice.
 
-With symlinks, merge the `Stop` entry of `maintain-plugin`'s [`hooks.json`](plugins/maintain-plugin/hooks/hooks.json) into `~/.claude/settings.json`.
+With symlinks, merge the `Stop` entry of `develop-plugin`'s [`hooks.json`](plugins/develop-plugin/hooks/hooks.json) into `~/.claude/settings.json`.
 
 ## 🎛️ Configure
 
-- **Feedback** — `/plugin configure maintain-plugin@henrymckay` sets `feedback` to `issues` (the default), `file` or `off`.
+- **Feedback** — `/plugin configure develop-plugin@henrymckay` sets `feedback` to `issues` (the default), `file` or `off`.
   Use `file` on a machine whose work must not reach a public tracker.
   `off` drops the rule, but not the check a small model makes after each reply.
 - **`CLAUDE.md`** — only your own rules with the plugins installed, since each plugin prints its skill list into sessions and working subagents, like the owner's [`installed.md`](instructions/installed.md); with symlinks, [`symlinked.md`](instructions/symlinked.md) adds the skill list, plugin map and feedback rule.
@@ -81,8 +81,8 @@ With symlinks, merge the `Stop` entry of `maintain-plugin`'s [`hooks.json`](plug
 
 From Anthropic's [official marketplace](https://github.com/anthropics/claude-plugins-official); each skill using one works without it.
 
-- **`skill-creator`** drafts and tests a skill and tunes its description, for `write-skills`.
-- **`plugin-dev`** checks hooks, manifests, agents and skills, for both `maintain-plugin` skills.
+- **`skill-creator`** drafts and tests a skill and tunes its description, for `write-plugin`.
+- **`plugin-dev`** builds and checks a plugin's other parts, for `write-plugin`.
 - **`commit-commands`** runs the commit and pull request flows `use-git` sets conventions for.
 - **`pyright-lsp`**, **`typescript-lsp`** and **`claude-security`** for type errors and security.
 
@@ -92,7 +92,7 @@ From Anthropic's [official marketplace](https://github.com/anthropics/claude-plu
 
 1. **Feedback** — when a skill steers Claude wrong, Claude files an issue labelled `skill-feedback` on the plugin's repository, or offers it in its report where you cannot push.
    A `Stop` hook sends Claude back if it forgot.
-2. **Sweep** — [`review-plugin`](plugins/maintain-plugin/skills/review-plugin) works through the open issues and runs every drift check, on schedule or when asked.
+2. **Sweep** — [`review-plugin`](plugins/develop-plugin/skills/review-plugin) works through the open issues and runs every drift check, on schedule or when asked.
    One you start also ends with a read-only review on the top model.
 3. **Pull request** — each sweep lands as one pull request whose body is its report.
 

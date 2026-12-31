@@ -13,9 +13,9 @@
       "description": "Design every surface a person meets and the data pipeline behind it, before either is built."
     },
     {
-      "name": "maintain-plugin",
-      "source": "./plugins/maintain-plugin",
-      "description": "Author skills and review any plugin for drift; capture skill gaps as they surface."
+      "name": "develop-plugin",
+      "source": "./plugins/develop-plugin",
+      "description": "Write skills and plugins from a need, keep improving them without a mess, and record skill gaps as they surface."
     },
     {
       "name": "manage-project",
@@ -37,5 +37,8 @@
       "source": "./plugins/run-project",
       "description": "Data storage, unattended jobs, free-tier deployment, messaging."
     }
-  ]
+  ],
+  "renames": {
+    "maintain-plugin": "develop-plugin"
+  }
 }

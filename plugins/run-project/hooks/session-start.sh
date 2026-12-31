@@ -91,8 +91,9 @@ rules() {
   cat "$dir/context.md"
   case "${CLAUDE_PLUGIN_OPTION_FEEDBACK:-issues}" in
     off) feedback= ;;
-    file) feedback="$dir/feedback-file.md" ;;
-    *) feedback="$dir/feedback-issues.md" ;;
+    issues) feedback="$dir/feedback-issues.md" ;;
+    # A mistyped setting keeps feedback on this machine, never in a public tracker.
+    *) feedback="$dir/feedback-file.md" ;;
   esac
   if [ -n "$feedback" ] && [ -f "$feedback" ]; then
     echo

@@ -12,7 +12,7 @@ Don't try to load it; decide yourself what it would have settled.
 At the end of a project or another sizeable job, hold the calls you made against this map and give in one report line those that could change the result, each a proposed decision (`setup-python`, in `structure-app`, not installed: …); a small job needs none of this.
 
 - `design-project`: `design-interface`, `design-pipeline`
-- `maintain-plugin`: `review-plugin`, `write-skills`
+- `develop-plugin`: `review-plugin`, `write-plugin`
 - `manage-project`: `build-project`, `choose-model`, `make-decisions`, `plan-project`, `retire-project`, `review-project`, `secure-project`, `use-git`, `write-markdown`
 - `run-project`: `deploy-project`, `run-unattended`, `send-messages`, `store-data`
 - `structure-app`: `setup-python`, `structure-python`, `write-entry-points`

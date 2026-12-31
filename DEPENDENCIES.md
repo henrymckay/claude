@@ -23,7 +23,7 @@ No credential is held in the repository.
 
 - **Claude Code 2.1.330** — the version the hooks, `build-project`'s start-up hook template and `secure-project`'s permission template were last proved on (2026-11-22, sweep 16); the plugins' session-start hooks were re-run on 2.1.358 (2026-12-28, sweep 23).
 - **`claude plugin validate --strict` and `claude plugin eval`** — the manifest check and the trigger suites, both from Claude Code.
-- **`python3`** — reads the marketplace list in `build-project`'s start-up hook inside a cloud session, Ubuntu 24.04's own.
+- **`python3`** — reads the marketplace list in `build-project`'s start-up hook inside a cloud session, Ubuntu 24.04's own; runs `write-plugin`'s `check_skill.py` and `show_plugin.py`, standard library only, both tested on 3.9 and 3.15 (2026-12-31).
 - **`sh`** — runs every plugin's `session-start.sh` and the start-up hook template; checked under `sh` and `dash`.
 - **`uv`** — runs `costs.py` and its tests as PEP 723 scripts; Python 3.12 or later for those.
 - **`git` and `gh`** — branches, pull requests and issues.
