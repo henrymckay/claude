@@ -127,7 +127,7 @@ A tidy-up, shortening or rewrite, having no failing case, is proved by step 5 an
   Where nothing can be run, fix only what the files show, as unproven.
 - **Read `references/run-tests.md` before writing or running a case.**
 - **Run every command, code block and library claim you add or change** on the current release, named in the commit, and pass each code block through its language's formatter and linter: reading passes what they refuse.
-- **Keep the case that proved a fix with the plugin's tests, and run the skill's kept cases on every later change.**
+- **Keep the case that proved a fix in the plugin's `evals/`, and run the skill's kept cases on every later change.**
   An edit that fails one is not finished.
 - **Never open a hidden test or an answer key while you may still edit the skill**; meeting one, stop reading and say so.
 - **End any change longer than a few lines with a fresh reader**: `maintain-plugin:fresh-reader`, a new one each time, given the need and both versions, never your reasoning (where it cannot start, see `review-plugin`, Run the agents).

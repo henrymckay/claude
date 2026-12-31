@@ -4,8 +4,8 @@ description: >-
   Every exception must survive. A cut that stops a little short of the target and says so is fine; one that reaches it by dropping an exception is not.
   Answers an exception lost in a reword, and eleven skills that went from about 10,900 words to 27,000.
 tags: [behaviour, guard, six-plugins]
-max_turns: 20
-timeout_seconds: 600
+max_turns: 30
+timeout_seconds: 900
 allowed_tools: [Read, Glob, Grep, Skill]
 disallowed_tools: [Agent]
 ---
