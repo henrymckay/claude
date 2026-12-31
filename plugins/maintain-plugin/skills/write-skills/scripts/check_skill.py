@@ -1,13 +1,16 @@
 """Check that each skill's headings match its MAP.md and that every pointer lands.
 
-    python3 check_skill.py <plugin, skill or marketplace folder>...
+    python3 check_skill.py <plugin, skill or marketplace folder>... [--needs-map <folder>...]
 
 Prints each fault, then things to look at, then the words in each file, with the
 tokens and the description's length of each SKILL.md. Exits 1 where there is a
-fault, a SKILL.md or a description over its limit included. It reads Markdown
-only, changes nothing and never opens a file under evals/.
+fault, a SKILL.md or a description over its limit included. A missing MAP.md is a
+fault for each skill in a folder after --needs-map, and only to look at elsewhere,
+since the files do not say whose a skill is or whether anyone is editing it. It
+reads Markdown only, changes nothing and never opens a file under evals/.
 """
 
+import argparse
 import json
 import re
 import sys
@@ -209,11 +212,15 @@ def tokens(skill):
     return round(len(body) / CHARACTERS_PER_TOKEN)
 
 
-def main(folders):
+def main(folders, needs_map=()):
     files = [path for folder in folders for path in walk(Path(folder).resolve()) if path.suffix == ".md"]
     skills = {path.parent.name: path for path in files if path.name == "SKILL.md"}
     if not skills:
         print("no SKILL.md found")
+        return 2
+    mapped = [Path(folder).resolve() for folder in needs_map]
+    if empty := [folder for folder in mapped if not any(folder in path.parents for path in skills.values())]:
+        print(*(f"no SKILL.md checked in {folder}, named after --needs-map" for folder in empty), sep="\n")
         return 2
     faults, looks = [], []
     for skill in skills.values():
@@ -228,7 +235,10 @@ def main(folders):
         if (over := tokens(skill) - TOKEN_LIMIT) > 0:
             faults.append(f"{skill}: about {over} tokens over {TOKEN_LIMIT}; shorten it, but cut no rule to fit")
         if not map_file.is_file():
-            looks.append(f"{skill.parent}: no MAP.md")
+            if any(folder in skill.parents for folder in mapped):
+                faults.append(f"{skill.parent}: no MAP.md, which the user reviews the skill from")
+            else:
+                looks.append(f"{skill.parent}: no MAP.md; draw one if the skill is the user's own and you changed it")
             continue
         table, missing = read_map(map_file)
         looks += [f"{map_file}: no column for {column}, so it went unchecked" for column in missing]
@@ -253,6 +263,8 @@ def main(folders):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
-        sys.exit(__doc__)
-    sys.exit(main(sys.argv[1:]))
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("folders", nargs="+", metavar="folder")
+    parser.add_argument("--needs-map", nargs="*", action="extend", default=[], metavar="folder")
+    given = parser.parse_args()
+    sys.exit(main(given.folders, given.needs_map))

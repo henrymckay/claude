@@ -18,8 +18,8 @@ On another owner's plugin, stop at the findings: change and post nothing unasked
 
 ## Go over the whole of it
 
-Asked to review a skill or plugin, or whether one is still right or ready for others, read every file, then make every check in the next five sections that fits, by running it where it can be run.
-Give the findings worst first, each verified or inferred.
+Asked to review a skill or plugin, or whether one is still right or ready for others, read every file, then make every check in the next five sections that fits, running it where you can.
+Give the findings worst first, each verified or inferred, then each check left out and why.
 On the user's own plugin, then settle each as a report (`write-skills`, Settle what is asked).
 
 ## Check the split
@@ -28,8 +28,8 @@ Hold every level there is to `write-skills`, Give each job one home:
 
 - **The plugins of a marketplace**: read their manifests' descriptions side by side for a job two of them name or none does.
 - **The skills of a plugin**: read the opening lines of their maps side by side, then write a handful of the user's typical prompts and say which descriptions claim each.
-- **The sections of a skill**: each does its row's job, all of it and no other section's; on the user's own plugin a missing map is a fault.
-- **What is said twice, or both ways**: grep each load-bearing rule's key words, and read side by side the skills that meet.
+- **The sections of a skill**: each does its row's job, all of it and no other section's.
+- **What is said twice, or both ways**: grep each load-bearing rule's key words, and read side by side each skill with its references and the skills that meet.
 - **Pointers**: each target still says what its pointer claims, a skill that names one in another plugin still reads correctly without it, and a toolchain's commands stay in the skill that owns the toolchain.
 
 ## Read the skills
@@ -46,7 +46,7 @@ Hold every level there is to `write-skills`, Give each job one home:
 A hook, an agent or a link can read well and not work.
 
 - **Every manifest validates**: `claude plugin validate --strict` on the marketplace and on each plugin, every plugin folder listed in `marketplace.json`, every skill in exactly one plugin.
-- **Maps and pointers land, and no `SKILL.md` or description is over its limit**: `python3 "${CLAUDE_PLUGIN_ROOT}/skills/write-skills/scripts/check_skill.py" <plugin folder>`, which also prints each file's word count and each description's length.
+- **Maps and pointers land, and no `SKILL.md` or description is over its limit**: `python3 "${CLAUDE_PLUGIN_ROOT}/skills/write-skills/scripts/check_skill.py" <plugin folder>`, with `--needs-map <plugin folder>` after it on the user's own, where a missing map is a fault; it also prints the word counts and description lengths.
 - **Each hook runs**: pipe the start-up script a `SessionStart` and a `SubagentStart` input (`{"session_id":"x","hook_event_name":"SubagentStart","agent_id":"a"}`) and read what it prints, the second as valid JSON.
   Past 10,000 characters Claude Code hands over a file path instead.
   A prompt hook is checked by the message that should trip it.
@@ -103,7 +103,7 @@ For several reports at once, or a regular sweep of the user's own plugins, month
 
 - **Give each one job, the files it needs and an expected cost**, check what it spent before starting the next, and stop one that passes twice its figure by default (2026-12), which allows for a poor estimate but not a runaway, the outside review excepted.
 - **One editor holds a skill at a time**; editors on different skills work side by side only in a worktree each, on branches from `main`.
-- **Judge, edit and check on no less than the session's own model and effort**, with the strongest at its highest for the outside review.
+- **Judge, edit and check on no less than the session's own model and effort**.
 - **Where `maintain-plugin:fresh-reader` cannot start**, as where the plugin is not loaded, give a general agent the text of `agents/fresh-reader.md`, with the plugin's real path in place of the variable, and `write-skills` to read first; where no agent can, say that one session edited and judged.
 - **In a headless run, keep agents in the foreground**, with `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` as backstop, since the run can end before they do.
 
@@ -123,7 +123,7 @@ For several reports at once, or a regular sweep of the user's own plugins, month
 ## Record the sweep
 
 - **Commit each skill's fixes together and apart from other skills'**, not one per fix as `review-project` asks, so that they are read as one, with its word count before and after, from `wc` and not from memory.
-- **The pull request's body is the report** (`write-skills`, Report), the user's part on one screen with the number of the plan's decisions still unsigned; it adds every claim marked re-run or only read, every check by name as done or skipped with why, the cost against the budget, the outside review's apart, and, for the next sweep to compare, every file's word count, description's length and plugin's always-on cost, with why any grew.
+- **The pull request's body is the report** (`write-skills`, Report), the user's part on one screen with the number of the plan's decisions still unsigned; it adds every claim marked re-run or only read, every check by name as done or skipped with why, the cost against the budget, the outside review's apart, and, for the next sweep, each size that Read the skills compares, with why any grew.
 - **Three records**, each made where missing in the user's own repository only: `DEPENDENCIES.md` (what the plugins need, each hook's interpreter with the oldest version it supports, the Claude Code version the hooks were last proved on, the tracker, any scheduled task by name and never its id), `costs.csv` (a row per model for each sweep, trial build and outside review, from its transcripts or, marked in a `source` column, from `claude plugin eval`, an unknown figure left blank and never guessed) and `verification.csv` (a dated result for each thing the plan says is verified).
   No fact sits in two, and no summary across them is kept.
 

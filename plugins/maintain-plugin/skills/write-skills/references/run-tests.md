@@ -7,7 +7,7 @@ Facts here were checked against those docs on 2026-12-30.
 
 ## Write a case
 
-- **Write it before the edit, from a real failure and never from the fix**, in the user's everyday words and a made-up subject any reader knows, keeping the failure's shape and never the user's data, since a plugin may be public.
+- **Write it before the edit, from a real failure and never from the fix**, named for what it guards, in the user's everyday words and a made-up subject any reader knows, keeping the failure's shape and never the user's data, since a plugin may be public.
 - **Let the prompt give away nothing the skill is there to say**: where the prompt states a rule, following it shows the rule neither to work nor to be needless.
 - **Give it the conditions of the failure**: every plugin installed, or a scaffold with the work half done.
 - **Ask whether a bad skill could pass it, whether a good one could fail it, and whether the user would care about what it measures**; rewrite one that fails any of the three.
@@ -26,7 +26,7 @@ Facts here were checked against those docs on 2026-12-30.
 ## Lock it before the edit
 
 A case is locked once somebody other than its writer has checked it: by seeing it fail today for the reason the report gives or, for a new suite, by a `maintain-plugin:fresh-reader`.
-After that the skill's editor never changes it, and the report lists each change anyone else makes.
+After that it changes only where it was wrong, never by the skill's editor, and the report lists each change.
 
 **Keep some of a suite hidden** from whoever edits, about a quarter by default (2026-12), so that an edit fitted to the visible cases shows: in a folder outside the repository, whose path comes from the prompt or your own memory and is never written in the repository.
 Whoever runs the hidden cases copies them into a scratch copy of the plugin, deletes it afterwards, checks that `git status --short` shows nothing new and returns only names and scores.
@@ -60,6 +60,7 @@ claude plugin eval . --case <name> --runs 3 --model <model> --judge-model sonnet
 ## Read the scores
 
 - **Take them from `aggregate-result.json`**, on the result graders alone, with the cost of a run beside each; flag a case with the same result at more than twice plain Claude's cost.
+- **Give each version, old and new, three more runs where the result is closer than `SKILL.md`, Prove it, asks for.**
 - **Read why plain Claude failed before counting a win**, since a command the sandbox blocks fails on both sides and flatters whichever got round it.
 - **Rerun a case that scores 0 at no cost with an API or timeout note**: it never reached the model.
 - **Return every score**, "not run" for a case that was not, each failing grader's words as printed, the commands and the result files, and never explain a failure away.

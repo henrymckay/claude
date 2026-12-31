@@ -2,7 +2,7 @@
 
 How a sweep is judged by a reader who took no part in it.
 
-End with one read-only review by a fresh `maintain-plugin:fresh-reader`, given the diff, the plan, the last such review's proposals, the table of skills loaded and the questions below, and none of the sweep's reasoning: twelve sweeps passed their own checks while one found unproven claims graded proven.
+End with one read-only review by a fresh `maintain-plugin:fresh-reader` on the strongest model at its highest effort, given the diff, the plan, the last such review's proposals, the table of skills loaded and the questions below, and none of the sweep's reasoning: twelve sweeps passed their own checks while one found unproven claims graded proven.
 Ask for no tidy-ups, set no spending cap, and skip it only with a reason in the report.
 
 Ask the same questions each time, so answers can be compared:

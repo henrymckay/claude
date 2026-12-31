@@ -24,7 +24,7 @@ Read a command's `--help` rather than recall its flags, and propose a missing to
 ## Write a reference or a script
 
 - **A reference holds mechanics too long for the skill, a rare case or a worked trap**, and the skill says at the step that needs it when to read it.
-  It restates no principle and lists no API: either buries the real traps in filler.
+  It lists no API, since a list of one buries the real traps in filler.
 - **A script goes in the skill's `scripts/`**, and the step that needs it gives the command.
 
 ## Write an agent

@@ -66,10 +66,10 @@ SKILL_FILE, MAP_FILE = "skills/write-letters/SKILL.md", "skills/write-letters/MA
 TONE = "skills/write-letters/references/tone.md"
 
 
-def check(changes=()):
-    """The exit code and output for the right plugin with (file, old, new) changes made."""
+def check(changes=(), *, files=FILES, needs_map=()):
+    """The exit code and output for a plugin, the right one by default, with (file, old, new) changes made."""
     with tempfile.TemporaryDirectory() as folder:
-        files = dict(FILES)
+        files = dict(files)
         for name, old, new in changes:
             assert old in files.get(name, ""), old
             files[name] = files[name].replace(old, new)
@@ -79,7 +79,7 @@ def check(changes=()):
             path.write_text(text, "utf-8")
         printed = io.StringIO()
         with contextlib.redirect_stdout(printed):
-            code = check_skill.main([folder])
+            code = check_skill.main([folder], needs_map=[Path(folder, name) for name in needs_map])
         return code, printed.getvalue()
 
 
@@ -111,6 +111,30 @@ class CheckSkill(unittest.TestCase):
                 code, printed = check(changes)
                 self.assertEqual(code, 1, printed)
                 self.assertIn(fault, printed)
+
+    def test_a_missing_map_is_a_fault_only_where_one_is_needed(self):
+        # One skill was edited, the other nobody touched, and neither has a map.
+        other = {"skills/pack-boxes/SKILL.md": "---\nname: pack-boxes\ndescription: Packs.\n---\n\n# Pack boxes\n"}
+        files = {name: text for name, text in FILES.items() if name != MAP_FILE} | other
+        for needs_map, code, faults, looks in (
+            ((), 0, [], ["pack-boxes", "write-letters"]),
+            (("skills/write-letters",), 1, ["write-letters"], ["pack-boxes"]),
+            ((".",), 1, ["pack-boxes", "write-letters"], []),
+        ):
+            with self.subTest(needs_map):
+                found, printed = check(files=files, needs_map=needs_map)
+                self.assertEqual(found, code, printed)
+                for kind, names in (("FAULT", faults), ("look ", looks)):
+                    said = [line for line in printed.split("\n") if line.startswith(kind) and "no MAP.md" in line]
+                    self.assertEqual([line.split(":")[0].split("/")[-1] for line in said], names, printed)
+
+    def test_a_needed_map_that_is_there_passes(self):
+        self.assertEqual(check(needs_map=("skills/write-letters",))[0], 0)
+
+    def test_a_folder_named_as_needing_a_map_must_hold_a_skill(self):
+        code, printed = check(needs_map=("skills/write-leters",))
+        self.assertEqual(code, 2, printed)
+        self.assertIn("write-leters", printed)
 
     def test_a_skill_longer_than_a_compaction_gives_back_is_a_fault(self):
         for words, code in ((2900, 0), (3100, 1)):

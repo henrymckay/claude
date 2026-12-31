@@ -5,7 +5,7 @@ The fixed forms of the user's own library, so its skills read alike.
 ## Name a skill
 
 A few kebab-case words, verb first, so the name says when Claude reaches for it: `write-tests`, not `testing-guide`.
-Each is `skills/<name>/SKILL.md` with any `references/`, `scripts/` and `assets/`; `skills/` stays flat, since the name already classifies it.
+Each is `skills/<name>/SKILL.md` with its `MAP.md` and any `references/`, `scripts/` and `assets/`; `skills/` stays flat, since the name already classifies it.
 A plugin is named verb first too.
 
 Use one of these prefixes where it fits, else the plain verb for the job (`secure-project`):
