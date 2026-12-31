@@ -19,7 +19,7 @@ Three mistakes account for most surfaces that look primitive: a framework's defa
 A fourth accounts for most that read badly: a surface with no screen — an alert, a help page, an error body — written last, in the words the code happened to have, when it is what the owner reads most.
 
 - **Wrong** — the dashboard's tests pass and the build is ticked; nobody opened it, and it ships in the framework's default blue on white with a grey chart that stays white in dark mode.
-- **Right** — the tokens are written first, every screen is screenshotted at desktop and phone width in light and dark, and a fresh reader scores those screenshots against the criteria before the tick.
+- **Right** — the tokens are written first, every screen is screenshotted at desktop and phone width in light and dark, and a fresh reader scores those screenshots against the criteria before the handover.
 
 **Technology-neutral here.** The web specifics live in `references/web.md`, the Python frameworks' in `references/python.md`; each surface without a screen has its own reference, named in Set the bar.
 
@@ -29,7 +29,7 @@ A fourth accounts for most that read badly: a surface with no screen — an aler
 
 Every surface a project ships aims at a best-in-class version of its kind, and the plan says so (`plan-project`).
 **Ambition is finish, presentation and completeness of what was asked, never extra features or extra risk**: nothing here loosens `secure-project`, the rule against outward action with nobody present (`work-alone`), or building only what the plan needs, and a fix that would is reported, not made.
-The bar per kind of surface, each a summary of the criteria the evaluator checks; the surfaces without a screen get their depth, and their criteria in full, in a reference each:
+The bar per kind of surface, each a summary of its criteria; the surfaces without a screen get their depth, and their criteria in full, in a reference each:
 
 - **Dashboard** — the house system below in full, answer first, every state designed, light and dark, usable at phone width; each control answers within 200 ms on the real data where the browser holds it, within a second where it waits on a server.
 - **Web page or static site** — the same tokens; one characteristic thing first, not a generic hero; body text under 80 characters a line; a title, a description and a favicon; loads fast from a cold cache.
@@ -140,12 +140,12 @@ Read that against Defaults to avoid and change what is generic; then build the t
 - **The API** — the route table with one real response and one error body.
 - **The README** — its outline and the picture it opens with.
 
-A sample written first is the design: it shows a wording or a missing field while it costs a line to change, and the tests and the evaluator then hold the code to it.
+A sample written first is the design: it shows a wording or a missing field while it costs a line to change, and the tests and the review then hold the code to it.
 
 ## Look at it running
 
 **Judge a surface only from the running thing.** A dashboard is screenshotted at 1440 by 900 and 390 by 844, light and dark, each screen after its data has drawn; a command or an API is judged from a realistic session's transcript.
-Look at every screenshot yourself as you build and fix what reads wrong; a fresh evaluator then scores them (`review-project`, Have a page used), pass or fail with evidence:
+Look at every screenshot yourself as you build and fix what reads wrong; a fresh evaluator scores the finished screens (`review-project`, Have it read), pass or fail with evidence:
 
 1. **Answer first** — the first screen shows the numbers the plan's screen list names within the top 900 px at desktop width.
 2. **House look** — colours, type, radii and spacing come from the tokens in both schemes; nothing in Defaults to avoid shows.

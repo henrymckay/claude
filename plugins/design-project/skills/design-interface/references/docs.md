@@ -16,7 +16,7 @@ A README is the front page of the project for everyone but its builder, read top
 7. **Develop** — set-up, the suite, the hooks, the release, and a link to `PLAN.md` for the decisions and why (`write-markdown`'s `references/for-humans.md`).
 
 - **The first screen of the README answers "what is it and does it work"**: the sentence, the picture and the status, before any install line.
-- **A picture is regenerated when its surface changes**, from the evaluator's last round or a scripted capture, never a stale screenshot of a screen that has moved; its alt text says what it shows.
+- **A picture is regenerated when its surface changes**, from the latest `evaluation/` screenshots or a scripted capture, never a stale screenshot of a screen that has moved; its alt text says what it shows.
 - **Every command is copied from a run**, and every output shown is what that run printed, trimmed but not invented.
 - **No badges but the ones a reader acts on** — the release, the last run's status; a row of shields is template chrome (`SKILL.md`, Defaults to avoid).
 

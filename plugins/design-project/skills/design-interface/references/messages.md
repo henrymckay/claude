@@ -36,7 +36,7 @@ A digest is read once a day or once a run, at leisure, in a mail client or a cha
 ## Preview before sending
 
 Give every kind of message a preview: a `--preview` option on the command that sends, or a `preview` command, printing exactly what would go out — title, priority, tags, click target, body, and the attachment's path — with nothing sent.
-The plan's Interface carries one sample of each kind in that form (`SKILL.md`, Plan the design before the code), the tests assert the preview of a fixed case, and the evaluator judges from previews, so a message is designed and checked without spamming the reader's phone.
+The plan's Interface carries one sample of each kind in that form (`SKILL.md`, Plan the design before the code), the tests assert the preview of a fixed case, and the review judges from previews, so a message is designed and checked without spamming the reader's phone.
 
 ## Judge it
 
