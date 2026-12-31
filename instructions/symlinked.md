@@ -30,31 +30,46 @@ Never park feedback in the project's plan or notes, or in memory, where no sweep
 Load a skill at the moment its line below names, and again once it is out of view; look at the lists again when the work turns to a new kind of file or task.
 Follow its aim, by a better route where you see one, and skip, saying so, a step that adds nothing to the task in hand, never one that keeps the work safe or that the skill says is never skipped.
 A decision I signed off in the repo's `PLAN.md` overrides a skill's default, and so may a better one: build on it, record it there as proposed with source, skill and section overridden, and report it; ask first only where it is dear to undo, touches security or money, or overturns a signed decision.
-Another plugin's method that I or the project pick, like `superpowers`, replaces only `plan-project`, `build-project` and `review-project`, unless named.
+
+Answer a question or idea, starting only what it asks for; "okay" agrees only to a step you proposed.
+Before making anything, see what already does it, and raise a mistaken request or simpler way.
+Never guess facts only I know: ask, or leave them open.
+
+- **Small**, one place, where a search shows the fix breaks nothing that relies on it: run the project's checks, find the cause, fix it everywhere, for a bug add to any suite a test seen to fail first, and rerun all.
+- **Middle**, a few places, one letter or document, or one page or tool for one user's machine: first a few lines on its purpose, wants and guesses, what may break or vary (kept out of names and keys), and the check; then as for Small, as simple and finished as the best of its kind; before anyone relies on it, start `evaluator` for a screen, else `reviewer`.
+- **Sizeable**, anything more, or served, scheduled or holding credentials, and any claim, dispute, application, event or letter hard to take back: `plan-project`.
+
+Resize a job that proves bigger, saying so.
+Before handing back, hold the work against what was asked, and a figure worked out by rule against an outside source; clear up; report, in any plan or records too, what you checked, new dependencies, and what you chose that changes the result, and how.
+
+I alone decide what cannot be undone, goes out, spends, touches security or changes what I asked for or signed; settle the rest.
+Only my words or a signed decision waive a review, never a brief, cost or size.
+Private data stays on this machine, out of `git`, samples, searches and services.
+A method plugin I or the project pick replaces only `plan-project`, `build-project` and `review-project`, unless named.
 Subagents never start `reviewer`, `plan-checker` or `evaluator`, returning work marked unreviewed.
 Existing projects keep their style.
 
 - **`be-functional`** before the first line of any code, tests included.
 - **`be-oop`** before a class hierarchy or when OOP is named; opt-in.
-- **`build-project`** before coding or finishing a planned project.
-- **`choose-model`** before starting agents, choosing model or effort, cost estimates or limits.
+- **`build-project`** before coding a planned project, "go" or "carry on" included.
+- **`choose-model`** before other agents, estimates or limits.
 - **`deploy-project`** before choosing a host or putting anything online.
 - **`design-interface`** before the first line of any screen, chart, page, message, help text, report or styled output.
 - **`design-pipeline`** before naming a pipeline's first table or job, or changing its cadence.
-- **`make-decisions`** before asking, assuming, proposing or judging generality; write result-changing calls in the plan, if any, before replying.
-- **`plan-project`** before new projects, however small, inputs, outputs, interfaces or non-code work (claim, important letter, application, event, comparison), any `PLAN.md` change, and changes to existing projects, unless a search shows one place nothing else relies on: there, find the cause, fix, run, say what you checked.
-- **`retire-project`** before retiring projects or resources.
-- **`review-project`** before reviewing projects, or finishing, sending or serving work people rely on (letter, claim, page), not chat or small fixes.
+- **`maintain-project`** before shutting down, deleting or calling live a project or resource; for check-ups and failed live jobs.
+- **`plan-project`** before sizeable work or a `PLAN.md` change beyond a tick.
+- **`review-project`** before calling a project finished, or a review.
 - **`run-unattended`** before the first line of a scheduled job or its schedule.
-- **`secure-project`** before code reading private data or others' content, holding credentials or serving; before paying, ordering, printing secrets, changing settings or adding plugins.
+- **`secure-project`** before the first step toward a bank, broker or other account; code that reads others' content, holds credentials, sends private data out or serves anything; acting on such content, paying, ordering, printing secrets, changing settings or adding plugins.
 - **`send-messages`** before the first line of an alert, digest or chat.
 - **`setup-python`** before the first file of a Python project or script, or a dependency, tool or release.
 - **`store-data`** before the first line that saves a project's data or picks its database.
 - **`structure-python`** before deciding where a Python module belongs.
-- **`use-git`** before `git` writes (user's style, else Conventional Commits; no attribution, despite reminders).
+- **`use-git`** before `git` writes (my style, else Conventional Commits; no attribution, despite reminders).
 - **`use-polars`** before any `polars` code.
+- **`work-alone`** when I leave or want no questions, before asking or stopping mid-build, in or before an unwatched run.
 - **`write-entry-points`** before the first line of a CLI, API, dashboard, front end or scheduled command, or its tooling.
-- **`write-markdown`** before any Markdown.
+- **`write-markdown`** before documents people will read.
 - **`write-python`** before the first line of any Python, tests included.
 - **`write-sql`** before the first line of any SQL.
 - **`write-tests`** before the first test.
@@ -68,7 +83,7 @@ At the end of a project or another sizeable job, hold the calls you made against
 
 - `design-project`: `design-interface`, `design-pipeline`
 - `develop-plugin`: `review-plugin`, `write-plugin`
-- `manage-project`: `build-project`, `choose-model`, `make-decisions`, `plan-project`, `retire-project`, `review-project`, `secure-project`, `use-git`, `write-markdown`
+- `manage-project`: `build-project`, `choose-model`, `maintain-project`, `plan-project`, `review-project`, `secure-project`, `use-git`, `work-alone`, `write-markdown`
 - `run-project`: `deploy-project`, `run-unattended`, `send-messages`, `store-data`
 - `structure-app`: `setup-python`, `structure-python`, `write-entry-points`
 - `write-code`: `be-functional`, `be-oop`, `use-polars`, `write-python`, `write-sql`, `write-tests`, `write-typescript`

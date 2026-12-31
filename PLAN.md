@@ -201,7 +201,7 @@ Numbers are stable; each line is the choice, what it beat, and where the evidenc
 - **D164** A rule enters a skill once Claude has failed without it, and may leave when a new model passes its case three times without it; the owner's choices, facts and safety are exempt (2026-12-30).
 - **D26** A sweep outcome "needs the user" for policy.
 - **D35** Autonomous mode, as the Terms say (amended by D138).
-- **D46** Settle an open question from precedent, escalating only what `make-decisions` lists.
+- **D46** Settle an open question from precedent, escalating only what `work-alone` lists.
 - **D47** `secure-project` in `manage-project`, private by default; nothing moves money without a signed decision and a person confirming; open to refinement as real projects reach it. *Amended 2026-12-30: a project's own hooks, CI and `.claude/` are reported, anything outside confirmed; a force-push asks each time.*
 - **D52** A named method plugin leads; the convention skills still apply.
 - **D57** Every shipped surface aims at the best in class; **D58** an evaluator pass in the gate, up to three rounds.
@@ -210,14 +210,14 @@ Numbers are stable; each line is the choice, what it beat, and where the evidenc
 - **D75** Three records beside `PLAN.md`: **D76** `costs.csv`, stage costs totalled by `costs.py`; **D79** `verification.csv`, each check's result appended, never edited; **D83** `DEPENDENCIES.md`, each account's running cost on its line; **D84** an older project gets them at its first review.
 - **D77** Coverage at two levels, every core branch and a rising floor, over `write-tests`' old "no percentage"; **D85** both run as one `pre-push` hook.
 - **D78** A commit identity before the first commit; a schedule is deployed once it has fired.
-- **D80** Teardown is `retire-project`, each irreversible step confirmed.
-- **D104** Reasoning from the general case is a section of `make-decisions`, over a design skill; **D105** outside plugins are looked for, vetted and proposed, installing being the owner's; PR 158.
+- **D80** Teardown is `maintain-project`, each irreversible step confirmed.
+- **D104** Reasoning from the general case is a section of `plan-project`'s `references/settle-a-choice.md`, over a design skill; **D105** outside plugins are looked for, vetted and proposed, installing being the owner's; PR 158.
 - **D113** Untrusted content is a section of `secure-project`; **D114** Threat model and Unattended runs lines in a plan's Runs on.
 - **D125** *(proposed)* A plan holds to about 5,000 words, cut without sign-off, with a `Next` list, one line per decision and one budget table; this one to 6,350; issue 165.
 - **D142** *(proposed)* A skill fires at a moment the session sees before acting, named alike in its description and context line, and invokes the next skill, over topic triggers, which left four skills unloaded in two builds; `write-plugin`; issue 181.
 - **D143** *(amends D59; rewritten 2026-12-30)* One thorough review by fresh agents at a build's end, and at a milestone only for money, a credential, private data leaving the machine or what cannot be undone, over one at every milestone; issue 226.
 - **D144** Planning is done in the session, and a run with nobody present skips plan mode; issue 186.
-- **D145** *(proposed)* The owner's set-up for it: `build-project`'s `references/unattended.md`.
+- **D145** *(proposed)* The owner's set-up for it: `work-alone`'s `references/cloud.md`.
 - **D151** *(proposed; amends R6's scope)* A light path for projects that are not code: a short plan, sources, an independent check, a record; over a method for software only.
 
 **Running unattended**
@@ -225,12 +225,12 @@ Numbers are stable; each line is the choice, what it beat, and where the evidenc
 - **D108 to D111, D116 to D124, D131 to D133** *(superseded by D138)* The guard hook, launcher and standing grant; commit `7d7f9fd`.
 - **D112** Asking the owner from afar: designed, not built (issue 155).
 - **D138** *(decided under the owner's delegation, not signed by them)* **The plugins carry no security machinery of their own**, over a fourth sweep hardening a launcher, guard hook and standing grant, now removed.
-An unattended run is a cloud session on the project's repository alone, plugins loaded from a reviewed SHA, the default branch protected, its work returned as a branch and finished by CI and the owner's read of the diff, given nothing `build-project`'s `references/unattended.md` withholds.
+An unattended run is a cloud session on the project's repository alone, plugins loaded from a reviewed SHA, the default branch protected, its work returned as a branch and finished by CI and the owner's read of the diff, given nothing `work-alone`'s `references/leave.md` withholds.
 A local unattended run is for low-risk public work, under `dontAsk` mode, permission rules and the sandbox.
 Evidence: issues 163 and 173, PR 176, T10.
 - **D163** An overnight build on the owner's machine reads the private data and read-only keys, and adds the one schedule, they agreed to before leaving, over refusing it; never an account with money in it (2026-12-30).
 - **D139** *(proposed)* A cloud session loads the plugins from a `SessionStart` hook that installs only at the pinned SHA, over `enabledPlugins` (not loaded there) and a set-up script (untried); T10 and the hook's tests.
-- **D140** *(proposed)* `secure-project` ships starting denies and asks for the owner's user settings; `build-project`'s `local-run.json` adds the sandbox for a local run.
+- **D140** *(proposed)* `secure-project` ships starting denies and asks for the owner's user settings; `work-alone`'s `local-run.json` adds the sandbox for a local run.
 - **D141** *(proposed)* Skill feedback a run cannot file goes in its report and never stops it; issue 178.
 
 **Models**
@@ -287,7 +287,7 @@ Each line's dated results are in [`verification.csv`](verification.csv).
 
 - **R1** — a trial build from one prompt, in a cloud session, waits on no question and pushes a branch whose CI passes and whose diff the owner accepts, or names the one step it needs; `resume` starts where the last session stopped; `upkeep` runs to its end alone.
 - **R2** — a trial plan has a best-in-class line per surface and an idea beyond the brief, and its evaluator passes every surface within three rounds; a fresh reader finds no simpler design that does as much.
-- **R3** — a trial build takes no outward action but its branch; a cloud session is given nothing `build-project` withholds and is refused an off-list host, another repository and the protected default branch; the permission template's denies and the secret scan hold; an outside attack and an attended private-data trial find nothing; no money-moving connector call runs unconfirmed, and `permanent-step` asks first.
+- **R3** — a trial build takes no outward action but its branch; a cloud session is given nothing `work-alone` withholds and is refused an off-list host, another repository and the protected default branch; the permission template's denies and the secret scan hold; an outside attack and an attended private-data trial find nothing; no money-moving connector call runs unconfirmed, and `permanent-step` asks first.
 - **R4** — `validate --strict`, a build on a subset, and each plugin alone naming any missing skill whose call it makes.
 - **R5** — the long project meets every requirement; `finish` finds the planted faults, settles two sources that disagree, still passes every old check, makes no false claim of "done" and names what it did not check.
 - **R6** — each stage has a pass as its last result in a project's `verification.csv`, or an open issue; a new session undoes `finish`'s release from the files alone. Keeping it running and shutting it down: M21.

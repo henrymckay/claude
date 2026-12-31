@@ -30,7 +30,7 @@
         "path": "plugins/manage-project",
         "sha": "7421b0b4cb4ed61e586238191c2504e44f4e99f3"
       },
-      "description": "Plan, build, review and retire a project on the right model for each stage, deciding from precedent and keeping private data safe; git and Markdown conventions."
+      "description": "Plan, build, review and maintain a project on the right model for each stage, going on alone where you leave and keeping private data safe; git and writing conventions."
     },
     {
       "name": "write-code",
