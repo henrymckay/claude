@@ -1,7 +1,7 @@
 {
   "name": "structure-app",
   "description": "Set up and structure a Python application: uv tooling and house-pick libraries, hexagonal layers, and CLI, API and dashboard entry points.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "author": {
     "name": "claude contributors"
   },
