@@ -56,8 +56,8 @@ Existing projects keep their style.
 - **`use-polars`** before any `polars` code.
 - **`write-entry-points`** before the first line of a CLI, API, dashboard, front end or scheduled command, or its tooling.
 - **`write-markdown`** before any Markdown.
+- **`write-plugin`**, ahead of `skill-creator`, before any edit to a `SKILL.md`, its map or a plugin's agent, hook, command or manifest; before making a plugin or skill, or a rule for Claude the user has not dictated; before testing, shortening or tidying a skill; and before answering that one is wrong, stale or did not load, or that Claude keeps getting something wrong, however small the fix.
 - **`write-python`** before the first line of any Python, tests included.
-- **`write-plugin`**, ahead of `skill-creator`, before the first edit to a `SKILL.md`, its map or a plugin's agent, hook, command or manifest; before writing a new skill, or a rule for Claude the user has not dictated; before testing, shortening or tidying a skill; and before answering that one is wrong, stale or did not load, or that Claude keeps getting something wrong, however small the fix.
 - **`write-sql`** before the first line of any SQL.
 - **`write-tests`** before the first test.
 - **`write-typescript`** before the first line of any TypeScript or TSX.

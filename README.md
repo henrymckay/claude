@@ -41,8 +41,8 @@ Each plugin installs on its own and names any skill it needs from a plugin you l
   - [`run-unattended`](plugins/run-project/skills/run-unattended) runs a job nobody watches.
   - [`deploy-project`](plugins/run-project/skills/deploy-project) picks a free or near-free host for each artefact.
   - [`send-messages`](plugins/run-project/skills/send-messages) decides how a job reaches you.
-- **`develop-plugin`** — keeping plugins like these healthy, yours or anyone's.
-  - [`write-plugin`](plugins/develop-plugin/skills/write-plugin) decides whether a need wants a skill and how one is written.
+- **`develop-plugin`** — making plugins like these and keeping them healthy, yours or anyone's.
+  - [`write-plugin`](plugins/develop-plugin/skills/write-plugin) makes or changes a plugin, a skill or whatever serves better, losing no rule.
   - [`review-plugin`](plugins/develop-plugin/skills/review-plugin) works through skill feedback and checks a plugin for drift.
   - One agent, `fresh-reader`, checks an edit it had no part in.
 
@@ -82,7 +82,7 @@ With symlinks, merge the `Stop` entry of `develop-plugin`'s [`hooks.json`](plugi
 From Anthropic's [official marketplace](https://github.com/anthropics/claude-plugins-official); each skill using one works without it.
 
 - **`skill-creator`** drafts and tests a skill and tunes its description, for `write-plugin`.
-- **`plugin-dev`** checks hooks, manifests, agents and skills, for both `develop-plugin` skills.
+- **`plugin-dev`** builds and checks a plugin's other parts, for `write-plugin`.
 - **`commit-commands`** runs the commit and pull request flows `use-git` sets conventions for.
 - **`pyright-lsp`**, **`typescript-lsp`** and **`claude-security`** for type errors and security.
 

@@ -2,10 +2,10 @@
 
 The fixed forms of the user's own library, so its skills read alike.
 
-## Name a skill
+## Name a skill, plugin or repository
 
 A few kebab-case words, verb first, so the name says when Claude reaches for it: `write-tests`, not `testing-guide`.
-Each is `skills/<name>/SKILL.md` with its `MAP.md` and any `references/`, `scripts/` and `assets/`; `skills/` stays flat, since the name already classifies it.
+Each skill is `skills/<name>/SKILL.md` with its `MAP.md` and any `references/`, `scripts/` and `assets/`; `skills/` stays flat, since the name already classifies it.
 A plugin is named verb first too.
 
 Use one of these prefixes where it fits, else the plain verb for the job (`secure-project`):
@@ -19,15 +19,18 @@ Use one of these prefixes where it fits, else the plain verb for the job (`secur
 - **`use-`** — a tool or library.
 - **`write-`** — produce an artefact.
 
+A repository with one plugin takes its name, with a prefix such as `claude-` in front where wanted; one with several is named for the area they cover.
+
 ## Lay out the text
+
+Beyond what `SKILL.md`, Word each rule, says of any skill:
 
 - **Headings** in sentence case and few words: imperative for an action (`Pick a layout`), a noun for a catalogue (`Patterns`), which a one-line point joins rather than getting a heading.
 - **Sentences** as instructions, each on its own line, so a reworded one is a one-line diff, and in British spelling.
-- **Lists** over tables, and bold where a rule starts, as a label and never for force; `write-markdown`, where installed, has the rest.
 
 ## Phrase a description
 
-In the order `references/make-it-load.md` gives:
+In the order `SKILL.md`, Make it load, gives:
 
 1. **What it is**: the subject and its main topics, not its rules; counterparts take parallel forms ("Functional programming done well — …", "Object-oriented design done well — …").
 2. **When to load it**: "Load it before <the moment>", any further contexts, then the casual phrasings.

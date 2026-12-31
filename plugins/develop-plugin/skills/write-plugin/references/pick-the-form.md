@@ -1,6 +1,6 @@
 # Pick the form
 
-What to build for a need, and how what goes beside a skill is written.
+What to build for a need, and how a plugin, a reference, a script and an agent are made.
 Each skill adds a trigger to miss and a description to a budget every plugin shares, so it has to earn its place.
 
 1. **Write the need down as what went wrong or what is wanted, from a source you can point at**: the user's request, a failure in a real session, a correction they made, or a trusted document such as the tool's own docs or a standard.
@@ -13,13 +13,25 @@ Each skill adds a trigger to miss and a description to a budget every plugin sha
    - **a hook, a permission rule or a setting** for what must happen or be refused every time, since a skill can only ask;
    - **a script** for a mechanical step that runs keep rewriting, since each rewrite is a fresh chance to get it wrong;
    - **a skill**, or a section of one, for knowledge, a method or a standing instruction wanted at certain moments: in the plugin whose job it is, else in the project's `.claude/skills/` where only that project needs it, or the user's `~/.claude/skills/`;
+   - **a plugin of its own** where the job is no plugin's yet, and several projects or other people want it and would install, update or switch it off without the rest; one skill can be enough, and a number of them is no reason by itself;
    - **a reference** for what a skill cannot hold;
    - **a subagent** where a job needs a reader who has not seen the work, tools withheld or the same brief every time; anything else the session does itself, since a hand-over loses detail both ways;
    - **a connector** to reach an outside service.
 4. **Say which you chose and what you turned down**, above all where the user named another form.
 
-Anthropic's own tools show how most are built: `skill-creator` drafts a skill, and `plugin-dev` covers a hook, an agent, a command or an MCP server, its `plugin-validator` and `skill-reviewer` agents giving a second opinion.
-Read a command's `--help` rather than recall its flags, and propose a missing tool to the user, who installs it, doing its part by hand meanwhile.
+Anthropic's own tools show how most are built (`SKILL.md`, Use Anthropic's tools first); read a command's `--help` rather than recall its flags.
+
+## Start a plugin
+
+- **Put it at `plugins/<plugin>/` in the repository that covers its area**, even as the first there, so that another can join it; start a repository only where none covers it, or where different people should see it.
+- **Give it what it cannot do without**, named in the user's own library by `references/house-forms.md`:
+  - `.claude-plugin/plugin.json`, alone in that folder, with `name`, `description`, `version` and `author`, or `claude plugin validate --strict` fails it, as it does a `name` that starts with `claude-` or `anthropic-` (2.1.358, 2026-12);
+  - the part it is for, mostly one skill with its map (`references/draw-the-map.md`), and that skill's first cases in `evals/`;
+  - an entry of the same name in the repository's `.claude-plugin/marketplace.json`, or nobody can install it;
+  - a `README.md` for the repository, saying what each plugin is for and how to install it, and a licence before others use it.
+- **Add any other folder when step 3 earns what goes in it**: `agents/`, `hooks/`, an `.mcp.json`, a skill's `references/`, `scripts/` and `assets/`; never `commands/`, the older form of a skill (Claude Code docs, 2026-12).
+- **`claude plugin init <plugin> --with skills` scaffolds one, but in `~/.claude/skills/`**, where each new session loads it half made (2.1.358, 2026-12): move it to its repository, delete the extra `SKILL.md` at its root with the manifest's `skills` line, and take out the user's email, which it copies from `git`.
+- **Try it with `claude --plugin-dir <plugin folder>`**, which installs nothing.
 
 ## Write a reference or a script
 
