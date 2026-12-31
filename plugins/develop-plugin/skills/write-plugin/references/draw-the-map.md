@@ -6,7 +6,7 @@ The plugins' split is written in their manifests' descriptions, the skills' in t
 **The signs of a wrong split** (what to do about one: `SKILL.md`, Give each job one home):
 
 - a **plugin** that cannot be described without naming another's job;
-- a **skill** that claims another's request and brings nothing different to it; whose sections serve two purposes; or whose reference answers a request of its own and so is a second skill;
+- a **skill** that claims another's request and brings nothing different to it; whose sections serve two purposes; or whose reference answers a request of its own;
 - a **section** that does two jobs, or holds a rule said twice or with no clear home.
 
 The form of a map:
@@ -34,3 +34,4 @@ The form of a map:
 Asked for something smaller, rework only the sections it touches and say what reworking the rest would mend.
 
 **To shorten one**, take out general advice (`SKILL.md`, Choose what it holds, says when), then repeats, stale facts and loose wording; only if it is still over its limit, or the skills that load together pass the 25,000 tokens a compaction gives back for all of them (Claude Code docs, 2026-12), move what one moment needs to a reference, each exception staying beside its rule, or it is read after the mistake it prevents.
+Where only a rule is left to cut, stop short, and say by how much and what would have to go.

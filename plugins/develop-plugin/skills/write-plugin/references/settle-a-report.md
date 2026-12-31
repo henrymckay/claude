@@ -4,8 +4,10 @@ How a report (an issue, a complaint, a review's finding), a requested change or 
 
 ## Judge it
 
+This comes first, since a test written to a wrong request fails, then passes, and proves nothing.
+
 - **Check its evidence against today's files**, and a fact it calls stale at its source.
-- **Read the rule it wants changed**, its reason, its history (`git log -S`) and any neighbour that says the opposite.
+- **Read the rule it wants changed**, its reason, its history (`git log -S`) and any neighbour that says the opposite: a fix that undoes an earlier one leaves that one's case passing or goes to the user.
 - **Look for the rule's owner in every skill the job covers**; where they own only part, settle that and name the rest and its owner.
 
 ## Mend what stopped the rule

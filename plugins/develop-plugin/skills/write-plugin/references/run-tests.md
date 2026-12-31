@@ -9,7 +9,7 @@ Facts here were checked against those docs on 2026-12-30.
 
 - **Write it before the edit, from a real failure and never from the fix**, named for what it guards, in the user's everyday words and a made-up subject any reader knows, keeping the failure's shape and never the user's data, since a plugin may be public.
 - **Let the prompt give away nothing the skill is there to say**: where the prompt states a rule, following it shows the rule neither to work nor to be needless.
-- **Give it the conditions of the failure**: every plugin installed, or a scaffold with the work half done.
+- **Give it the conditions of the failure**: every plugin installed, or a scaffold with the work half done, since a one-line prompt passes where a long build missed the skill.
 - **Ask whether a bad skill could pass it, whether a good one could fail it, and whether the user would care about what it measures**; rewrite one that fails any of the three.
 - **Drop a case plain Claude passes easily**: run it once with the plugin and once without, then twice more where either failed.
   Keep one only as a guard, tagged so, where it shows that an edit does no harm, such as a cut that must lose no exception.
