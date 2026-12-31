@@ -6,6 +6,7 @@ python3 test_show_plugin.py
 import contextlib
 import io
 import unittest
+from pathlib import Path
 
 import show_plugin
 from test_check_skill import FILES, MAP_FILE, SKILL_FILE, WIDE_MAP, run
@@ -80,6 +81,48 @@ class ShowPlugin(unittest.TestCase):
             "`tone.md` (10 words): `SKILL.md`, Write the subject, says when.",
         )
 
+    def test_a_hooks_file_is_described_where_its_name_opens_a_sentence(self):
+        said = "`context.md` says when to load each skill, e.g. Monday's. After each reply a small model reads it."
+        hooks = f'{{"description": "{said}", "hooks": {{"Stop": []}}}}'
+        self.assert_shows(
+            show(PLUGIN | {"hooks/hooks.json": hooks})[1],
+            "`context.md` (11 words): says when to load each skill, e.g. Monday's.\n",
+            "`hooks.json`: runs at Stop. After each reply a small model reads it.\n",
+            "`start.sh`: Print the start-up text.\n",
+        )
+
+    def test_hooks_and_servers_are_named_wherever_they_are_declared(self):
+        manifest = '{"name": "post", "hooks": {"Stop": []}, "mcpServers": "./servers.json"}'
+        for expected, files in {
+            "settings; connects to ./servers.json; runs at Stop\n": {".claude-plugin/plugin.json": manifest},
+            "`.mcp.json`: connects to stamps\n": {".mcp.json": '{"stamps": {"command": "stamps"}}'},
+            "`.mcp.json`: connects to parcels\n": {".mcp.json": '{"mcpServers": {"parcels": {}}}'},
+        }.items():
+            with self.subTest(expected):
+                self.assertIn(expected, show(files)[1])
+
+    def test_a_link_is_named_and_not_followed(self):
+        def show_linked(folder):
+            Path(folder, "skills", "old-letters").symlink_to("write-letters")
+            return show_plugin.main(folder)
+
+        printed = run(PLUGIN, show_linked)[1]
+        self.assertIn("`old-letters`: a link to `write-letters`, not followed\n", printed)
+
+    def test_a_skill_only_the_user_starts_is_not_said_to_load_by_its_description(self):
+        skill = PLUGIN[SKILL_FILE].replace("---\n", "---\ndisable-model-invocation: true\n", 1)
+        printed = show(PLUGIN | {SKILL_FILE: skill})[1]
+        self.assertIn("**Loads only when you type its name**, `write-letters`", printed)
+        self.assertNotIn("Loads on its description", printed)
+
+    def test_a_named_case_that_is_not_there_is_marked(self):
+        printed = show({name: text for name, text in PLUGIN.items() if not name.startswith("evals/")})[1]
+        self.assertIn("| Write the subject | Says | `vague-subject` (missing) |  |", printed)
+        self.assertEqual(printed.count('"Tested" names the case'), 1, printed)
+
+    def test_a_size_stands_beside_its_limit(self):
+        self.assertRegex(show(PLUGIN)[1], r"about \d+ tokens when it loads, of 5,000 at most\n")
+
     def test_a_case_is_named_and_never_opened(self):
         printed = show(PLUGIN | {"evals/results/run-1/prompt.md": "old"})[1]
         self.assertIn("`evals/`: the test cases `vague-subject`\n", printed)
@@ -89,6 +132,7 @@ class ShowPlugin(unittest.TestCase):
         code, printed = show(PLUGIN, "write-letters: Write the subject", "write-letters: Set the tone")
         self.assertEqual(code, 0, printed)
         self.assert_shows(printed, "| Write the subject | Says | `vague-subject` | yes, below |", "> ## Not a heading")
+        self.assertIn("| Set the tone, in `tone.md` | Sets the tone | no | yes, below |", printed)
         self.assertIn("### `write-letters`: Set the tone\n\n> `SKILL.md`, Write the subject, says when.\n", printed)
         self.assertNotIn("> ## Pick the readers", printed)
 
@@ -101,9 +145,10 @@ class ShowPlugin(unittest.TestCase):
         for expected, files in {
             "It has no `MAP.md`": {name: text for name, text in PLUGIN.items() if name != MAP_FILE},
             "| Pick the readers | not said | not said |  |": {SKILL_FILE: PLUGIN[SKILL_FILE]},
-            "No manifest says what it is for.": {SKILL_FILE: PLUGIN[SKILL_FILE]},
+            "No `plugin.json` says what it is for.": {SKILL_FILE: PLUGIN[SKILL_FILE]},
             "No skills.": {"hooks/hooks.json": "{"},
             "`hooks.json`: runs at nothing that can be read": {"hooks/hooks.json": "{"},
+            "`letters/`: not said": {"letters/first.md": "Dear all."},
             "`logo.svg`: not said": {"assets/logo.svg": "<svg/>"},
             "`long.py`: not said": {"scripts/long.py": "# A comment.\n" * 40 + "import os\n"},
         }.items():

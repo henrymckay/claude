@@ -144,14 +144,20 @@ def check_boundaries(skill, map_rows, skills):
                 yield f"row '{row['section']}' points to nothing: '{left}'"
 
 
-def check_tests(skill, map_rows):
-    """Faults in the map's Tests column: a named case or file that is not there."""
+def missing_tests(skill, cell):
+    """The cases and files a map's Tests cell names that are not there."""
     plugin = plugin_of(skill) or skill.parent
     cases = {path.stem for evals in plugin.glob("evals") for path in evals.rglob("*") if "results" not in path.parts}
+    return [
+        name for name in re.findall(r"`([^`]+)`", cell) if name not in cases and not (skill.parent / name).is_file()
+    ]
+
+
+def check_tests(skill, map_rows):
+    """Faults in the map's Tests column: a named case or file that is not there."""
     for row in map_rows:
-        for name in re.findall(r"`([^`]+)`", row["tests"]):
-            if name not in cases and not (skill.parent / name).is_file():
-                yield f"row '{row['section']}' names a test that is not there: {name}"
+        for name in missing_tests(skill, row["tests"]):
+            yield f"row '{row['section']}' names a test that is not there: {name}"
 
 
 def check_pointers(source, skills):
