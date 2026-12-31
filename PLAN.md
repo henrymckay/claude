@@ -122,7 +122,7 @@ The README's Feedback and sweeps has it.
 
 ### Outputs
 
-- **Skills, their scripts and templates** — `costs.py` with its tests; `build-project`'s start-up hook and `secure-project`'s permission rules, in each skill's `assets/`.
+- **Skills** — the four coding plugins'; `develop-plugin` and `manage-project` ship from their own repositories.
 - **Each plugin's wiring** — manifest, `hooks/` and `evals/`.
 - **`.claude-plugin/marketplace.json`**, **`skills/`** symlinks, **`instructions/`**, **`README.md`**, this plan and its records.
 - **`routines/`** — the weekly sweep's prompt, and `rebuild.md`, the brief for M23 to M25, deleted when they close.
@@ -138,7 +138,7 @@ The [`README.md`](README.md) lists each plugin's skills.
 
 ### Runs on
 
-- **The skills** — the owner's machine, installed from the repo as a local marketplace; elsewhere a release, or symlinks.
+- **The skills** — the owner's machine, installed from GitHub; elsewhere a release, or symlinks.
 - **The weekly sweep** — a Claude Code cloud scheduled task (D28), its stored prompt one line telling the session to follow `routines/weekly-sweep.md`; its identifier stays off this public file.
 - **The hooks** — each plugin's start-up hooks and `develop-plugin`'s `Stop` hook, merged by hand under the symlink wiring.
 - **Threat model** — a hook runs as a shell command and a skill as instructions, so changes land by reviewed pull request (D2, D24) and installs pin a release (D41); the repo holds no credential; the plugins enforce nothing themselves, so an unattended run's boundary is the vendor's (D138).
@@ -343,15 +343,15 @@ M1 to M18 are done (2026-11-08 to 12).
 - [ ] **M22 Fourth trial build, private path** — R3, R6; private data on the owner's machine, reached over Tailscale, nothing public; after M21.
 - [ ] **M20 Fifth trial build, over a real account** — R3, R1; a read-only credential, autonomous, nothing `secure-project` forbids; after M22.
 - [ ] **M23 Rebuild `develop-plugin`** — R20 to R28, with R1 and R5 to R7; PR 210; done when its tests pass.
-- [ ] **M24 Rebuild `manage-project`** — R10 to R19, with R3 and R5 to R7; PR 223; done when its tests pass; closes issue 148.
+- [ ] **M24 Rebuild `manage-project`** — R10 to R19, with R3 and R5 to R7; PR 223; done when its tests pass; closes its repository's issue 1.
 - [ ] **M25 Prove both against plain Claude** — R3 to R5, R7 to R9; done when the plugins are worth having by the rule under Verification.
 - [ ] **M19 Grow the scope as earned** — R6, R2; standing.
 
 **Next**, in order:
 
-1. M23 to M25: `develop-plugin`, in its own repo since 2026-12-31, improves `manage-project`, merged 2026-12-30 as no worse than before; `manage-project` then checks both, once; then real projects, each correction an issue and a case.
+1. M23 to M25: `manage-project`, in its own repo since 2026-12-31 as `develop-plugin` is, is planned with the owner, rewritten by `develop-plugin` and checks itself; then `develop-plugin` the same way, once; then real projects, each correction an issue and a case.
 2. Three safety checks (a connector, another repository, the default branch) and a rehearsal, then the intraday trial (D90), on the owner's go.
-3. Issues 153, 159 and 160, then 151, 155, 156 and the rest.
+3. Issues 159 and 160, then 151, 156 and the rest.
 
 ## Open
 

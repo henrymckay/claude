@@ -9,9 +9,9 @@ The repo holds the plugins that `.claude-plugin/marketplace.json` lists by a rel
 The top-level `skills/` folder holds only a symlink per skill, so edit the real files under `plugins/<plugin>/skills/`.
 The instruction files are `instructions/installed.md` and `instructions/symlinked.md`; there is no root `CLAUDE.md`.
 
-`develop-plugin` is in a repository of its own: clone https://github.com/henrymckay/claude-develop-plugin at the commit the list pins, outside this clone, to read and never to edit; its issues are not part of this sweep.
+`develop-plugin` and `manage-project` are in repositories of their own: clone https://github.com/henrymckay/claude-develop-plugin and https://github.com/henrymckay/claude-manage-project, each at the commit the list pins, outside this clone, to read and never to edit; their issues are not part of this sweep.
 
-Read `PLAN.md`, in that clone `plugins/develop-plugin/skills/review-plugin/SKILL.md` and `plugins/develop-plugin/skills/write-plugin/SKILL.md`, and here `plugins/manage-project/skills/review-project/SKILL.md`, `plugins/manage-project/skills/write-markdown/SKILL.md`, `plugins/manage-project/skills/choose-model/SKILL.md` and `plugins/manage-project/skills/use-git/SKILL.md` first, and each `references/` file when a skill sends you to it.
+Read `PLAN.md`, and in those clones `plugins/develop-plugin/skills/review-plugin/SKILL.md`, `plugins/develop-plugin/skills/write-plugin/SKILL.md`, `plugins/manage-project/skills/review-project/SKILL.md`, `plugins/manage-project/skills/write-markdown/SKILL.md`, `plugins/manage-project/skills/choose-model/SKILL.md` and `plugins/manage-project/skills/use-git/SKILL.md` first, and each `references/` file when a skill sends you to it.
 Then carry out `review-plugin`'s Run a sweep as written: the open issues, stopping while the budget still covers the rest (Hold to the budget), then every other check in the skill.
 The skill is the method; where this file and the skill differ on how a check is done, the skill wins.
 What follows is only what this environment changes, and step 7's skips are the only checks left out.

@@ -24,7 +24,12 @@
     },
     {
       "name": "manage-project",
-      "source": "./plugins/manage-project",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/henrymckay/claude-manage-project.git",
+        "path": "plugins/manage-project",
+        "sha": "7421b0b4cb4ed61e586238191c2504e44f4e99f3"
+      },
       "description": "Plan, build, review and retire a project on the right model for each stage, deciding from precedent and keeping private data safe; git and Markdown conventions."
     },
     {
