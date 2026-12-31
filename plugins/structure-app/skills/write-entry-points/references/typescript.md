@@ -158,7 +158,7 @@ React Compiler's own checks — a `setState` inside an effect, a ref read during
 
 ## Scripts
 
-Every TypeScript package exposes the same scripts, and `check` is the gate `build-project` runs, so linting cannot be skipped in one package and run in another, as one trial's front end skipped it:
+Every TypeScript package exposes the same scripts, and `check` is what `build-project` runs before a tick, so linting cannot be skipped in one package and run in another, as one trial's front end skipped it:
 
 ```json
 {

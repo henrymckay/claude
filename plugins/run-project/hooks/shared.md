@@ -13,7 +13,7 @@ At the end of a project or another sizeable job, hold the calls you made against
 
 - `design-project`: `design-interface`, `design-pipeline`
 - `develop-plugin`: `review-plugin`, `write-plugin`
-- `manage-project`: `build-project`, `choose-model`, `make-decisions`, `plan-project`, `retire-project`, `review-project`, `secure-project`, `use-git`, `write-markdown`
+- `manage-project`: `build-project`, `choose-model`, `maintain-project`, `plan-project`, `review-project`, `secure-project`, `use-git`, `work-alone`, `write-markdown`
 - `run-project`: `deploy-project`, `run-unattended`, `send-messages`, `store-data`
 - `structure-app`: `setup-python`, `structure-python`, `write-entry-points`
 - `write-code`: `be-functional`, `be-oop`, `use-polars`, `write-python`, `write-sql`, `write-tests`, `write-typescript`

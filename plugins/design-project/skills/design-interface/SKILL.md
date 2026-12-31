@@ -14,7 +14,7 @@ description: >-
 
 How every surface between a person and the finished work looks and reads — a screen, an alert, a command line, an API, a README, a report: one house design system, the bar each kind of surface must clear, and the criteria a running surface is scored against.
 It sits beside `design-pipeline`, which designs the data each surface shows, and layers on the built-in `dataviz` skill for choosing a chart's form and marks, whose reference palette the chart colours below adopt.
-`plan-project` sets each surface's ambition from the bar here; `write-entry-points` builds the command line, the API and the dashboard, `send-messages` decides which messages are sent and over what channel, `write-markdown` writes the README's prose, and `build-project`'s gate runs the evaluator against the criteria here.
+`plan-project` sets each surface's ambition from the bar here; `write-entry-points` builds the command line, the API and the dashboard, `send-messages` decides which messages are sent and over what channel, `write-markdown` writes the README's prose, and `review-project` has an evaluator judge the result by the criteria here.
 Three mistakes account for most surfaces that look primitive: a framework's default theme shipped because no instruction asked for anything else, a look decided afresh in each project so no two match and every one re-argues its colours, and a surface judged by reading its code rather than by looking at it running.
 A fourth accounts for most that read badly: a surface with no screen — an alert, a help page, an error body — written last, in the words the code happened to have, when it is what the owner reads most.
 
@@ -28,7 +28,7 @@ A fourth accounts for most that read badly: a surface with no screen — an aler
 ## Set the bar
 
 Every surface a project ships aims at a best-in-class version of its kind, and the plan says so (`plan-project`).
-**Ambition is finish, presentation and completeness of what was asked, never extra features or extra risk**: nothing here loosens `secure-project`, the rule against outward action in autonomous mode, or building only what the plan needs, and a fix that would is reported, not made.
+**Ambition is finish, presentation and completeness of what was asked, never extra features or extra risk**: nothing here loosens `secure-project`, the rule against outward action with nobody present (`work-alone`), or building only what the plan needs, and a fix that would is reported, not made.
 The bar per kind of surface, each a summary of the criteria the evaluator checks; the surfaces without a screen get their depth, and their criteria in full, in a reference each:
 
 - **Dashboard** — the house system below in full, answer first, every state designed, light and dark, usable at phone width; each control answers within 200 ms on the real data where the browser holds it, within a second where it waits on a server.
@@ -145,7 +145,7 @@ A sample written first is the design: it shows a wording or a missing field whil
 ## Look at it running
 
 **Judge a surface only from the running thing.** A dashboard is screenshotted at 1440 by 900 and 390 by 844, light and dark, each screen after its data has drawn; a command or an API is judged from a realistic session's transcript.
-Look at every screenshot yourself as you build and fix what reads wrong; `build-project`'s gate then has a fresh evaluator score them, pass or fail with evidence:
+Look at every screenshot yourself as you build and fix what reads wrong; a fresh evaluator then scores them (`review-project`, Have a page used), pass or fail with evidence:
 
 1. **Answer first** — the first screen shows the numbers the plan's screen list names within the top 900 px at desktop width.
 2. **House look** — colours, type, radii and spacing come from the tokens in both schemes; nothing in Defaults to avoid shows.

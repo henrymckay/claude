@@ -358,7 +358,7 @@ def test_each_screen_draws_its_data(
     assert errors == []
 ```
 
-`served` is a fixture that starts `uvicorn` on the app in a thread over a temporary store and yields its URL; the browser is installed as `build-project`'s `references/evaluate.md` says.
+`served` is a fixture that starts `uvicorn` on the app in a thread over a temporary store and yields its URL; the browser is installed as `review-project`'s `references/evaluate.md` says.
 
 ### Dash
 
@@ -497,7 +497,7 @@ Either way every output depending on `runs()` updates without a timer of its own
 
 ## Loopback guard
 
-`secure-project`'s Guard what is served sets the check; `drive/starlette_.py` makes it for any app on Starlette, the API's and Shiny's alike, since `starlette.middleware.trustedhost.TrustedHostMiddleware` checks `Host` but lets a WebSocket from a foreign `Origin` through:
+`secure-project`'s `references/serve-safely.md` sets the check; `drive/starlette_.py` makes it for any app on Starlette, the API's and Shiny's alike, since `starlette.middleware.trustedhost.TrustedHostMiddleware` checks `Host` but lets a WebSocket from a foreign `Origin` through:
 
 ```python
 _LOOPBACK = ("127.0.0.1", "localhost")

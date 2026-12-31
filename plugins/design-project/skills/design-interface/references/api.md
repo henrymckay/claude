@@ -48,7 +48,7 @@ The API's docs are its README, and the first thing a developer judges it by:
 
 ## Judge it
 
-The evaluator screenshots the docs page as `build-project`'s `references/evaluate.md` says and runs each route with good and bad parameters, scoring pass or fail with the transcript as evidence:
+The evaluator screenshots the docs page as `review-project`'s `references/evaluate.md` says and runs each route with good and bad parameters, scoring pass or fail with the transcript as evidence:
 
 1. **Docs** — title, description, base URL; every route with a summary, parameters with bounds, a real example and its errors.
 2. **Names** — paths and fields match the Terms and the store's columns; one name and unit per quantity.

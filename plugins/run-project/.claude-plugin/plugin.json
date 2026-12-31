@@ -1,7 +1,7 @@
 {
   "name": "run-project",
   "description": "Run a project in the real world: where its data lives, scheduled jobs nobody watches, free-tier hosting, and messages back to its owner.",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "author": {
     "name": "claude contributors"
   },

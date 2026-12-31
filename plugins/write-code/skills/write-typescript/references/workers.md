@@ -67,7 +67,7 @@ export default {
 - **No request's data at module level**: an isolate serves many requests, so a module variable set by one is read by the next (Workers best practices, Do not store request-scoped state in global scope).
 - **Every promise is awaited or handed to `ctx.waitUntil`**, and `waitUntil` only for work the response does not depend on, such as writing a cache; it extends the Worker's life by up to 30 seconds after the response, and anything left after that is cancelled (Context API, read 2026-11-21).
 - **A key taken from the request is checked with `Object.hasOwn`** before it indexes an object, since `"__proto__" in {}` is `true` and the lookup reaches the prototype.
-- **Errors leave as problem details**, RFC 9457, from one function the handler calls, as `design-interface`'s API reference sets; nothing below the handler builds a `Response`, a method the route does not serve answers `405` with an `Allow` header, and a browser's cross-origin call is allowed only from the origins `secure-project`'s Guard what is served names.
+- **Errors leave as problem details**, RFC 9457, from one function the handler calls, as `design-interface`'s API reference sets; nothing below the handler builds a `Response`, a method the route does not serve answers `405` with an `Allow` header, and a browser's cross-origin call is allowed only from the origins `secure-project`'s `references/serve-safely.md` names.
 
 ## Secrets and settings
 

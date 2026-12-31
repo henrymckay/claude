@@ -9,11 +9,11 @@ A README is the front page of the project for everyone but its builder, read top
 
 1. **The name and one sentence** saying what it does and for whom, in the plan's Goal's words.
 2. **The thing itself** — a screenshot of the main screen in the light scheme, or a terminal capture of the everyday command and its output — with the live address beside it where one is deployed.
-3. **Quick start** — the fewest commands from a fresh clone to that screen or output, which run as written (`build-project`'s acceptance run runs them).
+3. **Quick start** — the fewest commands from a fresh clone to that screen or output, which run as written (`review-project`'s acceptance run runs them).
 4. **Use** — one short section per task a person does, by task (`Fetch a day again`, `Export to CSV`), each with the command and a line of its output.
 5. **Configure** — every setting with its default and what it changes, every secret by name and where it is kept, never its value.
 6. **How it runs** — what runs where and when (the schedule, the host, where the data lives, what messages it sends and to whom), and how to see whether it is healthy (`status`, the dashboard's age).
-7. **Develop** — set-up, the suite, the hooks, the release, and a link to `PLAN.md` for the decisions and why (`write-markdown`, For humans).
+7. **Develop** — set-up, the suite, the hooks, the release, and a link to `PLAN.md` for the decisions and why (`write-markdown`'s `references/for-humans.md`).
 
 - **The first screen of the README answers "what is it and does it work"**: the sentence, the picture and the status, before any install line.
 - **A picture is regenerated when its surface changes**, from the evaluator's last round or a scripted capture, never a stale screenshot of a screen that has moved; its alt text says what it shows.

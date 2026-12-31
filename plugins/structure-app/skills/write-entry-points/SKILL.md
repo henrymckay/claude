@@ -98,7 +98,7 @@ An API is the CLI's surface over HTTP: the same options become query parameters 
 - **An API and a dashboard read the store, never the source**, through an operation over the store's read port (`store-data`); a request reaching the rate-limited source would spend the quota a browser reload at a time, and answer differently from the nightly.
 - **One handler maps the app's errors to statuses** — an absent thing `404`, bounds out of range `422`, the rest `500` — so no route catches anything.
 - **No version prefix until a second client exists.** `/v1/` promises a `/v2/` nobody has asked for; add it when a breaking change meets a client you can't update.
-- **Bind to the loopback interface and skip authentication while the API is read-only on one machine**; the `Host` and `Origin` check, and the authentication that arrives once it binds beyond the machine or writes, are `secure-project`'s Guard what is served.
+- **Bind to the loopback interface and skip authentication while the API is read-only on one machine**; the `Host` and `Origin` check, and the authentication that arrives once it binds beyond the machine or writes, are in `secure-project`'s `references/serve-safely.md`.
 - **Settings reach a handler through one cached provider**, read once per process, so a handler is a function of its request; the Python reference has the mechanics.
 
 ## Dashboard
