@@ -48,7 +48,7 @@ Anywhere else, before approval or after, use the better choice you have: build o
 - **A choice that shapes the design, with no precedent or precedents that disagree** — a key, interface or layer later work builds on; on anything smaller, pick one.
 
 Each escalation joins the batch as a question with a recommended answer; with nobody present, `plan-project`, Plan with no user present, says what becomes of it, and it leads the final report's batch (`build-project`, Finish the build).
-A step that needs the user's yes waits too: one `secure-project` lists (Hold these in every session), an outward action, or a change to a skill (`review-plugin`), but never a skill report.
+A step that needs the user's yes waits too: one `secure-project` lists (Hold these in every session), an outward action, or a change to a skill (`write-skills`, Know whose plugin it is), but never a skill report.
 
 ## Look for what exists first
 

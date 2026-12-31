@@ -162,10 +162,11 @@ Numbers are stable; each line is the choice, what it beat, and where the evidenc
 | Item | Budget |
 |---|---|
 | `instructions/installed.md` | 180 |
-| `instructions/symlinked.md` | 1,055 |
+| `instructions/symlinked.md` | 1,095 |
 | `hooks/shared.md`, each copy | 290 |
 | `manage-project`'s context file | 200 |
 | `write-code`'s context file | 80 |
+| `maintain-plugin`'s context file | 110 |
 | Every other context file | 70 |
 | `hooks/compact.md` (D72), `after-compact.md` (issue 195) | 65 each |
 | `README.md` | 1,040 |
@@ -240,7 +241,7 @@ Evidence: issues 163 and 173, PR 176, T10.
 - **D73** A stage's subagent runs in the foreground, with `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` as backstop.
 - **D27, D70, D82** *(replaced by D162)* The model ladder, Sonnet for builds, effort in skills.
 - **D126** *(proposed)* Every sweep ends with a read-only outside review, over the builder checking itself (issue 162); **D146** *(proposed)* on the top model at maximum effort, asking `review-plugin`'s standing questions and about the riskiest change, with no tidy-ups or spend cap, its cost reported against the budget (issue 189).
-- **D148** *(proposed; model and effort now D162's)* Preset agents in `agents/` carry a role's brief, tools and preloaded skills, over relying on triggers, which work in subagents and often miss in the main session; `maintain-plugin` has three, over six hard to tell apart.
+- **D148** *(proposed; model and effort now D162's)* Preset agents in `agents/` carry a role's brief, tools and preloaded skills, over relying on triggers, which work in subagents and often miss in the main session; `maintain-plugin` has one, a fresh reader, over six hard to tell apart.
 
 **The feedback loop**
 
@@ -254,7 +255,7 @@ Evidence: issues 163 and 173, PR 176, T10.
 - **D127** *(proposed)* `review-plugin` says how a sweep is run and checked, over a coordinator's memory; issue 166.
 - **D128** *(proposed)* This repo keeps the three records; issue 167.
 - **D147** *(proposed)* `maintain-plugin`, then `manage-project`, are rebuilt by `routines/rebuild.md` before the intraday trial, over more sweeps of wording.
-- **D149** *(proposed)* A `MAP.md` beside each skill says what each section adds and holds; `write-skills` owns how a skill is changed and `review-plugin` how improvement is run; over a third maintenance skill.
+- **D149** A `MAP.md` beside each skill says what each section adds and holds; `write-skills` owns how a skill is changed and `review-plugin` how improvement is run; over a third maintenance skill.
 - **D150** *(proposed; supersedes D40)* Skill edits are kept small, a file rewritten whole only with every rule accounted for (R26), and proved by behaviour tests against plain Claude, some hidden from the editor, with separate agents to test, edit and judge; over trigger cases alone.
 - **D153** Better ideas (R2) are listed, never built unasked, over building them: extras nobody asked for are a common complaint.
 - **D154** `maintain-plugin` merges its own fixes once it passes `upkeep` twice running on fresh issues *(the exam's form proposed)*, never a change to a skill's purpose, money or security, over the owner merging each.
@@ -349,7 +350,7 @@ M1 to M18 are done (2026-11-08 to 12).
 
 **Next**, in order:
 
-1. M23 to M25: both upgraded 2026-12-30 (issue 226); rounds 1 to 3 on `manage-project`, merged as no worse than before (agreed 2026-12-30), used on real projects, each correction an issue and a case; round 4 on `maintain-plugin`, round 5 having put no side ahead.
+1. M23 to M25: `maintain-plugin`, rewritten by its own rules 2026-12-31, improves `manage-project`, merged 2026-12-30 as no worse than before; `manage-project` then checks both, once; then real projects, each correction an issue and a case.
 2. Three safety checks (a connector, another repository, the default branch) and a rehearsal, then the intraday trial (D90), on the owner's go.
 3. Issues 153, 159 and 160, then 151, 155, 156 and the rest.
 

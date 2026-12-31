@@ -44,7 +44,7 @@ Each plugin installs on its own and names any skill it needs from a plugin you l
 - **`maintain-plugin`** — keeping plugins like these healthy, yours or anyone's.
   - [`write-skills`](plugins/maintain-plugin/skills/write-skills) decides whether a need wants a skill and how one is written.
   - [`review-plugin`](plugins/maintain-plugin/skills/review-plugin) works through skill feedback and checks a plugin for drift.
-  - Three agents keep whoever edits a skill from judging it: `skill-tester`, `skill-editor` and `skill-reviewer`.
+  - One agent, `fresh-reader`, checks an edit it had no part in.
 
 ## 🛠️ Install
 
