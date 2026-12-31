@@ -183,3 +183,4 @@ agents,cache_read,cache_write,dollars,effort,input,model,output,session,source,s
 1,,,2.11,xhigh,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,"their transcripts, at costs.py's prices",develop-plugin: the readers' findings mended,2026-12-31,7.3
 ,,,5.18,medium,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,"claude plugin eval's own reports, Sonnet 5.6 judging included","develop-plugin: loading before and after the rename, seven predicted misses, four kept cases",2026-12-31,
 0,,,8.65,,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,"the session's replies since the last row and one small helper, at costs.py's prices","develop-plugin: planning with the owner, review and records: coordinator",2026-12-31,
+,,,1.98,medium,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,"claude plugin eval's own reports, Sonnet 5.6 judging included",develop-plugin: the five kept cases not yet run on the final text,2026-12-31,
