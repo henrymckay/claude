@@ -1,7 +1,6 @@
 # House forms
 
-The fixed forms of a library that has adopted them, so its skills read alike; `SKILL.md` says why each part matters.
-On another owner's plugin, or a library with forms of its own, keep theirs.
+The fixed forms of the user's own library, so its skills read alike.
 
 ## Name a skill
 
@@ -20,25 +19,28 @@ Use one of these prefixes where it fits, else the plain verb for the job (`secur
 - **`use-`** — a tool or library.
 - **`write-`** — produce an artefact.
 
-## Head a section
+## Lay out the text
 
-Sentence case and few words: imperative for an action (`Pick a layout`), a noun for a catalogue (`Patterns`).
-A one-line point joins a catalogue rather than getting a heading, no term is used before it is explained, and a section that draws the others together comes last.
+- **Headings** in sentence case and few words: imperative for an action (`Pick a layout`), a noun for a catalogue (`Patterns`).
+  A one-line point joins a catalogue rather than getting a heading, no term is used before it is explained, and a section that draws the others together comes last.
+- **Sentences** as instructions, each on its own line, so a reworded one is a one-line diff, and in British spelling.
+- **Lists** over tables, and bold where a rule starts, as a label and never for force; `write-markdown`, where installed, has the rest.
 
-## Order a description
+## Phrase a description
 
-1. **What it is** — the subject and its main topics, not its rules; counterparts take parallel forms ("Functional programming done well — …", "Object-oriented design done well — …").
-2. **When to load it** — "Load it before <the moment>", any further contexts, then the casual phrasings.
+In the order `references/make-it-load.md` gives:
+
+1. **What it is**: the subject and its main topics, not its rules; counterparts take parallel forms ("Functional programming done well — …", "Object-oriented design done well — …").
+2. **When to load it**: "Load it before <the moment>", any further contexts, then the casual phrasings.
 3. **The version it targets**, only where one matters.
 4. **For an opt-in style**: "Opt-in: reach for <X> where it genuinely fits, not by default."
 5. **A boundary**, only where a near neighbour would claim the same prompt: "Not for <…>, which is <skill>'s."
 
-Other neighbours and references belong in the opening: here they spend the shared budget on nothing that decides whether the skill loads.
+Other neighbours and references belong in the opening: here they spend the shared budget without helping the skill load.
 
 ## Open a skill
 
 1. **Placement** — a line or two on what the skill is, what it builds on and what it hands off to, as bare backticked names.
-   Where its work runs on into another skill's, the last step also says to invoke that one before doing its work: a hand-off named only in the opening went unfollowed.
 2. **The few mistakes behind most of what goes wrong**, taken from what a real run got wrong.
 3. **A language pointer**, only with a language reference: `**Language-agnostic here.** The Python specifics live in references/python.md.`
 4. **When it bends**, one of two shapes, left out only where the skill applies to nothing but the user's own material, or is a review skill whose opening says what it does with another owner's work:
@@ -47,11 +49,11 @@ Other neighbours and references belong in the opening: here they spend the share
 
 ## Split a skill
 
-The skill states the principles and each reference shows how they land, never restating one.
+The skill states the principles and each reference shows how they land.
 
 - **By language** — the skill closes with `## Language specifics`: "Read the file for the language you're working in:", a bullet per file (`- **Python** → references/python.md (…)`), and "Add a new references/<language>.md when you work in another language rather than adding its specifics to this file."
   The reference is titled `<skill title> in Python` and opens "The language-agnostic principles are in `SKILL.md`; this is how they land in Python."
   Its headings mirror the skill's wherever a topic is in both.
-  One that shows a whole build leads with its package tree and closes with `Run`; one on style orders by dependency alone.
+  One that shows a whole build leads with its package tree and closes with `Run`; one on style has neither, and orders its topics by dependency alone.
 - **By another axis**, such as a SQL engine — the same, under that axis's name: `**Dialect-neutral here.**`, `references/<engine>.md`, `## Dialect specifics`.
 - **By topic**, for a skill tied to one library — `references/<topic>.md`, each with its own title and scope line, under a closing `## Reference cookbooks`.

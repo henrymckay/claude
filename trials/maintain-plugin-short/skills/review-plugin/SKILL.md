@@ -1,34 +1,60 @@
-# Review a plugin
+---
+name: review-plugin
+description: >-
+  How to find and put right what is wrong with a plugin in use: a review of the
+  whole, several reports worked through, a sweep, or an update undone. Load
+  before the first check of a review, audit or sweep of a skill, plugin or
+  marketplace, and before answering "is this plugin still right?", "check the
+  skills for drift", "is it ready to share?", "work through the skill
+  feedback" or "the update broke it". Not for one change to one skill,
+  which is write-skills', nor for vetting a plugin to install.
+---
 
-Every check to make when going over a skill, a plugin or a marketplace; skip one for something it does not have.
-What each fault leads to is in `SKILL.md`: Settle a report for the user's own plugin, the findings alone for another's.
+# Review the plugin
+
+A plugin goes wrong where nobody reports it: a hook dies unseen, a fact goes stale, a session that missed a skill says nothing.
+This finds such faults, works through many reports at once and undoes a bad update; `write-skills` settles each fault and makes each edit, so load it before the first check.
+On another owner's plugin, stop at the findings: change and post nothing unasked (`write-skills`, Know whose plugin it is).
+
+## Go over the whole of it
+
+Asked to review a skill or plugin, or whether one is still right or ready for others, read every file, then make every check in the next five sections that fits, by running it where it can be run.
+Give the findings worst first, each verified or inferred.
+On the user's own plugin, then settle each as a report (`write-skills`, Settle what is asked).
+
+## Check the split
+
+Hold every level there is to `write-skills`, Give each job one home:
+
+- **The plugins of a marketplace**: read their manifests' descriptions side by side for a job two of them name or none does.
+- **The skills of a plugin**: read the opening lines of their maps side by side, then write a handful of the user's typical prompts and say which descriptions claim each.
+  One that two claim, or none, is a fault.
+- **The sections of a skill**: each does its row's job, all of it and no other section's; on the user's own plugin a missing map is a fault.
+- **What is said twice, or both ways**: grep each load-bearing rule's key words, and read side by side the skills that meet.
+- **Pointers between plugins**: a skill that names one in another plugin still reads correctly without it, and a toolchain's commands stay in the skill that owns the toolchain.
 
 ## Read the skills
 
-- **Each description against its body, both ways**, and against the start-up text.
-- **Each section against its row in the map**: it does that job, all of it and no other section's; on the user's own plugin a missing map is a fault.
-- **Across skills**: duplicates and contradictions (grep each load-bearing rule's key words, and read side by side the skills that meet), dead pointers, and trigger overlap — write a handful of the user's typical prompts and say which descriptions claim each; two claiming one need a sharper boundary, none a wider description.
-- **What has gone out of date**, in skills nobody edited too: re-run every command and code block, and check each version, price, limit and tool name against its source today, since a release or a vendor breaks one silently.
-- **Rules overfitted to one project**, and general advice, which is listed and stays (`SKILL.md`, Change it and lose nothing).
-- **Pointers between plugins**: a skill that names one in another plugin still reads correctly without it, and a toolchain's commands stay in the skill that owns the toolchain.
-- **Real use**, where transcripts can be read: which skills loaded against those the work called for, and what the user had to correct.
-- **A changed everyday model**: run each kept case three times without the plugin, and propose for removal the rule behind one that passes all three, within the limits `SKILL.md` sets; name each rule no case reaches as unchecked.
+- **Each description against its body, both ways**.
+- **What has gone out of date**, in skills nobody edited too: re-run every command and code block, and check each version, price, limit and tool name at its source today, since a release or a vendor breaks one silently.
+- **Rules overfitted to one project**, and general advice, which is listed and stays (`write-skills`, Choose what it holds).
+- **What grew while the rest held steady**: compare each file's word count, each description's length and each plugin's always-on cost (`claude plugin details <plugin>`) with the last review's, since each fix adds a sentence and nobody rewrites the whole.
+- **Stale or conflicting instructions** that `/doctor prompt-audit <folder>` finds, each a lead to verify.
+- **What a new everyday model no longer needs**: when it changes, run each kept case without the plugin, propose for removal each rule that `write-skills`, Choose what it holds, then lets go, and name each rule no case reaches as unchecked.
 
 ## Run the wiring
 
 A hook, an agent or a link can read well and not work.
 
 - **Every manifest validates**: `claude plugin validate --strict` on the marketplace and on each plugin, every plugin folder listed in `marketplace.json`, every skill in exactly one plugin.
-- **Maps and pointers land**: `scripts/check_skill.py` (`SKILL.md`, Change it and lose nothing) on each plugin, which also prints each file's words and each description's length.
-  Compare those, and each plugin's always-on cost (`claude plugin details <plugin>`), with the last review's, and look first at what grew while the rest held steady: each fix adds a sentence and nobody rewrites the whole.
-- **Claude Code's own audits**, as leads to verify: `/doctor prompt-audit <folder>` for stale or conflicting instructions, and `/skill-doctor` for skills never used, whose description does not fire or which nobody needs.
+- **Maps and pointers land, and no `SKILL.md` is over the limit**: `python3 "${CLAUDE_PLUGIN_ROOT}/skills/write-skills/scripts/check_skill.py" <plugin folder>`, which also prints each file's word count and each description's length.
 - **Each hook runs**: pipe the start-up script a `SessionStart` and a `SubagentStart` input (`{"session_id":"x","hook_event_name":"SubagentStart","agent_id":"a"}`) and read what it prints, the second as valid JSON.
   Past 10,000 characters Claude Code hands over a file path instead.
   A prompt hook is checked by the message that should trip it.
 - **The rules reach a subagent**, which loads `CLAUDE.md` but no session-start output: in an empty folder, run `claude -p` with `--setting-sources project,local` and a `--plugin-dir` for each plugin, so that nothing installed masks the result, and have a general-purpose subagent list the headings it sees.
   Each list and any shared text appear once in the session and once in the subagent, with one plugin and with all.
 - **Shared text is one file**: where several plugins carry a copy, `cmp` the copies, and check any map of plugins to skills against the folders.
-- **Each agent gets what its file names**: Claude Code ignores a field it does not know without an error, so after a change read the tools, skills, model and effort in one agent's transcript.
+- **Each agent gets what its file names**: Claude Code silently ignores a field it does not know, so after a change read the tools, skills, model and effort in one agent's transcript.
 - **No agent or skill sets a model or an effort**: `grep -rn '^model:\|^effort:' plugins/*/agents plugins/*/skills/*/SKILL.md` prints nothing.
 - **Each plugin changed since its last release has a higher `version`.**
 - **Every symlink resolves**, no sync-conflict copy (`name 2.ext`) sits in the tree, and `.gitignore` covers editor folders, caches and OS files.
@@ -36,10 +62,77 @@ A hook, an agent or a link can read well and not work.
 
 ## Hold the other files against today's repository
 
-- **The start-up lists match the skills both ways**, and an instruction file (`CLAUDE.md` or one that stands in for it) repeats nothing a plugin prints, unless it is the copy for a machine without the plugins, which then says the same.
+- **The start-up lists match the skills and their descriptions both ways**, and an instruction file (`CLAUDE.md` or one that stands in for it) repeats nothing a plugin prints, unless it is the copy for a machine without the plugins, which then says the same.
 - **The README, each instruction file, the plan and each start-up text, judged whole** for length and order as well as truth, never only the lines a fix touched: one patched time after time reads as drip-fed though every line is true.
   A section describing something the plan removes is a fault even while the thing still exists.
 - **Each always-on file keeps to its word budget**, the plan's or one set now and recorded there, and holds nothing Claude does unasked, which every session would pay for.
 - **The plan's decisions agree with the skills both ways**, and what it calls proven rests on a recorded, dated result: a skill's text, a unit test or a probe shows a design, not a result.
 - **A scheduled task's prompt kept in the repository is still true**; one kept only in the task went stale unseen.
 - **Memory restates no skill**: delete one that does, since memory stays on one machine, and move a correction the user keeps repeating into the skill it belongs to.
+
+## Look through real use
+
+A session that skipped a skill never reports the gap, so read what happened as well; a cloud session can reach none of this, so its report says so and asks for a short local one.
+
+- **Recent transcripts or run logs**: a table of the skills loaded against those the work called for, any stage that ran below the model or effort the user set, what the user had to correct, and what a review found that a skill should have prevented.
+- **Claude Code's own audits**, as leads to verify: `/insights` for where recent sessions went wrong, and `/skill-doctor` for skills never used, whose description does not fire or which nobody needs.
+- **A trial build**, where the user starts one to try the plugins on a real project: read `references/trial-build.md` first.
+- **A decision made alike in two projects** becomes the owning skill's default, with its reason, marked provisional until the user signs it; say when it rests on one kind of project, so the next tests it rather than inherits it.
+
+## Run a sweep
+
+For several reports at once, or a regular sweep of the user's own plugins, monthly or when asked; where the repository's plan or a scheduled task's prompt says otherwise, it wins.
+
+1. **Gather the reports**: `gh issue list -R <owner>/<repo> --label skill-feedback --limit 500`, in the repository the user's `CLAUDE.md` names and each plugin's `repository`, or `gh api 'repos/<owner>/<repo>/issues?labels=skill-feedback&state=open'` where GraphQL is blocked, as in the cloud.
+   Read `~/.claude/skill-feedback.md` too, and delete each entry once settled.
+2. **Look through real use**, and file what you find, unasked, one issue per cause, as the start-up rule on skill feedback says.
+3. **Settle first what cost the user most**: a wrong result, lost work or a rescue, then wasted money, then untidiness.
+4. **Make every other check above**, whatever the brief names: a sweep told to "settle these issues" stopped there and left a README describing a removed folder.
+   Where `review-project` is installed, run its checks too, with the skills as the code under review.
+5. **Test in rounds**: once a skill's edits are all in, its own cases; once a plugin's are, every visible case, then only the failures and their skills' cases, up to three rounds of fixing, then every one once more; then the hidden cases.
+   Let the scores decide the work: a skill that does its job gets a map and its duplicates merged, no more, and a minor failure gets no third try.
+6. **Get the outside review** by `references/outside-review.md`, then open one pull request from one branch, so the user reads every change in one place before it is installed.
+
+## Hold to the budget
+
+- **Take a report only while the plan's budget still covers every check, the review and the pull request**; one settled in full cost about $6 to $10 (estimate, 2026-12).
+  Over budget, take no more, finish the checks and say why.
+- **A usage limit is a pause**: list what is settled and resume at the first step that is not.
+- **Stop and report** when a plugin still fails after its last round of fixing, saying what to cut, or when Claude Code refuses something the rest needs; never reach a refused action another way.
+
+## Run the agents
+
+- **Give each one job, the files it needs and an expected cost**, check what it spent before starting the next, and stop one that passes twice its figure, the outside review excepted.
+- **One editor holds a skill at a time**; editors on different skills work side by side only in a worktree each, on branches from `main`.
+- **Judge, edit and check on no less than the session's own model and effort**, with the strongest at its highest for the outside review.
+- **In a headless run, keep agents in the foreground**, with `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` as backstop, since the run can end before they do.
+
+## Merge, send back or park
+
+- **Merge**, where the user or the plan lets you (`write-skills`, Know whose plugin it is), once the cases pass, the reader agrees and every dropped rule has a reason.
+- **A fix nothing could test merges only where no case can run at all**, two readers agree, one holding old against new, and the pull request calls it unproven.
+- **Send back what the reader refuses.**
+  After a second refusal, settle what nobody disputes and park the rest, or the sound part is lost with the disputed; after a third, park it all.
+- **Answer a security review one finding at a time**, each fixed after a case that failed, or answered with one that shows it already refused.
+  A way past a boundary the skills rely on blocks the merge; a weakness in a second layer is fixed where that is cheap and filed where it is not.
+- **Before the merge, re-run** every suite, unless its last pass was on this very commit, and `claude plugin validate --strict`, and open each result file, branch, run or transcript the report cites.
+  Take an agent's word only for what it read, and say in the merge note what was re-run.
+- **After the merge**, compare `marketplace.json` with `claude plugin list` and name each plugin not installed: a marketplace entry installs nothing, and a skill that moved plugins otherwise vanishes.
+
+## Record the sweep
+
+- **Commit each skill's fixes apart**, with its word count before and after, from `wc` and not from memory, since the next sweep compares them.
+- **The pull request's body is the report** (`write-skills`, Report), the user's part on one screen with the number of the plan's decisions still unsigned; it adds every claim marked re-run or only read, every check by name as done or skipped with why, the word counts that grew and why, and the cost against the budget.
+- **Three records**, each made where missing in the user's own repository only: `DEPENDENCIES.md` (what the plugins need, the Claude Code version the hooks were last proved on, any scheduled task by name and never its id), `costs.csv` (a row per sweep, trial build and outside review, from its transcripts or, marked in a `source` column, from `claude plugin eval`, an unknown figure left blank and never guessed) and `verification.csv` (a dated result for each thing the plan says is verified).
+  No fact sits in two, and no summary across them is kept.
+
+## Undo a bad update
+
+1. **Check that the update is the cause**: what broke works on the version before it and fails on this one.
+   If not, settle it as a report.
+2. **Put it back first, and mend it afterwards**: revert with a new commit, never a rewrite of history, and run the kept cases to show the old behaviour is back.
+   Say what else the revert takes out, and bring back what still holds.
+3. **Ship the revert under a new, higher version**, never the old string, and name the user's steps: `claude plugin update <plugin>@<marketplace>` and a restart, or an earlier release to pin meanwhile.
+4. **Settle again the report the update answered**, reopened with its failure as new evidence.
+
+On another owner's plugin, do step 1, then give the user the earlier version to pin, or `claude plugin disable`, and what to report.

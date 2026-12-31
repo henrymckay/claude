@@ -2,9 +2,10 @@
 
     python3 check_skill.py <plugin, skill or marketplace folder>...
 
-Prints each fault, then things to look at, then the words in each file and the
-length of each description. Exits 1 where there is a fault. It reads Markdown
-only, changes nothing and never opens a file under evals/.
+Prints each fault, then things to look at, then the words in each file, with the
+tokens and the description's length of each SKILL.md. Exits 1 where there is a
+fault, a SKILL.md longer than a compaction gives back included. It reads
+Markdown only, changes nothing and never opens a file under evals/.
 """
 
 import json
@@ -12,6 +13,10 @@ import re
 import sys
 from pathlib import Path
 
+# What a compaction gives back of each loaded skill (Claude Code docs, 2026-12).
+TOKEN_LIMIT = 5000
+# The mean `claude plugin details` 2.1.358 gives over 31 skills, each within 6%.
+CHARACTERS_PER_TOKEN = 3
 SKIPPED = {"evals", "node_modules", "__pycache__"}
 FILE_POINTER = re.compile(
     r"^(?:\$\{CLAUDE_(?:SKILL_DIR|PLUGIN_ROOT)\}/)?"
@@ -178,6 +183,12 @@ def description(skill):
     return " ".join(found[1].split()) if found else ""
 
 
+def tokens(skill):
+    """Roughly the tokens Claude reads when the skill loads, its frontmatter left out."""
+    body = re.sub(r"\A---\n.*?\n---\n", "", skill.read_text("utf-8"), flags=re.DOTALL)
+    return round(len(body) / CHARACTERS_PER_TOKEN)
+
+
 def main(folders):
     files = [path for folder in folders for path in walk(Path(folder).resolve()) if path.suffix == ".md"]
     skills = {path.parent.name: path for path in files if path.name == "SKILL.md"}
@@ -189,6 +200,8 @@ def main(folders):
         map_file = skill.parent / "MAP.md"
         if not description(skill):
             faults.append(f"{skill}: no description")
+        if (over := tokens(skill) - TOKEN_LIMIT) > 0:
+            faults.append(f"{skill}: about {over} tokens over {TOKEN_LIMIT}; shorten it, but cut no rule to fit")
         if not map_file.is_file():
             looks.append(f"{skill.parent}: no MAP.md")
             continue
@@ -203,7 +216,11 @@ def main(folders):
     print(*(f"FAULT {fault}".replace(here, "") for fault in faults), sep="\n", end="\n" if faults else "")
     print(*(f"look  {look}".replace(here, "") for look in looks), sep="\n", end="\n" if looks else "")
     for source in files:
-        length = f", description {len(description(source))} characters" if source.name == "SKILL.md" else ""
+        length = (
+            f", about {tokens(source)} tokens, description {len(description(source))} characters"
+            if source.name == "SKILL.md"
+            else ""
+        )
         print(f"{len(source.read_text('utf-8').split()):6} {source}{length}".replace(here, ""))
     print(f"{len(faults)} faults, {len(looks)} to look at, {len(skills)} skills")
     return 1 if faults else 0

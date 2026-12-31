@@ -6,4 +6,4 @@ File it only where the user can push (`gh api repos/<owner>/<repo> --jq .permiss
 Otherwise, or where `gh` cannot reach that repository, as in a cloud session given only the project, put it in your final report and offer to file it.
 Name the skill and section, what happened, what should have happened and the kind of project; describe the shape of the case, never the project's data, since the tracker may be public.
 So file it for a project kept local or private too, unless the user says not to.
-Never park feedback in the project's plan or notes, or in memory, where no sweep reads it; edit a shipped skill only with `maintain-skills`, never mid-task.
+Never park feedback in the project's plan or notes, or in memory, where no sweep reads it; edit a shipped skill only with `write-skills`, never mid-task.

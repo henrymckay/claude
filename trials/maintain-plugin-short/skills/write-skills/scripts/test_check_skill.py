@@ -99,6 +99,13 @@ class CheckSkill(unittest.TestCase):
                 self.assertEqual(code, 1, printed)
                 self.assertIn(fault, printed)
 
+    def test_a_skill_longer_than_a_compaction_gives_back_is_a_fault(self):
+        for words, code in ((2900, 0), (3100, 1)):
+            with self.subTest(words):
+                found, printed = check([(SKILL_FILE, "Say what to do", "word " * words + "Say what to do")])
+                self.assertEqual(found, code, printed)
+                self.assertEqual(printed.count("tokens over 5000"), code, printed)
+
     def test_an_unknown_bracketed_section_is_only_to_look_at(self):
         code, printed = check([(SKILL_FILE, "(Pick the readers, step 2)", "(Choose a reader)")])
         self.assertEqual(code, 0, printed)
