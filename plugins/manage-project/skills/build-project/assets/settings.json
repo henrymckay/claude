@@ -18,7 +18,7 @@
   },
   "enabledPlugins": {
     "design-project@<marketplace>": true,
-    "maintain-plugin@<marketplace>": true,
+    "develop-plugin@<marketplace>": true,
     "manage-project@<marketplace>": true,
     "run-project@<marketplace>": true,
     "structure-app@<marketplace>": true,

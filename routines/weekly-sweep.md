@@ -9,14 +9,14 @@ The repo holds the plugins listed in `.claude-plugin/marketplace.json`, each und
 The top-level `skills/` folder holds only a symlink per skill, so edit the real files under `plugins/<plugin>/skills/`.
 The instruction files are `instructions/installed.md` and `instructions/symlinked.md`; there is no root `CLAUDE.md`.
 
-Read `PLAN.md`, `plugins/maintain-plugin/skills/review-plugin/SKILL.md`, `plugins/manage-project/skills/review-project/SKILL.md`, `plugins/maintain-plugin/skills/write-skills/SKILL.md`, `plugins/manage-project/skills/write-markdown/SKILL.md`, `plugins/manage-project/skills/choose-model/SKILL.md` and `plugins/manage-project/skills/use-git/SKILL.md` first, and each `references/` file when a skill sends you to it.
+Read `PLAN.md`, `plugins/develop-plugin/skills/review-plugin/SKILL.md`, `plugins/manage-project/skills/review-project/SKILL.md`, `plugins/develop-plugin/skills/write-plugin/SKILL.md`, `plugins/manage-project/skills/write-markdown/SKILL.md`, `plugins/manage-project/skills/choose-model/SKILL.md` and `plugins/manage-project/skills/use-git/SKILL.md` first, and each `references/` file when a skill sends you to it.
 Then carry out `review-plugin`'s Run a sweep as written: the open issues, stopping while the budget still covers the rest (Hold to the budget), then every other check in the skill.
 The skill is the method; where this file and the skill differ on how a check is done, the skill wins.
 What follows is only what this environment changes, and step 7's skips are the only checks left out.
 
 1. You are the coordinating session, on the model the owner set for this task, so run the checks here rather than handing them to a subagent; a subagent here cannot spawn agents of its own.
    The plugins are not loaded, so start the fresh reader yourself as `review-plugin`'s Run the agents says for that case, on the model and effort `choose-model` gives its job, with this clone's path in place of `${CLAUDE_PLUGIN_ROOT}`.
-   Spawn the cold read yourself too, giving it the files and the standard (`write-skills`, `write-markdown`), never your conclusions, and verify each of its findings before applying one.
+   Spawn the cold read yourself too, giving it the files and the standard (`write-plugin`, `write-markdown`), never your conclusions, and verify each of its findings before applying one.
    Wait for every agent's result before you end a turn.
 2. Work on a branch named `claude/sweep-<YYYY-MM-DD>` (today's UTC date), never on `main`, with one editor at a time.
    If an earlier sweep's pull request is still open, branch from its head rather than `main`, and say so at the top of the report, so the two merge in order without conflict.
@@ -27,7 +27,7 @@ What follows is only what this environment changes, and step 7's skips are the o
    You may update `PLAN.md`'s `Next` list to match what the sweep did.
 5. Before the first issue, run one existing case to see whether `claude plugin eval` works here.
    If it does not, only a fault that one command shows can be proven: leave every other issue open, with `Refs #<n>` in the commit of any fix, and call that fix unproven in the report.
-6. If the `claude` CLI is available, run `claude plugin validate --strict .` at the root and in each plugin folder, the behaviour tests of each skill you changed, and the trigger suite in each plugin folder you touched: `claude plugin eval . --ablation none --no-publish --trust-plugin --runs 1`, with the flags `write-skills`'s `references/run-tests.md` adds for a case that needs them.
+6. If the `claude` CLI is available, run `claude plugin validate --strict .` at the root and in each plugin folder, the behaviour tests of each skill you changed, and the trigger suite in each plugin folder you touched: `claude plugin eval . --ablation none --no-publish --trust-plugin --runs 1`, with the flags `write-plugin`'s `references/run-tests.md` adds for a case that needs them.
    If the CLI or the eval command is unavailable or refused, say so.
 7. Skip the trial build with the sweep of its run log, and the outside review on the top model, since the owner starts both; skip the hidden tests, the memory check, the cost rows and Look through real use, since all four need the owner's machine.
    Name each as skipped, with that reason, in the report, and ask the owner there for a short local session that looks through real use.

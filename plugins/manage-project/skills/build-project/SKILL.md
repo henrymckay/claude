@@ -145,7 +145,7 @@ Before the first round read the first two sections of `references/evaluate.md`, 
 
 - **Bring `PLAN.md`, `DEPENDENCIES.md` and `verification.csv` up to date, and the README wherever the milestone changed what a user runs, sets or sees**, on the milestone's branch with the change that made them true, not at the final review (`plan-project`, Keep it current; Keep the records): a session after a compaction or a break resumes from the ticked milestones, Open and the commits, not the conversation.
 The session that started a milestone's agents commits their rows of `costs.csv` once they return (`choose-model`, Record what a stage cost).
-- **File any skill gap the milestone hit** before ticking it, as the session's skill-feedback rule says (`maintain-plugin` prints it; without that plugin, in the report), never in the project's plan.
+- **File any skill gap the milestone hit** before ticking it, as the session's skill-feedback rule says (`develop-plugin` prints it; without that plugin, in the report), never in the project's plan.
 - **Report the milestone** — what now works, one line each for every decision proposed, idea noticed and assumption made, and the decisions settled by precedent as a count (`make-decisions`).
 - **Name, for every check a report claims, the command that ran it and what it printed** — the suite's pass count and coverage, the real run's rows; a check not run is reported as not run, never as "should pass".
 

@@ -14,7 +14,7 @@ When a skill steered you wrong, said nothing where it should have or contradicte
 Where I cannot push there (`gh api repos/<owner>/<repo> --jq .permissions.push`), or `gh` cannot reach it, report and offer it, never stopping.
 Name the skill and section, what happened, what should have and the kind of project; give the case's shape, never the project's data, since the tracker is public.
 File it for a private project too, unless I say not to: it carries none of its data.
-Never park feedback in the project's plan or notes, or in memory, where no sweep reads it; edit a shipped skill only with `write-skills`, never mid-task.
+Never park feedback in the project's plan or notes, or in memory, where no sweep reads it; edit a shipped skill only with `write-plugin`, never mid-task.
 
 ## Answers
 
@@ -57,7 +57,7 @@ Existing projects keep their style.
 - **`write-entry-points`** before the first line of a CLI, API, dashboard, front end or scheduled command, or its tooling.
 - **`write-markdown`** before any Markdown.
 - **`write-python`** before the first line of any Python, tests included.
-- **`write-skills`**, ahead of `skill-creator`, before the first edit to a `SKILL.md`, its map or a plugin's agent, hook, command or manifest; before writing a new skill, or a rule for Claude the user has not dictated; before testing, shortening or tidying a skill; and before answering that one is wrong, stale or did not load, or that Claude keeps getting something wrong, however small the fix.
+- **`write-plugin`**, ahead of `skill-creator`, before the first edit to a `SKILL.md`, its map or a plugin's agent, hook, command or manifest; before writing a new skill, or a rule for Claude the user has not dictated; before testing, shortening or tidying a skill; and before answering that one is wrong, stale or did not load, or that Claude keeps getting something wrong, however small the fix.
 - **`write-sql`** before the first line of any SQL.
 - **`write-tests`** before the first test.
 - **`write-typescript`** before the first line of any TypeScript or TSX.
@@ -69,7 +69,7 @@ Don't try to load it; decide yourself what it would have settled.
 At the end of a project or another sizeable job, hold the calls you made against this map and give in one report line those that could change the result, each a proposed decision (`setup-python`, in `structure-app`, not installed: …); a small job needs none of this.
 
 - `design-project`: `design-interface`, `design-pipeline`
-- `maintain-plugin`: `review-plugin`, `write-skills`
+- `develop-plugin`: `review-plugin`, `write-plugin`
 - `manage-project`: `build-project`, `choose-model`, `make-decisions`, `plan-project`, `retire-project`, `review-project`, `secure-project`, `use-git`, `write-markdown`
 - `run-project`: `deploy-project`, `run-unattended`, `send-messages`, `store-data`
 - `structure-app`: `setup-python`, `structure-python`, `write-entry-points`

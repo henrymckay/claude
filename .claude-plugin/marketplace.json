@@ -13,8 +13,8 @@
       "description": "Design every surface a person meets and the data pipeline behind it, before either is built."
     },
     {
-      "name": "maintain-plugin",
-      "source": "./plugins/maintain-plugin",
+      "name": "develop-plugin",
+      "source": "./plugins/develop-plugin",
       "description": "Write skills and plugins from a need, keep improving them without a mess, and record skill gaps as they surface."
     },
     {
