@@ -21,7 +21,6 @@ Facts here were checked against those docs on 2026-12-30.
 - **A win is a better result than plain Claude's, never a step taken**: `regex` on a file's contents (`target: { source: file, path: <path> }`), or `llm` on the short closing message, with PASS and FAIL each stated as something to look for.
 - **Graders on the method only show that a step ran** (`tool_used`, `tool_order`), so start their names with `method-` or `skill-fired`, report them apart, and count no win where only they separate the two sides.
 - **Accept every right wording**: try each pattern on a right answer worded two ways and on a wrong one.
-  A `regex` with a group or an alternation stops the case from loading and scores 0, so list the literals.
 - **Know what the targets miss**: `files` holds the paths Claude created, not their contents, and `file_exists` passes over a file the scaffold wrote.
 
 ## Lock it before the edit
@@ -29,7 +28,7 @@ Facts here were checked against those docs on 2026-12-30.
 A case is locked once somebody other than its writer has checked it: by seeing it fail today for the reason the report gives or, for a new suite, by a `maintain-plugin:fresh-reader`.
 After that the skill's editor never changes it, and the report lists each change anyone else makes.
 
-**Keep about a quarter of a suite hidden** from whoever edits, in a folder outside the repository, whose path comes from the prompt or your own memory and is never written in the repository.
+**Keep some of a suite hidden** from whoever edits, about a quarter by default (2026-12), so that an edit fitted to the visible cases shows: in a folder outside the repository, whose path comes from the prompt or your own memory and is never written in the repository.
 Whoever runs the hidden cases copies them into a scratch copy of the plugin, deletes it afterwards, checks that `git status --short` shows nothing new and returns only names and scores.
 One an editor has read is replaced, and one that fails joins the visible set and is replaced.
 

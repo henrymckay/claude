@@ -18,5 +18,5 @@ Ask the same questions each time, so answers can be compared:
 
 Then have it review the sweep's riskiest change from the diff: code that runs, a boundary, or the skill most relied on.
 
-A miss that question 8 predicts counts only once a run shows it (`write-skills`'s `references/make-it-load.md`).
+Run what question 8 predicts as `write-skills`'s `references/make-it-load.md` says.
 The review ends with proposals for the user to accept or decline; fix a finding that blocks the merge, and file the rest as issues for the next sweep.

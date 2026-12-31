@@ -21,8 +21,7 @@ Use one of these prefixes where it fits, else the plain verb for the job (`secur
 
 ## Lay out the text
 
-- **Headings** in sentence case and few words: imperative for an action (`Pick a layout`), a noun for a catalogue (`Patterns`).
-  A one-line point joins a catalogue rather than getting a heading, no term is used before it is explained, and a section that draws the others together comes last.
+- **Headings** in sentence case and few words: imperative for an action (`Pick a layout`), a noun for a catalogue (`Patterns`), which a one-line point joins rather than getting a heading.
 - **Sentences** as instructions, each on its own line, so a reworded one is a one-line diff, and in British spelling.
 - **Lists** over tables, and bold where a rule starts, as a label and never for force; `write-markdown`, where installed, has the rest.
 
@@ -43,9 +42,9 @@ Other neighbours and references belong in the opening: here they spend the share
 1. **Placement** — a line or two on what the skill is, what it builds on and what it hands off to, as bare backticked names.
 2. **The few mistakes behind most of what goes wrong**, taken from what a real run got wrong.
 3. **A language pointer**, only with a language reference: `**Language-agnostic here.** The Python specifics live in references/python.md.`
-4. **When it bends**, one of two shapes, left out only where the skill applies to nothing but the user's own material, or is a review skill whose opening says what it does with another owner's work:
-   - `**In an existing project, keep its <X>** when adding to it, and apply this skill when starting, rewriting or restyling one, or when the user asks.` A safety rule holds either way.
-   - `**This is opt-in.** Reach for <X> where it genuinely fits (below), not by default.`, with a `## When to use` section and a closing fallback line.
+4. **When it bends**, in the skill's own words, here or in its first section; left out only where the skill applies to nothing but the user's own material, or is a review skill whose opening says what it does with another owner's work:
+   - **In an existing project**, its own style is kept when adding to it, and the skill applies when starting, rewriting or restyling one, or when the user asks; a safety rule holds either way.
+   - **An opt-in style** is for where it genuinely fits, not the default, with a `## When to use` section and a closing fallback line.
 
 ## Split a skill
 

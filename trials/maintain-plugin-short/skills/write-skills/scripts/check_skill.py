@@ -4,8 +4,8 @@
 
 Prints each fault, then things to look at, then the words in each file, with the
 tokens and the description's length of each SKILL.md. Exits 1 where there is a
-fault, a SKILL.md longer than a compaction gives back included. It reads
-Markdown only, changes nothing and never opens a file under evals/.
+fault, a SKILL.md or a description over its limit included. It reads Markdown
+only, changes nothing and never opens a file under evals/.
 """
 
 import json
@@ -17,6 +17,10 @@ from pathlib import Path
 TOKEN_LIMIT = 5000
 # The mean `claude plugin details` 2.1.358 gives over 31 skills, each within 6%.
 CHARACTERS_PER_TOKEN = 3
+# The length a description aims for, and the one it never passes.
+DESCRIPTION_AIM, DESCRIPTION_LIMIT = 500, 1000
+# What the heading of each map column the checks read says, whatever the map's shape.
+COLUMNS = {"section": r"\bsection", "elsewhere": r"\bnot (?:here|hold)\b", "tests": r"\btests?\b"}
 SKIPPED = {"evals", "node_modules", "__pycache__"}
 FILE_POINTER = re.compile(
     r"^(?:\$\{CLAUDE_(?:SKILL_DIR|PLUGIN_ROOT)\}/)?"
@@ -27,8 +31,8 @@ BRACKETED_SECTION = re.compile(r"\(([A-Z][A-Za-z' -]{3,60}?)(?:, (?:step|questio
 
 
 def walk(folder):
-    """Every file under a folder, leaving out hidden folders and those in SKIPPED."""
-    for path in sorted(folder.iterdir()):
+    """Every file under a folder, if it is there, leaving out hidden folders and those in SKIPPED."""
+    for path in sorted(folder.iterdir()) if folder.is_dir() else []:
         if path.name.startswith(".") or path.name in SKIPPED or path.is_symlink():
             continue
         yield from walk(path) if path.is_dir() else [path]
@@ -59,10 +63,18 @@ def titles(path):
     return [title for _, title in headings(path)] if path and path.is_file() else []
 
 
-def rows(map_file):
-    """The map's rows as lists of cells, without its header and rule."""
+def read_map(map_file):
+    """(rows, missing): each row as a dict of the COLUMNS, found by their headings, and the columns the map lacks."""
     lines = [line for line in prose(map_file.read_text("utf-8")).split("\n") if line.startswith("|")]
-    return [[cell.strip() for cell in line.strip().strip("|").split("|")] for line in lines[2:]]
+    header, *cells = [[cell.strip() for cell in line.strip().strip("|").split("|")] for line in lines] or [[]]
+    places = {
+        column: next((place for place, title in enumerate(header) if re.search(wanted, title, re.IGNORECASE)), None)
+        for column, wanted in COLUMNS.items()
+    }
+    found = {column: place for column, place in places.items() if place is not None}
+    blank = dict.fromkeys(COLUMNS, "")
+    rows = [blank | {column: row[place] for column, place in found.items() if place < len(row)} for row in cells[1:]]
+    return rows, [column for column in COLUMNS if column not in found]
 
 
 def plugin_of(path):
@@ -84,36 +96,40 @@ def lands(pointer, source):
 def check_order(skill, map_rows):
     """Faults between a skill's headings and files and the rows of its map."""
     found = headings(skill)
-    names = [re.sub(r" \(opening\)$", "", row[0]) for row in map_rows if "`" not in row[0]]
-    known = [title for _, title in found]
+    sections = [row["section"] for row in map_rows]
+    names = [re.sub(r" \(opening\)$", "", section) for section in sections if section and "`" not in section]
+    # A row may stand for the frontmatter's description, which comes before every heading.
+    known = ["Description", *(title for _, title in found)]
     needed = [title for level, title in found if level <= 2]
     yield from (f"no row for the section '{title}'" for title in needed if title not in names)
     yield from (f"the row '{name}' matches no heading" for name in names if name not in known)
     placed = [known.index(name) for name in names if name in known]
     if placed != sorted(placed):
         yield "the rows are not in the order of the headings"
-    files = {row[0].split("`")[1] for row in map_rows if "`" in row[0]}
+    files = {section.split("`")[1] for section in sections if "`" in section}
     held = {str(path.relative_to(skill.parent)) for path in walk(skill.parent)} - {"SKILL.md", "MAP.md"}
     yield from (f"no row for the file {name}" for name in sorted(held - files))
     yield from (f"the row for {name} matches no file" for name in sorted(files - held))
 
 
 def check_boundaries(skill, map_rows, skills):
-    """Faults in the map's 'Not here, but in' column: each item ends ': <where>'."""
-    own = sorted(titles(skill), key=len, reverse=True)
+    """Faults in what the map sends elsewhere: each item ends ': <where>'."""
+    files = [skill, *(path for path in walk(skill.parent / "references") if path.suffix == ".md")]
+    own = sorted((title for path in files for title in titles(path)), key=len, reverse=True)
     for row in map_rows:
-        for item in re.split(r"[.;]\s+", row[2] if len(row) > 2 else ""):
+        for item in re.split(r"[.;]\s+", row["elsewhere"]):
             left = item.rpartition(": ")[2] if ": " in item else ""
             for name in re.findall(r"`([^`]+)`", left):
                 path = skills.get(name) or skill.parent / name
                 sections = sorted(titles(path), key=len, reverse=True)
                 section = "|".join(map(re.escape, sections)) if sections else r"[A-Z][^,`]*"
-                left = re.sub(rf"`{re.escape(name)}`(?:'s )?(?:, (?:{section}))?", "", left)
+                part = rf"(?:{section}|(?:step|question) \d+)"
+                left = re.sub(rf"`{re.escape(name)}`(?:'s )?(?:(?:, | and ){part})*", "", left)
             for title in own:
                 left = left.replace(title, "")
             left = re.sub(r"\band\b|[\s,.]+", " ", left).strip()
             if left:
-                yield f"row '{row[0]}' points to nothing: '{left}'"
+                yield f"row '{row['section']}' points to nothing: '{left}'"
 
 
 def check_tests(skill, map_rows):
@@ -121,9 +137,9 @@ def check_tests(skill, map_rows):
     plugin = plugin_of(skill) or skill.parent
     cases = {path.stem for evals in plugin.glob("evals") for path in evals.rglob("*") if "results" not in path.parts}
     for row in map_rows:
-        for name in re.findall(r"`([^`]+)`", row[-1]):
+        for name in re.findall(r"`([^`]+)`", row["tests"]):
             if name not in cases and not (skill.parent / name).is_file():
-                yield f"row '{row[0]}' names a test that is not there: {name}"
+                yield f"row '{row['section']}' names a test that is not there: {name}"
 
 
 def check_pointers(source, skills):
@@ -159,7 +175,11 @@ def check_pointers(source, skills):
                 skills.get(name)
                 or near.get(name)
                 or next(
-                    (base / name for base in list(source.parents)[:6] if name.endswith(".md") and (base / name).is_file()),
+                    (
+                        base / name
+                        for base in list(source.parents)[:6]
+                        if name.endswith(".md") and (base / name).is_file()
+                    ),
                     None,
                 )
             )
@@ -198,14 +218,20 @@ def main(folders):
     faults, looks = [], []
     for skill in skills.values():
         map_file = skill.parent / "MAP.md"
-        if not description(skill):
+        length = len(description(skill))
+        if not length:
             faults.append(f"{skill}: no description")
+        elif length > DESCRIPTION_LIMIT:
+            faults.append(f"{skill}: a description of {length} characters, over {DESCRIPTION_LIMIT}")
+        elif length >= DESCRIPTION_AIM:
+            looks.append(f"{skill}: a description of {length} characters, not under {DESCRIPTION_AIM}")
         if (over := tokens(skill) - TOKEN_LIMIT) > 0:
             faults.append(f"{skill}: about {over} tokens over {TOKEN_LIMIT}; shorten it, but cut no rule to fit")
         if not map_file.is_file():
             looks.append(f"{skill.parent}: no MAP.md")
             continue
-        table = rows(map_file)
+        table, missing = read_map(map_file)
+        looks += [f"{map_file}: no column for {column}, so it went unchecked" for column in missing]
         checks = [check_order(skill, table), check_boundaries(skill, table, skills), check_tests(skill, table)]
         faults += [f"{map_file}: {fault}" for check in checks for fault in check]
     for source in files:

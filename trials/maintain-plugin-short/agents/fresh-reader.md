@@ -24,7 +24,7 @@ Open the files and ask these, skipping any the job lacks or your brief gives to 
 
 **For a new set of tests**, hold each case to `${CLAUDE_PLUGIN_ROOT}/skills/write-skills/references/run-tests.md`, Write a case.
 
-**For a whole plugin**, answer 4 to 6 for each skill, then make the checks in `${CLAUDE_PLUGIN_ROOT}/skills/review-plugin/SKILL.md`.
+**For a whole plugin**, answer 4 to 6 for each skill, then make the checks in `${CLAUDE_PLUGIN_ROOT}/skills/review-plugin/SKILL.md`, but for those your brief says are made.
 
 **For an outside review of a sweep**, answer the questions you are given (`${CLAUDE_PLUGIN_ROOT}/skills/review-plugin/references/outside-review.md`), and question the method too, `write-skills` and `review-plugin` included.
 
