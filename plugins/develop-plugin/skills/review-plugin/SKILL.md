@@ -7,7 +7,7 @@ description: >-
   marketplace, and before answering "is this plugin still right?", "check the
   skills for drift", "is it ready to share?", "work through the skill
   feedback" or "the update broke it". Not for one change to one skill,
-  which is write-plugin', nor for vetting a plugin to install.
+  which is write-plugin's, nor for vetting a plugin to install.
 ---
 
 # Review the plugin
@@ -24,7 +24,7 @@ On the user's own plugin, then settle each as a report (`write-plugin`, Settle w
 
 ## Check the split
 
-Hold every level there is to `write-plugin`, Give each job one home:
+Hold every level there is to `write-plugin`, Give each job one home, and to the signs in its `references/draw-the-map.md`:
 
 - **The plugins of a marketplace**: read their manifests' descriptions side by side for a job two of them name or none does.
 - **The skills of a plugin**: read the opening lines of their maps side by side, then write a handful of the user's typical prompts and say which descriptions claim each.
@@ -123,7 +123,8 @@ For several reports at once, or a regular sweep of the user's own plugins, month
 ## Record the sweep
 
 - **Commit each skill's fixes together and apart from other skills'**, not one per fix as `review-project` asks, so that they are read as one, with its word count before and after, from `wc` and not from memory.
-- **The pull request's body is the report** (`write-plugin`, Report), the user's part on one screen with the number of the plan's decisions still unsigned; it adds every claim marked re-run or only read, every check by name as done or skipped with why, the cost against the budget, the outside review's apart, and, for the next sweep, each size that Read the skills compares, with why any grew.
+- **The pull request's body is the report** (`write-plugin`, Report), the user's part on one screen with the number of the plan's decisions still unsigned, then the view of any plugin the sweep reworked (`write-plugin`, Show the finished plugin).
+  It adds every claim marked re-run or only read, every check by name as done or skipped with why, the cost against the budget, the outside review's apart, and, for the next sweep, each size that Read the skills compares, with why any grew.
 - **Three records**, each made where missing in the user's own repository only: `DEPENDENCIES.md` (what the plugins need, each hook's interpreter with the oldest version it supports, the Claude Code version the hooks were last proved on, the tracker, any scheduled task by name and never its id), `costs.csv` (a row per model for each sweep, trial build and outside review, from its transcripts or, marked in a `source` column, from `claude plugin eval`, an unknown figure left blank and never guessed) and `verification.csv` (a dated result for each thing the plan says is verified).
   No fact sits in two, and no summary across them is kept.
 
