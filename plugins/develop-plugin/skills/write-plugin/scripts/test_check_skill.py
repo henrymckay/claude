@@ -66,21 +66,26 @@ SKILL_FILE, MAP_FILE = "skills/write-letters/SKILL.md", "skills/write-letters/MA
 TONE = "skills/write-letters/references/tone.md"
 
 
-def check(changes=(), *, files=FILES, needs_map=()):
-    """The exit code and output for a plugin, the right one by default, with (file, old, new) changes made."""
+def run(files, call):
+    """The exit code and output of a call on the folder of a plugin made of these files."""
     with tempfile.TemporaryDirectory() as folder:
-        files = dict(files)
-        for name, old, new in changes:
-            assert old in files.get(name, ""), old
-            files[name] = files[name].replace(old, new)
         for name, text in files.items():
             path = Path(folder, name)
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, "utf-8")
         printed = io.StringIO()
         with contextlib.redirect_stdout(printed):
-            code = check_skill.main([folder], needs_map=[Path(folder, name) for name in needs_map])
+            code = call(folder)
         return code, printed.getvalue()
+
+
+def check(changes=(), *, files=FILES, needs_map=()):
+    """The exit code and output for a plugin, the right one by default, with (file, old, new) changes made."""
+    files = dict(files)
+    for name, old, new in changes:
+        assert old in files.get(name, ""), old
+        files[name] = files[name].replace(old, new)
+    return run(files, lambda folder: check_skill.main([folder], needs_map=[Path(folder, name) for name in needs_map]))
 
 
 class CheckSkill(unittest.TestCase):

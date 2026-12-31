@@ -33,12 +33,16 @@ NAMED_SECTION = re.compile(r"`([\w./-]+)`, ([A-Z][^`|\n]*)")
 BRACKETED_SECTION = re.compile(r"\(([A-Z][A-Za-z' -]{3,60}?)(?:, (?:step|question) \d+)?\)")
 
 
+def left_out(path, shown=()):
+    """Whether a path is a link or, where its name is not in shown, hidden or in SKIPPED."""
+    return path.is_symlink() or (path.name not in shown and (path.name.startswith(".") or path.name in SKIPPED))
+
+
 def walk(folder):
-    """Every file under a folder, if it is there, leaving out hidden folders and those in SKIPPED."""
+    """Every file under a folder, if it is there, without what is left out."""
     for path in sorted(folder.iterdir()) if folder.is_dir() else []:
-        if path.name.startswith(".") or path.name in SKIPPED or path.is_symlink():
-            continue
-        yield from walk(path) if path.is_dir() else [path]
+        if not left_out(path):
+            yield from walk(path) if path.is_dir() else [path]
 
 
 def prose(text):
@@ -56,28 +60,33 @@ def prose(text):
     return "\n".join(lines)
 
 
+def numbered_headings(path):
+    """(line number from 0, level, title) of each heading, in order."""
+    marks = [re.match(r"(#{1,6}) (.+?)\s*$", line) for line in prose(path.read_text("utf-8")).split("\n")]
+    return [(number, len(mark[1]), mark[2]) for number, mark in enumerate(marks) if mark]
+
+
 def headings(path):
     """(level, title) of each heading, in order."""
-    found = re.findall(r"^(#{1,6}) (.+?)\s*$", prose(path.read_text("utf-8")), re.MULTILINE)
-    return [(len(marks), title) for marks, title in found]
+    return [(level, title) for _, level, title in numbered_headings(path)]
 
 
 def titles(path):
     return [title for _, title in headings(path)] if path and path.is_file() else []
 
 
-def read_map(map_file):
-    """(rows, missing): each row as a dict of the COLUMNS, found by their headings, and the columns the map lacks."""
+def read_map(map_file, columns=COLUMNS):
+    """(rows, missing): each row as a dict of the columns, found by their headings, and the columns the map lacks."""
     lines = [line for line in prose(map_file.read_text("utf-8")).split("\n") if line.startswith("|")]
     header, *cells = [[cell.strip() for cell in line.strip().strip("|").split("|")] for line in lines] or [[]]
     places = {
         column: next((place for place, title in enumerate(header) if re.search(wanted, title, re.IGNORECASE)), None)
-        for column, wanted in COLUMNS.items()
+        for column, wanted in columns.items()
     }
     found = {column: place for column, place in places.items() if place is not None}
-    blank = dict.fromkeys(COLUMNS, "")
+    blank = dict.fromkeys(columns, "")
     rows = [blank | {column: row[place] for column, place in found.items() if place < len(row)} for row in cells[1:]]
-    return rows, [column for column in COLUMNS if column not in found]
+    return rows, [column for column in columns if column not in found]
 
 
 def plugin_of(path):
