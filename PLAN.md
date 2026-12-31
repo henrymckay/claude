@@ -265,7 +265,7 @@ Evidence: issues 163 and 173, PR 176, T10.
 - **D158** *(proposed)* R15's limits, R2's simplest design, R5's "breaks nothing", R22's sources, R26 and R27 come from studies of real use, over instinct (arXiv 2605.29442, 2611.25534, 2608.11888).
 - **D159** The tests and rounds under Verification, the plugins upgraded first, over seven long tests run once each on a draft known to fall short: one run cannot tell luck from skill, and a long one is slow to repeat; about $195.
 - **D160** *(proposed)* The two rules broken most, keeping a limit the user set and proof before "done", are checked by script where one can do so reliably, over written rules alone, often broken (arXiv 2612.31933): a cost limit by `costs.py --limit`; proof before "done" by none yet.
-- **D161** *(proposed)* How to choose checks (R13) is written once, in `plan-project`, and what is special to skills in `behaviour-tests.md`, over leaving it to Claude: the first rebuild spent about $248 on tests that missed what the plugins are for; issues 212 and 216.
+- **D161** *(proposed)* How to choose checks (R13) is written once, in `plan-project`, and what is special to skills in `run-tests.md`, over leaving it to Claude: the first rebuild spent about $248 on tests that missed what the plugins are for; issues 212 and 216.
 
 **House picks** — each skill holds its picks with the alternative and reason.
 
