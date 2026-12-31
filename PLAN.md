@@ -140,7 +140,7 @@ The [`README.md`](README.md) lists each plugin's skills.
 
 - **The skills** — the owner's machine, installed from GitHub; elsewhere a release, or symlinks.
 - **The weekly sweep** — a Claude Code cloud scheduled task (D28), its stored prompt one line telling the session to follow `routines/weekly-sweep.md`; its identifier stays off this public file.
-- **The hooks** — each plugin's start-up hooks and `develop-plugin`'s `Stop` hook, merged by hand under the symlink wiring.
+- **The hooks** — each plugin's start-up hooks and the `Stop` hooks of `develop-plugin` and `manage-project`, merged by hand under the symlink wiring.
 - **Threat model** — a hook runs as a shell command and a skill as instructions, so changes land by reviewed pull request (D2, D24) and installs pin a release (D41); the repo holds no credential; the plugins enforce nothing themselves, so an unattended run's boundary is the vendor's (D138).
 - **Way back** — a bad update is undone by reverting its pull request, and an install by pinning an earlier release.
 - **Teardown** — uninstall the plugins and remove the marketplace; the repo and its records stay.

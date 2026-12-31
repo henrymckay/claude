@@ -78,7 +78,7 @@ Link again after a skill is added.
 - **Feedback** — `/plugin configure develop-plugin@henrymckay` sets `feedback` to `issues` (the default), `file` or `off`.
   Use `file` on a machine whose work must not reach a public tracker.
   `off` drops the rule, but not the check a small model makes after each reply.
-- **`CLAUDE.md`** — only your own rules with the plugins installed, since each plugin prints its skill list into sessions and working subagents, like the owner's [`installed.md`](instructions/installed.md); with symlinks, [`symlinked.md`](instructions/symlinked.md) adds the skill list, plugin map and feedback rule.
+- **`CLAUDE.md`** — only your own rules with the plugins installed, since each plugin prints its skill list into sessions and working subagents, like the owner's [`installed.md`](instructions/installed.md); with symlinks, [`symlinked.md`](instructions/symlinked.md) adds the start-up text, plugin map and feedback rule.
 
 ## 🧩 Companions
 

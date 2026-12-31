@@ -14,7 +14,7 @@ description: >-
 
 How every surface between a person and the finished work looks and reads — a screen, an alert, a command line, an API, a README, a report: one house design system, the bar each kind of surface must clear, and the criteria a running surface is scored against.
 It sits beside `design-pipeline`, which designs the data each surface shows, and layers on the built-in `dataviz` skill for choosing a chart's form and marks, whose reference palette the chart colours below adopt.
-`plan-project` sets each surface's ambition from the bar here; `write-entry-points` builds the command line, the API and the dashboard, `send-messages` decides which messages are sent and over what channel, `write-markdown` writes the README's prose, and `review-project` has an evaluator judge the result by the criteria here.
+`plan-project` sets each surface's ambition from the bar here; `write-entry-points` builds the command line, the API and the dashboard, `send-messages` decides which messages are sent and over what channel, `write-markdown` writes the README's prose, and `review-project` has a fresh agent judge the result by the criteria here.
 Three mistakes account for most surfaces that look primitive: a framework's default theme shipped because no instruction asked for anything else, a look decided afresh in each project so no two match and every one re-argues its colours, and a surface judged by reading its code rather than by looking at it running.
 A fourth accounts for most that read badly: a surface with no screen — an alert, a help page, an error body — written last, in the words the code happened to have, when it is what the owner reads most.
 

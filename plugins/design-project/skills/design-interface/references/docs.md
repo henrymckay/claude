@@ -1,7 +1,7 @@
 # README and reports
 
 What a README and a report show, and in what order, so a stranger meets the finished work at its best.
-The principles are in `SKILL.md`; `write-markdown` owns the prose — headings, sentences, links, callouts — `plan-project` owns the plan the README points at, and `build-project` and `review-project` own what their reports must contain; this file is the surface each makes.
+The principles are in `SKILL.md`; `write-markdown` owns the prose — headings, sentences, links, callouts — `plan-project` owns the plan the README points at, and `build-project` and `review-project` own what their reports must contain and in what order; this file is the surface each makes.
 
 ## Lay out the README
 
@@ -22,7 +22,7 @@ A README is the front page of the project for everyone but its builder, read top
 
 ## Lay out a report
 
-A report is anything the project or the build hands a person to read once — a build's or review's final report, a generated weekly summary, an analysis page — and leads with the verdict, as a dashboard does:
+A report is anything the project or the build hands a person to read once — a build's or review's final report (its order is `review-project`'s, Hand it over), a generated weekly summary, an analysis page — and leads with the verdict, as a dashboard does:
 
 1. **The verdict in one or two sentences**: done or not, healthy or not, the answer to the question asked.
 2. **What to open** — the address, the command, the file — so the reader can see it for themselves.

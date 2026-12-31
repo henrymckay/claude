@@ -358,7 +358,7 @@ def test_each_screen_draws_its_data(
     assert errors == []
 ```
 
-`served` is a fixture that starts `uvicorn` on the app in a thread over a temporary store and yields its URL; the browser is installed as `review-project`'s `references/evaluate.md` says.
+`served` is a fixture that starts `uvicorn` on the app in a thread over a temporary store and yields its URL; its browser is Playwright's headless shell, installed by the command in `review-project`'s `references/evaluate.md` even where Chrome is present.
 
 ### Dash
 
