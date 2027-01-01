@@ -18,7 +18,7 @@
         "source": "git-subdir",
         "url": "https://github.com/henrymckay/claude-develop-plugin.git",
         "path": "plugins/develop-plugin",
-        "sha": "0b2e12d67c6d8d2de43c9e28d01fd2008dc8f3e2"
+        "sha": "772e04355472256b148dfaa6c9f1e182db81685c"
       },
       "description": "Write skills and plugins from a need, keep improving them without a mess, and record skill gaps as they surface."
     },
@@ -28,7 +28,7 @@
         "source": "git-subdir",
         "url": "https://github.com/henrymckay/claude-manage-project.git",
         "path": "plugins/manage-project",
-        "sha": "7421b0b4cb4ed61e586238191c2504e44f4e99f3"
+        "sha": "88b2aeb1377e930c53e78323498b0d90c72f3c79"
       },
       "description": "Plan, build, review and maintain a project on the right model for each stage, going on alone where you leave and keeping private data safe; git and writing conventions."
     },
