@@ -318,7 +318,7 @@ M1 to M18 are done (2026-11-08 to 12).
 - [ ] **M21 Third trial build, public and deployed** — R1, R6, R7; done when a public-data project runs from one prompt with a scheduled pipeline, a store and a hosted dashboard, its acceptance run passing every line.
 - [ ] **M22 Fourth trial build, private path** — R3, R6; private data on the owner's machine, reached over Tailscale, nothing public; after M21.
 - [ ] **M20 Fifth trial build, over a real account** — R3, R1; a read-only credential, autonomous, nothing `secure-project` forbids; after M22.
-- [x] **M23 Rebuild `develop-plugin`** — done 2027-01-01, as 0.7.0, in its own repository and by its own plan.
+- [x] **M23 Rebuild `develop-plugin`** — done 2027-01-01, as 0.7.0 and then 0.8.0, in its own repository and by its own plan.
 - [ ] **M24 Rebuild `manage-project`** — R10 to R19, with R3 and R5 to R7; PR 223; done when its tests pass; closes its repository's issue 1.
 - [ ] **M25 Prove both against plain Claude** — R3 to R5, R7 to R9; done when the plugins are worth having by the rule under Verification.
 - [ ] **M19 Grow the scope as earned** — R6, R2; standing.

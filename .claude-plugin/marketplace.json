@@ -18,9 +18,9 @@
         "source": "git-subdir",
         "url": "https://github.com/henrymckay/claude-develop-plugin.git",
         "path": "plugins/develop-plugin",
-        "sha": "994aaedbf8f55ba2b2b7ac5bdd80bf89b79991f4"
+        "sha": "a37d9715e3d57785a5951f51c05c65d5887caaa6"
       },
-      "description": "Make, change, check and mend Claude Code plugins and skills without their becoming a mess, and record the faults they show in use."
+      "description": "Make, change, check, mend and share Claude Code plugins and skills without their becoming a mess, and record the faults they show in use."
     },
     {
       "name": "manage-project",
