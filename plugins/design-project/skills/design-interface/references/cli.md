@@ -51,7 +51,7 @@ The Command Line Interface Guidelines (clig.dev) are the wider reference this fi
 
 ## Judge it
 
-The evaluator's session (`build-project`'s `references/evaluate.md`, Judge a command or an API) is scored pass or fail, with the transcript as evidence:
+The review's session (`review-project`'s `references/evaluate.md`, Judge another surface) is scored pass or fail, with the transcript as evidence:
 
 1. **Help** — every command's `--help` opens with a verb phrase, shows defaults and has a working example.
 2. **Names** — one vocabulary with the plan's Terms and the other surfaces; one meaning per option name.

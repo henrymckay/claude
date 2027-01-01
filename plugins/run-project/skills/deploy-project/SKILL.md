@@ -30,7 +30,7 @@ Each pick is a default a `PLAN.md` decision overrides, and each is for public da
 - **Static site** — GitHub Pages, published by the same nightly workflow.
 
 **Private or personal data stays on the owner's machine** unless a plan decision names a host for it, and so does licensed data whose terms allow personal use only (`secure-project`, Decide where each class may go): the pipeline under `run-unattended`'s scheduler, its credential in the keychain at a fixed address a venue's IP allow-list can name, the store in the data directory, and the dashboard reached from the owner's phone over Tailscale.
-`tailscale serve 8000` (8001 for a Dash or Shiny app) shares the port with their own devices only, and the guard then accepts the machine's Tailscale name too (`secure-project`, Guard what is served); the Personal plan is free for up to six users.
+`tailscale serve 8000` (8001 for a Dash or Shiny app) shares the port with their own devices only, and the guard then accepts the machine's Tailscale name too (`secure-project`'s `references/serve-safely.md`); the Personal plan is free for up to six users.
 Nothing runs or answers while the machine sleeps, which the catch-up window and the dashboard's staleness cover; hosting it instead — a static build behind Cloudflare Access, or MotherDuck behind a hosted app — sends every row to outside services, which `secure-project` allows only under a signed-off decision naming them.
 
 **A private repository holding public data changes two of these.** Actions includes $12 of compute a month on the Free plan (about 2,000 Linux 2-core minutes), enough for a nightly job; GitHub Pages serves a private repository only on Pro, so the static dashboard goes to Cloudflare Pages by direct upload from the workflow (`wrangler pages deploy`, its token a repository secret), which takes no repository at all; MotherDuck and the API hosts are unaffected.
@@ -71,7 +71,7 @@ Read-scaling tokens are a Business-plan feature, and Lite refuses to create one 
 ## Serve the dashboard
 
 **Publish a public dashboard as a static build on GitHub Pages**, from the nightly workflow's site job (Publish a static site): the web front end over files (`write-entry-points`, Dashboard), always on, waking nothing and costing nothing.
-**A static build shows what was exported when it was built, so it does not meet a requirement that the dashboard read a hosted store live**; that requirement earns an API the page calls (Serve an API), and is never traded for the static pick without the user (`plan-project`'s `references/write-the-plan.md`, Distil the requirements).
+**A static build shows what was exported when it was built, so it does not meet a requirement that the dashboard read a hosted store live**; that requirement earns an API the page calls (Serve an API), and is never traded for the static pick without the user (`plan-project`, Settle what is wanted).
 **A dashboard that needs a server runs where its data's class allows**: public, behind the API; private, on the owner's machine over Tailscale (Decide what runs where).
 
 Dash's and Shiny's vendor clouds are no hosting advantage over a static build; the free host for each technology, read on 2026-11-12:
@@ -102,12 +102,12 @@ Dash's and Shiny's vendor clouds are no hosting advantage over a static build; t
 - **Google Cloud Run when the Python core must answer in seconds**: 2 million requests, 180,000 vCPU-seconds and 360,000 GB-seconds free a month, deployed with `google-github-actions/auth@v3` and `deploy-cloudrun@v3` from `source: ./` with secrets from Secret Manager, private by default behind IAM, the access control an API over private data needs; it needs a billing account, and a budget only alerts unless set as a spend cap, which is unverified for Cloud Run.
 - **Vercel Hobby** runs Python functions, generally available since 2026-10-15, 300 seconds each, for personal or non-commercial use only; **Koyeb's** one free 512 MB service requires a card.
 
-**Keep a public API's traffic from becoming database spend**: a closed set of fixed queries with no caller SQL, each answer cached until the next run writes, and the host's daily request cap as the bound (`secure-project`, Guard what is served).
+**Keep a public API's traffic from becoming database spend**: a closed set of fixed queries with no caller SQL, each answer cached until the next run writes, and the host's daily request cap as the bound (`secure-project`'s `references/serve-safely.md`).
 
 ## Publish a static site
 
 **Publish a static site from the same nightly workflow**, a second job that `needs:` the nightly, sending a `site/` directory through `actions/upload-pages-artifact` and `actions/deploy-pages`, so the data and the page showing it are never from different nights.
-The `github-pages` environment the first deploy creates has refused a deploy from any branch but the default in a trial build (GitHub's docs only recommend that rule), so a check on the live site runs after the merge (`build-project`, Gate it).
+The `github-pages` environment the first deploy creates has refused a deploy from any branch but the default in a trial build (GitHub's docs only recommend that rule), so a check on the live site runs after the merge (`review-project`'s `references/prove.md`, What cannot be reached).
 
 ## Keep secrets per consumer
 

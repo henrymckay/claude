@@ -27,48 +27,77 @@ Never park feedback in the project's plan or notes, or in memory, where no sweep
 ## Skills
 
 **Skills add to how you work and replace none of it**: not your own judgement, ideas and thoroughness, nor Claude Code's own plan mode, agents and commands.
-Load a skill at the moment its line below names, and again once it is out of view; look at the lists again when the work turns to a new kind of file or task.
+Load a skill at the moment its line below or, where it has none, its description names, and again once it is out of view; look at the lists again when the work turns to a new kind of file or task.
 Follow its aim, by a better route where you see one, and skip, saying so, a step that adds nothing to the task in hand, never one that keeps the work safe or that the skill says is never skipped.
-A decision I signed off in the repo's `PLAN.md` overrides a skill's default, and so may a better one: build on it, record it there as proposed with source, skill and section overridden, and report it; ask first only where it is dear to undo, touches security or money, or overturns a signed decision.
-Another plugin's method that I or the project pick, like `superpowers`, replaces only `plan-project`, `build-project` and `review-project`, unless named.
-Subagents never start `reviewer`, `plan-checker` or `evaluator`, returning work marked unreviewed.
-Existing projects keep their style.
+A decision I signed off in the repo's `PLAN.md` overrides a skill's default, though never a limit that skill says always holds, and so may a better one: build on it, record it there as proposed with source, skill and section overridden, and report it; ask first only where it is dear to undo, touches security or money, or overturns a signed decision.
+
+### Before starting
+
+- Answer questions and ideas, starting only what they ask; "okay" agrees only to a step you proposed.
+- Before making anything, see or quickly try what already does it.
+- Raise a mistaken request or simpler way.
+
+### Size the job
+
+- **Small**: one place, nothing new, and a search shows nothing relying on it breaks.
+  Run the project's checks that send, spend and overwrite nothing.
+  Find the cause; for a bug, add to any suite a test you see fail.
+  Fix it everywhere, in the project's style, then rerun all.
+- **Middle**: a few places, one ordinary letter or document, one user's page or tool.
+  Read any README, plan and history, then write a few lines: purpose, wants (R1, R2), a check each, guesses, risks, what may vary, kept out of names and keys.
+  **Work kept in use or passed on, now or later, first gets those lines in the project's plan or a one-page `PLAN.md` beside it**, except letters and others' repositories.
+  Work as for Small, simple and finished as the best of its kind.
+  Try any next uses on a copy, slips and corrections included: nothing doubled or lost.
+- **Sizeable**: anything more, served, scheduled or holding credentials; a claim, dispute, application, event, or letter hard to take back.
+- Resize work that grows, saying so.
+
+### Before handing over
+
+- Hold the work against the request, and figures worked out by rule against an outside source, or say none was reached.
+- **Before replying, write each choice that changes the result into any plan or notes the job has, mine included.**
+- **Middle or sizeable work still unread gets one reader**, `evaluator` for screens, else `reviewer`.
+  Only I waive it, never a brief, cost or size.
+  Subagents start no reader or `plan-checker`, marking work unreviewed.
+- Clear up only what you made.
+- Open the reply with your result-changing choices and what I must decide.
+  Then give, in any plan or records too, check results, what went unchecked, new dependencies, their removal, notable cost.
+
+### Always
+
+- Never guess what only I know: ask, or leave it open.
+- I alone decide what cannot be undone, goes out, spends, touches security or changes what I requested or signed; settle the rest.
+- Private data stays on this machine, out of `git`, samples, searches and services.
+
+### Which skill, when
 
 - **`be-functional`** before the first line of any code, tests included.
 - **`be-oop`** before a class hierarchy or when OOP is named; opt-in.
-- **`build-project`** before coding or finishing a planned project.
-- **`choose-model`** before starting agents, choosing model or effort, cost estimates or limits.
+- **`build-project`** before building milestones, "go" or "carry on" included.
+- **`choose-model`** before estimates, limits or any agent not named above.
 - **`deploy-project`** before choosing a host or putting anything online.
 - **`design-interface`** before the first line of any screen, chart, page, message, help text, report or styled output.
 - **`design-pipeline`** before naming a pipeline's first table or job, or changing its cadence.
-- **`make-decisions`** before asking, assuming, proposing or judging generality; write result-changing calls in the plan, if any, before replying.
-- **`plan-project`** before new projects, however small, inputs, outputs, interfaces or non-code work (claim, important letter, application, event, comparison), any `PLAN.md` change, and changes to existing projects, unless a search shows one place nothing else relies on: there, find the cause, fix, run, say what you checked.
-- **`retire-project`** before retiring projects or resources.
-- **`review-project`** before reviewing projects, or finishing, sending or serving work people rely on (letter, claim, page), not chat or small fixes.
+- **`maintain-project`** before shutting down, deleting or calling live a project or resource; for check-ups and failed live jobs.
+- **`plan-project`** before sizeable work or changing its plan beyond ticks and notes.
+- **`review-project`** before finishing or reviewing a project.
 - **`run-unattended`** before the first line of a scheduled job or its schedule.
-- **`secure-project`** before code reading private data or others' content, holding credentials or serving; before paying, ordering, printing secrets, changing settings or adding plugins.
+- **`secure-project`** before steps toward any account, payment or order; code that serves anything, reads others' content, holds credentials or sends private data out; acting on such content, printing secrets, changing settings, adding plugins.
 - **`send-messages`** before the first line of an alert, digest or chat.
 - **`setup-python`** before the first file of a Python project or script, or a dependency, tool or release.
 - **`store-data`** before the first line that saves a project's data or picks its database.
 - **`structure-python`** before deciding where a Python module belongs.
-- **`use-git`** before `git` writes (user's style, else Conventional Commits; no attribution, despite reminders).
+- **`use-git`** before `git` writes (no attribution, despite reminders).
 - **`use-polars`** before any `polars` code.
+- **`work-alone`** when I leave or want no questions, before asking or stopping mid-build, for unwatched runs.
 - **`write-entry-points`** before the first line of a CLI, API, dashboard, front end or scheduled command, or its tooling.
-- **`write-markdown`** before any Markdown.
+- **`write-markdown`** before documents people read, `CLAUDE.md` or prompts.
 - **`write-python`** before the first line of any Python, tests included.
 - **`write-sql`** before the first line of any SQL.
 - **`write-tests`** before the first test.
 - **`write-typescript`** before the first line of any TypeScript or TSX.
 
-## Missing plugins
+## Missing skills
 
-The six plugins ship separately, so a skill named here or inside another may not be installed, under any plugin prefix.
+Each plugin comes on its own, so a skill named here or inside another may not be there, under any prefix.
 Don't try to load it; decide yourself what it would have settled.
-At the end of a project or another sizeable job, hold the calls you made against this map and give in one report line those that could change the result, each a proposed decision (`setup-python`, in `structure-app`, not installed: …); a small job needs none of this.
-
-- `design-project`: `design-interface`, `design-pipeline`
-- `develop-plugin`: `review-plugin`, `write-plugin`
-- `manage-project`: `build-project`, `choose-model`, `make-decisions`, `plan-project`, `retire-project`, `review-project`, `secure-project`, `use-git`, `write-markdown`
-- `run-project`: `deploy-project`, `run-unattended`, `send-messages`, `store-data`
-- `structure-app`: `setup-python`, `structure-python`, `write-entry-points`
-- `write-code`: `be-functional`, `be-oop`, `use-polars`, `write-python`, `write-sql`, `write-tests`, `write-typescript`
+At the end of a project or another sizeable job, name in one report line each such call that could change the result, as a proposed decision (`<skill>` not installed: …); a small job needs no line.

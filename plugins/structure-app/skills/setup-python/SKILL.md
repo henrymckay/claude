@@ -12,7 +12,7 @@ description: >-
 
 # Set up a Python project
 
-This covers *scaffolding, packaging, and tooling*; plan a new project first with `plan-project` (a one-off script needs no plan); for how to organise the code into layers, see `structure-python`; for in-code style, `write-python`; for tests, `write-tests`.
+This covers *scaffolding, packaging, and tooling*; plan a sizeable new project first with `plan-project` (a one-off script needs no plan); for how to organise the code into layers, see `structure-python`; for in-code style, `write-python`; for tests, `write-tests`.
 Three mistakes account for most of what goes wrong: reaching for a tool the standard five already cover, laying the package out flat where `src/` would have caught the import mistake, and hand-rolling what a house-pick library already does.
 Every pick here is a default: a decision recorded in the project's `PLAN.md` overrides it, and so does a dependency that no longer supports the pick, recorded there too.
 
@@ -31,7 +31,7 @@ Standardise on these five tools; set them up once and defer to them everywhere:
 
 `sqlfluff` joins them for SQL once a project holds a `.sql` file (Pre-commit hooks).
 A web front end brings its own under `web/`: `npm` from the development dependency `nodejs-wheel`, run as `uv run npm --prefix web …` so no system Node is needed, TypeScript's checker in its build, `oxlint` as its linter, Prettier as its formatter and `vitest` for its tests, wired in `write-entry-points`' TypeScript reference and written as `write-typescript` says.
-Nothing else by default: no task runner (`just`, `make`) until a project has a command `uv run` can't express; Docker only for an API or job deployed to a container platform such as Cloud Run (`deploy-project`), from the `ghcr.io/astral-sh/uv` image, since a machine you own and an Actions runner both install from `uv.lock`; documentation is the README plus `--help`; CI is declined until a project has a second contributor, a deploy or an unattended build, whose workflow goes on the default branch first (`build-project`'s `references/unattended.md`); the plan records the exception.
+Nothing else by default: no task runner (`just`, `make`) until a project has a command `uv run` can't express; Docker only for an API or job deployed to a container platform such as Cloud Run (`deploy-project`), from the `ghcr.io/astral-sh/uv` image, since a machine you own and an Actions runner both install from `uv.lock`; documentation is the README plus `--help`; CI is declined until a project has a second contributor, a deploy or an unattended build, whose workflow goes on the default branch first (`work-alone`'s `references/cloud.md`); the plan records the exception.
 
 ## Configure the project
 
