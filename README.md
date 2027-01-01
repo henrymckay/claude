@@ -9,6 +9,8 @@ When a skill steers Claude wrong, the gap is filed and a sweep fixes it.
 ## 📦 Plugins
 
 Each plugin installs on its own and names any skill it needs from a plugin you left out.
+`manage-project` and `develop-plugin` install from [`claude-marketplace`](https://github.com/henrymckay/claude-marketplace) since 2027-01-01; this repository lists the other four.
+Both lists are named `henrymckay`, so a machine adds one or the other.
 
 - **`manage-project`** — a project's life, code or not, from a loose conversation to checked work, in [its own repository](https://github.com/henrymckay/claude-manage-project).
   - [`plan-project`](https://github.com/henrymckay/claude-manage-project/tree/main/plugins/manage-project/skills/plan-project) sizes a job and distils one `PLAN.md`, with one batch of questions and a fresh agent's challenge.
@@ -53,7 +55,6 @@ Install any subset, pinned to the newest release tag.
 
 ```bash
 claude plugin marketplace add "henrymckay/claude#$(git ls-remote --tags --refs --sort=-version:refname https://github.com/henrymckay/claude.git 'v*' | head -n 1 | cut -d/ -f3)"
-claude plugin install manage-project@henrymckay
 claude plugin install write-code@henrymckay
 ```
 
