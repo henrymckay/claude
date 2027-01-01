@@ -18,7 +18,7 @@
         "source": "git-subdir",
         "url": "https://github.com/henrymckay/claude-develop-plugin.git",
         "path": "plugins/develop-plugin",
-        "sha": "772e04355472256b148dfaa6c9f1e182db81685c"
+        "sha": "994aaedbf8f55ba2b2b7ac5bdd80bf89b79991f4"
       },
       "description": "Write skills and plugins from a need, keep improving them without a mess, and record skill gaps as they surface."
     },
