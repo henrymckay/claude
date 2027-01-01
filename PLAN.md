@@ -105,7 +105,7 @@ The README's Feedback and sweeps has it.
 
 ### Outputs
 
-- **Skills** — the four coding plugins'; `develop-plugin` and `manage-project` ship from their own repositories.
+- **Skills** — the four coding plugins'; `develop-plugin` and `manage-project` ship from their own repositories, listed in `claude-marketplace` since 2027-01-01 (the owner).
 - **Each plugin's wiring** — manifest, `hooks/` and `evals/`.
 - **`.claude-plugin/marketplace.json`**, **`skills/`** symlinks, **`instructions/`**, **`README.md`**, this plan and its records.
 - **`routines/`** — the weekly sweep's prompt, and `rebuild.md`, the brief for M23 to M25, deleted when they close.
@@ -114,7 +114,7 @@ The README's Feedback and sweeps has it.
 
 ```bash
 claude plugin marketplace add "henrymckay/claude#$(git ls-remote --tags --refs --sort=-version:refname https://github.com/henrymckay/claude.git 'v*' | head -n 1 | cut -d/ -f3)"
-claude plugin install manage-project@henrymckay
+claude plugin install write-code@henrymckay
 ```
 
 The [`README.md`](README.md) lists each plugin's skills.

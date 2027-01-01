@@ -30,7 +30,7 @@ No credential is held in the repository.
 
 ## Connectors, plugins and skills
 
-- **`develop-plugin` and `manage-project`** — a repository each, [`claude-develop-plugin`](https://github.com/henrymckay/claude-develop-plugin) and [`claude-manage-project`](https://github.com/henrymckay/claude-manage-project), pinned by commit in `marketplace.json`; removed by deleting the entry.
+- **`develop-plugin` and `manage-project`** — a repository each, [`claude-develop-plugin`](https://github.com/henrymckay/claude-develop-plugin) and [`claude-manage-project`](https://github.com/henrymckay/claude-manage-project), listed and pinned by commit in [`claude-marketplace`](https://github.com/henrymckay/claude-marketplace) since 2027-01-01, and no longer here.
 - **The four coding plugins** — this repository; `v0.5` is the newest release tag, behind `main` by sweeps 8 to 16.
 - **`skill-creator`, `plugin-dev`, `commit-commands`, `claude-security`** — Anthropic's official marketplace; optional companions named in the README; none required.
 
