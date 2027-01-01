@@ -28,7 +28,7 @@
         "source": "git-subdir",
         "url": "https://github.com/henrymckay/claude-manage-project.git",
         "path": "plugins/manage-project",
-        "sha": "88b2aeb1377e930c53e78323498b0d90c72f3c79"
+        "sha": "f3a295fa5ca5ef64ff572168e31d201bf00a3b72"
       },
       "description": "Plan, build, review and maintain a project on the right model for each stage, going on alone where you leave and keeping private data safe; git and writing conventions."
     },
