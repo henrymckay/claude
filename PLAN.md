@@ -156,7 +156,7 @@ The [`README.md`](README.md) lists each plugin's skills.
 
 Numbers are stable; each line is the choice, what it beat, and where the evidence lives.
 
-**Budgets**, in words unless marked; spending is in `costs.csv`:
+**Budgets**, in words, bullet and heading marks not counted, unless marked; spending is in `costs.csv`:
 
 | Item | Budget |
 |---|---|

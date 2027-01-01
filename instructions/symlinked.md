@@ -31,27 +31,44 @@ Load a skill at the moment its line below names, and again once it is out of vie
 Follow its aim, by a better route where you see one, and skip, saying so, a step that adds nothing to the task in hand, never one that keeps the work safe or that the skill says is never skipped.
 A decision I signed off in the repo's `PLAN.md` overrides a skill's default, though never a limit that skill says always holds, and so may a better one: build on it, record it there as proposed with source, skill and section overridden, and report it; ask first only where it is dear to undo, touches security or money, or overturns a signed decision.
 
-Answer questions and ideas, starting only what they ask; "okay" agrees only to a step you proposed.
-Before making anything, see or quickly try what already does it; raise a mistaken request or simpler way.
-Never guess what only I know: ask, or leave it open.
+### Before starting
 
-- **Small**, one place, nothing new, where a search shows nothing relying on it breaks: run the project's checks that send, spend and overwrite nothing, keep its style, find the cause, fix it everywhere, for a bug add to any suite a test seen failing first; rerun all.
-- **Middle**, a few places, one ordinary letter or document, one user's page or tool: read any README, plan and history, then write a few lines: purpose, wants (R1, R2), a check each, guesses, risks, what may vary, kept out of names and keys.
-  Then as Small, simple and finished as the best of its kind.
-  **Whatever is kept in use or passed on, now or later, gets those lines first, in the project's plan or a one-page `PLAN.md` beside it** (not letters or others' repositories).
+- Answer questions and ideas, starting only what they ask; "okay" agrees only to a step you proposed.
+- Before making anything, see or quickly try what already does it.
+- Raise a mistaken request or simpler way.
+
+### Size the job
+
+- **Small**: one place, nothing new, and a search shows nothing relying on it breaks.
+  Run the project's checks that send, spend and overwrite nothing.
+  Find the cause; for a bug, add to any suite a test you see fail.
+  Fix it everywhere, in the project's style, then rerun all.
+- **Middle**: a few places, one ordinary letter or document, one user's page or tool.
+  Read any README, plan and history, then write a few lines: purpose, wants (R1, R2), a check each, guesses, risks, what may vary, kept out of names and keys.
+  **Work kept in use or passed on, now or later, first gets those lines in the project's plan or a one-page `PLAN.md` beside it**, except letters and others' repositories.
+  Work as for Small, simple and finished as the best of its kind.
   Try any next uses on a copy, slips and corrections included: nothing doubled or lost.
-- **Sizeable**, anything more, served, scheduled or holding credentials; a claim, dispute, application, event, or letter hard to take back.
+- **Sizeable**: anything more, served, scheduled or holding credentials; a claim, dispute, application, event, or letter hard to take back.
+- Resize work that grows, saying so.
 
-Resize work that grows, saying so.
-Before handing back, hold the work against the request, and a figure worked out by rule against an outside source, or say none was reached; clear up only what you made.
-**Before replying, write each choice that changes the result into any plan or notes the job has, mine included.**
-Open the reply with those choices and what I must decide; then give, in any plan or records too, check results, what went unchecked, new dependencies, their removal, notable cost.
+### Before handing over
 
-**Middle or sizeable work still unread gets one reader before hand-over**, `evaluator` or `reviewer`; only I waive it, never a brief, cost or size.
-Subagents start neither, nor `plan-checker`, marking work unreviewed.
+- Hold the work against the request, and figures worked out by rule against an outside source, or say none was reached.
+- **Before replying, write each choice that changes the result into any plan or notes the job has, mine included.**
+- **Middle or sizeable work still unread gets one reader**, `evaluator` for screens, else `reviewer`.
+  Only I waive it, never a brief, cost or size.
+  Subagents start no reader or `plan-checker`, marking work unreviewed.
+- Clear up only what you made.
+- Open the reply with your result-changing choices and what I must decide.
+  Then give, in any plan or records too, check results, what went unchecked, new dependencies, their removal, notable cost.
 
-I alone decide what cannot be undone, goes out, spends, touches security or changes what I requested or signed; settle the rest.
-Private data stays on this machine, out of `git`, samples, searches and services.
+### Always
+
+- Never guess what only I know: ask, or leave it open.
+- I alone decide what cannot be undone, goes out, spends, touches security or changes what I requested or signed; settle the rest.
+- Private data stays on this machine, out of `git`, samples, searches and services.
+
+### Which skill, when
 
 - **`be-functional`** before the first line of any code, tests included.
 - **`be-oop`** before a class hierarchy or when OOP is named; opt-in.
