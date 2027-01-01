@@ -43,8 +43,9 @@ Each plugin installs on its own and names any skill it needs from a plugin you l
   - [`send-messages`](plugins/run-project/skills/send-messages) decides how a job reaches you.
 - **`develop-plugin`** — making plugins like these and keeping them healthy, from [its own repository](https://github.com/henrymckay/claude-develop-plugin).
   - [`write-plugin`](https://github.com/henrymckay/claude-develop-plugin/tree/main/plugins/develop-plugin/skills/write-plugin) makes or changes a plugin, a skill or whatever serves better, losing no rule.
-  - [`review-plugin`](https://github.com/henrymckay/claude-develop-plugin/tree/main/plugins/develop-plugin/skills/review-plugin) works through skill feedback and checks a plugin for drift.
-  - One agent, `fresh-reader`, checks an edit it had no part in.
+  - [`review-plugin`](https://github.com/henrymckay/claude-develop-plugin/tree/main/plugins/develop-plugin/skills/review-plugin) finds what is wrong with a whole plugin, works through several faults and undoes a bad update.
+  - [`report-fault`](https://github.com/henrymckay/claude-develop-plugin/tree/main/plugins/develop-plugin/skills/report-fault) records a fault met in the middle of other work, and goes back to it.
+  - One agent, `fresh-reader`, checks work it had no part in.
 
 ## 🛠️ Install
 
@@ -77,7 +78,7 @@ Link again after a skill is added.
 
 - **Feedback** — `/plugin configure develop-plugin@henrymckay` sets `feedback` to `issues` (the default), `file` or `off`.
   Use `file` on a machine whose work must not reach a public tracker.
-  `off` drops the rule, but not the check a small model makes after each reply.
+  `off` records nothing, though a small model still checks each reply.
 - **`CLAUDE.md`** — only your own rules with the plugins installed, since each plugin prints its skill list into sessions and working subagents, like the owner's [`installed.md`](instructions/installed.md); with symlinks, [`symlinked.md`](instructions/symlinked.md) adds the start-up text and the feedback rule.
 
 ## 🧩 Companions
@@ -93,10 +94,10 @@ From Anthropic's [official marketplace](https://github.com/anthropics/claude-plu
 
 ## 🔁 Feedback and sweeps
 
-1. **Feedback** — when a skill steers Claude wrong, Claude files an issue labelled `skill-feedback` on the plugin's repository, or offers it in its report where you cannot push.
+1. **Feedback** — when a skill steers Claude wrong, Claude files an issue labelled `skill-feedback` on the plugin's repository, or keeps it in `~/.claude/plugin-faults/` and offers it in its reply where you cannot push.
    A `Stop` hook sends Claude back if it forgot.
 2. **Sweep** — `review-plugin` works through the open issues and runs every drift check, on schedule or when asked.
-   One you start also ends with a read-only review on the top model.
+   Where it reworked a plugin, one you start also ends with a read-only review on the strongest model.
 3. **Pull request** — each sweep lands as one pull request whose body is its report.
 
 Each plugin's `evals/` holds a casual prompt that should fire each skill, and, where a neighbour could claim one, a prompt that should not.

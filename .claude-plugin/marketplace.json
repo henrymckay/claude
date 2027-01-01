@@ -20,7 +20,7 @@
         "path": "plugins/develop-plugin",
         "sha": "994aaedbf8f55ba2b2b7ac5bdd80bf89b79991f4"
       },
-      "description": "Write skills and plugins from a need, keep improving them without a mess, and record skill gaps as they surface."
+      "description": "Make, change, check and mend Claude Code plugins and skills without their becoming a mess, and record the faults they show in use."
     },
     {
       "name": "manage-project",
