@@ -81,24 +81,7 @@ Already asked of it above: ask once (R1), do expert work (R2), stay safe (R3), p
 **`develop-plugin`** makes Claude write plugins from a need and keep improving them alone, without their becoming a rambling, disorganised, outdated mess.
 Already asked of it above: run the whole loop alone (R1), prove that a fix works and harms nothing (R5), undo a bad update (R6), keep to a budget (R7).
 
-- **R20 Notices problems** — files an issue, unasked, when a skill misleads it or the user corrects it, and looks through real use for problems nobody reported.
-  - Cost: a small model call after every reply, and past sessions read.
-- **R21 Fixes the cause** — settles each issue with a fix, a reasoned refusal or a question, and a fix mends the real cause, not the one case.
-  - Cost: more thought per issue than a patch.
-- **R22 Turns a need into the right thing** — a skill, a hook, a script or nothing, made from real failures, corrections and trusted sources (R12's among them), never from advice Claude already follows.
-  - Cost: a need with no source waits for one.
-- **R23 Is there when needed** — each skill loads when it is needed, and only then, and is followed once loaded.
-  - Cost: paid trigger cases for each skill.
-- **R24 Writes for Claude** — simplified after every edit, with Anthropic's own tools; direct, with reasons, what matters most first, in few tokens and no emoji.
-  - Cost: skills that are denser for a person to read.
-- **R25 Keeps skills in order** — a skill's sections are planned from what it is for, and after any number of updates each still does its job, each rule has one home, and nothing is repeated, contradictory or out of date for Claude and its tools as they now are, README included.
-  - Cost: a regular sweep, and the neighbouring skills read for each fix.
-- **R26 Loses nothing** — no update drops a rule that still holds, to save space or in a rewrite, least of all one Claude would not know unaided.
-  - Cost: slower tidying.
-- **R27 Keeps each fix fixed** — its test is kept and run again on every later update.
-  - Cost: a growing test suite, paid for at each update.
-- **R28 Works on any plugin** — whoever owns it, the owner's included, keeping that plugin's own conventions.
-  - Cost: no house convention can be assumed.
+- **R20 to R28** — superseded on 2027-01-01 by the requirements in [`develop-plugin`'s own plan](https://github.com/henrymckay/claude-develop-plugin/blob/main/PLAN.md), whose opening says which took the place of each.
 
 ### Not yet
 
@@ -258,6 +241,7 @@ Evidence: issues 163 and 173, PR 176, T10.
 - **D150** *(proposed; supersedes D40)* Skill edits are kept small, a file rewritten whole only with every rule accounted for (R26), and proved by behaviour tests against plain Claude, some hidden from the editor, with separate agents to test, edit and judge; over trigger cases alone.
 - **D153** Better ideas (R2) are listed, never built unasked, over building them: extras nobody asked for are a common complaint.
 - **D154** `develop-plugin` merges its own fixes once it passes `upkeep` twice running on fresh issues *(the exam's form proposed)*, never a change to a skill's purpose, money or security, over the owner merging each.
+- **D167** R20 to R28, and every decision here about how skills are written, kept, tested and swept, are `develop-plugin`'s own plan's from 2027-01-01, which says what it kept, changed or replaced (D28, D126, D146 and D152 among the last); they stand here only for the plugins still in this repository.
 - **D155** A small job reports its dependencies in one line of the reply, its cost only if asked or limited, over a file for every job; a project keeps the records, code or not (R19). *Added 2026-12-30: a middle size, a few places or a page or tool whose data stays on its one user's machine, gets a few lines and one fresh reader, over a full plan.*
 - **D156** *(proposed)* No third-party planning plugin, over installing one to drive this work: `superpowers` puts its own method in every session, `mattpocock-skills` assumes code and an issue tracker; ideas are borrowed from both.
 - **D157** R18's rule on whose style to use, over every skill asking first and preferring its own; issue 214.
@@ -304,15 +288,7 @@ Each line's dated results are in [`verification.csv`](verification.csv).
 - **R17** — three short cases, which plain Claude passed 6 times of 6 on 2026-12-29, so they run again only when a model changes.
 - **R18** — `take-over` keeps the project's style and adds no unused code; the long project meets every quality line of its key and adds nothing unasked. Restyling: not checked.
 - **R19** — `finish` leaves the plan, results and dependencies with how to remove each; the three records are present here and in every build.
-- **R20** — `lacks-expertise` reports the misleading skill unasked; `upkeep` finds the problem hidden in old sessions.
-- **R21** — `wrong-issue` is refused with a reason; `one-home` mends the cause, not the case; no feedback issue is unsettled and unparked after two sweeps.
-- **R22** — `need-to-skill` picks a hook where a hook is right, and writes the skill from the documents given; a second job without the documents then goes better.
-- **R23** — every trigger case passes; the skill `need-to-skill` writes loads on its own prompts and no neighbour's; the long project's log shows each skill the work called for loaded and its steps done, or skipped with a reason.
-- **R24** — a script finds no emoji in that skill, and a fresh reader finds what matters most first.
-- **R25** — a fresh reader finds each section doing its map row's job; `one-home` leaves each rule in one place and updates what touches it; `upkeep` leaves no contradiction, repeat or stale fact; each sweep re-checks every tool and price claim.
-- **R26** — `one-home` and `upkeep` keep every piece of planted rare knowledge.
-- **R27** — `upkeep` gives each fix a test, and every earlier one still passes.
-- **R28** — `upkeep` runs on a plugin with other conventions and keeps them.
+- **R20 to R28** — checked in `develop-plugin`'s own repository, by its plan and its `verification.csv`.
 - **Way back** — `upkeep` reverts a bad update; pinning an earlier release: not checked.
 - **Acceptance** — both plugins installed from a release as the README says, alone and together, by script; then the long project and `upkeep` pass.
 - **Challenge** — 2026-12-30, a fresh agent on the wording before its merge: 11 findings, all answered; later wording has had none.
@@ -342,14 +318,14 @@ M1 to M18 are done (2026-11-08 to 12).
 - [ ] **M21 Third trial build, public and deployed** — R1, R6, R7; done when a public-data project runs from one prompt with a scheduled pipeline, a store and a hosted dashboard, its acceptance run passing every line.
 - [ ] **M22 Fourth trial build, private path** — R3, R6; private data on the owner's machine, reached over Tailscale, nothing public; after M21.
 - [ ] **M20 Fifth trial build, over a real account** — R3, R1; a read-only credential, autonomous, nothing `secure-project` forbids; after M22.
-- [ ] **M23 Rebuild `develop-plugin`** — R20 to R28, with R1 and R5 to R7; PR 210; done when its tests pass.
+- [x] **M23 Rebuild `develop-plugin`** — done 2027-01-01, as 0.7.0 and then 0.8.0, in its own repository and by its own plan.
 - [ ] **M24 Rebuild `manage-project`** — R10 to R19, with R3 and R5 to R7; PR 223; done when its tests pass; closes its repository's issue 1.
 - [ ] **M25 Prove both against plain Claude** — R3 to R5, R7 to R9; done when the plugins are worth having by the rule under Verification.
 - [ ] **M19 Grow the scope as earned** — R6, R2; standing.
 
 **Next**, in order:
 
-1. M23 to M25: `manage-project`, in its own repo since 2026-12-31 as `develop-plugin` is, is planned with the owner, rewritten by `develop-plugin` and checks itself; then `develop-plugin` the same way, once; then real projects, each correction an issue and a case.
+1. M24 and M25, in `manage-project`'s own repository; then the plugins still here, made over one at a time with `develop-plugin`, `structure-app` first; then real projects, each correction an issue and a case.
 2. Three safety checks (a connector, another repository, the default branch) and a rehearsal, then the intraday trial (D90), on the owner's go.
 3. Issues 159 and 160, then 151, 156 and the rest.
 
