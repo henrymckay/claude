@@ -20,7 +20,7 @@ Done looks like: every stage of a project (R6) proven on two kinds of project or
 
 ### Terms
 
-- **plugin** — a folder of skills under `plugins/`, installable alone; the repo is a **marketplace** of six.
+- **plugin** — a folder of skills under `plugins/`, installable alone; the repo is a **marketplace** of them, some kept in repositories of their own.
 - **always-on file** — a plugin's `hooks/context.md` or `hooks/shared.md`, or an instruction file: paid for in every session and subagent.
 - **sweep** — one `review-plugin` run: the open skill feedback, every drift check, the outside review, landed as one pull request.
 - **trial build** — a real project built with the plugins to test them.
@@ -30,7 +30,7 @@ Done looks like: every stage of a project (R6) proven on two kinds of project or
 
 ### Requirements
 
-R1 to R9 hold for every plugin, skill and project; a plugin's own list adds only what they do not say, and the other four get theirs once these two are proven.
+R1 to R9 hold for every plugin, skill and project; a plugin's own list adds only what they do not say, and each other plugin gets its own once these two are proven.
 
 **Every plugin**
 
@@ -41,7 +41,7 @@ R1 to R9 hold for every plugin, skill and project; a plugin's own list adds only
 - **R3 Secure** — safe with data, credentials and money, enforced by Claude Code's own controls, which the skills set up; no secret or project data in the public repo; asks before anything public or permanent.
   - Cost: a class per input and output, a security step per gate, private-data and real-account work attended for now.
 - **R4 Modular** — any plugin works alone or with the others, on any machine.
-  - Cost: a context file per plugin, six copies of the shared rules, pinnable releases.
+  - Cost: a context file per plugin, a copy of the shared rules in each, pinnable releases.
 - **R5 Proven** — results right and shown right: used for real, a result does everything asked, breaks nothing that worked, agrees with an independent source on the facts that matter and stands up to a fresh agent looking for faults.
 Nothing is called done without that proof, and what was not checked is said.
   - Cost: a real run and a second agent per job, some work reported as unproven.
@@ -97,7 +97,7 @@ Already asked of it above: run the whole loop alone (R1), prove that a fix works
   - Cost: slower tidying.
 - **R27 Keeps each fix fixed** — its test is kept and run again on every later update.
   - Cost: a growing test suite, paid for at each update.
-- **R28 Works on any plugin** — whoever owns it, these six included, keeping that plugin's own conventions.
+- **R28 Works on any plugin** — whoever owns it, the owner's included, keeping that plugin's own conventions.
   - Cost: no house convention can be assumed.
 
 ### Not yet
@@ -277,7 +277,7 @@ Evidence: issues 163 and 173, PR 176, T10.
 - **`deploy-project`** — **D68** an API is earned, on Cloudflare Workers; **D87** a Worker's Cron Trigger for a punctual run (provisional).
 - **`design-interface`, `design-pipeline`, `write-entry-points`** — **D55** one house design system; **D56** a built web front end behind one data module; **D69** ECharts candles; **D89** every surface a person meets; **D90** each table designed before the store.
 - **`write-typescript`** — **D97** in `write-code`; **D98** TypeScript 7, oxlint, Prettier; **D99** strict and more; **D100** Zod at the boundary; **D101** TanStack Query, React Compiler; **D102** named exports, kebab-case, no barrels; **D103** `wrangler types`, `@cloudflare/vitest-plugin`.
-- **Hooks** — **D67** a `PreCompact` hook says what a compaction keeps, **D72** in 65 words; **D96** *(amended, proposed)* missing plugins are checked once, as a sizeable job ends, and the skill lists at a new kind of file or task, not every file.
+- **Hooks** — **D67** a `PreCompact` hook says what a compaction keeps, **D72** in 65 words; **D96** *(amended, proposed)* missing plugins are checked once, as a sizeable job ends, and the skill lists at a new kind of file or task, not every file; **D222** no plugin holds a count or a list of the others, since each is now developed on its own, and what they all inject is read together so that none repeats or contradicts another (the owner, 2027-01-01).
 
 ## Delivery
 
