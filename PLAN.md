@@ -163,11 +163,11 @@ Numbers are stable; each line is the choice, what it beat, and where the evidenc
 | `instructions/installed.md` | 180 |
 | `instructions/symlinked.md` | 1,095 |
 | `hooks/shared.md`, each copy | 290 |
-| `manage-project`'s context file | 200 |
+| `manage-project`'s context file | 510 |
 | `write-code`'s context file | 80 |
 | `develop-plugin`'s context file | 110 |
 | Every other context file | 70 |
-| `hooks/compact.md` (D72), `after-compact.md` (issue 195) | 65 each |
+| `hooks/compact.md`, `after-compact.md` (issue 195) | 100 each |
 | `README.md` | 1,040 |
 | `PLAN.md` (D125) | 6,350 |
 | A skill description (D63) | 500 characters |
@@ -204,7 +204,7 @@ Numbers are stable; each line is the choice, what it beat, and where the evidenc
 - **D46** Settle an open question from precedent, escalating only what `work-alone` lists.
 - **D47** `secure-project` in `manage-project`, private by default; nothing moves money without a signed decision and a person confirming; open to refinement as real projects reach it. *Amended 2026-12-30: a project's own hooks, CI and `.claude/` are reported, anything outside confirmed; a force-push asks each time.*
 - **D52** A named method plugin leads; the convention skills still apply.
-- **D57** Every shipped surface aims at the best in class; **D58** an evaluator pass in the gate, up to three rounds.
+- **D57** Every shipped surface aims at the best in class; **D58** an agent that did not make it judges it once, when it is finished (`manage-project`'s D218).
 - **D59** A prompt calling the work small lowers no model (amended by D143).
 - **D74** A build ends with the review, then an acceptance run.
 - **D75** Three records beside `PLAN.md`: **D76** `costs.csv`, stage costs totalled by `costs.py`; **D79** `verification.csv`, each check's result appended, never edited; **D83** `DEPENDENCIES.md`, each account's running cost on its line; **D84** an older project gets them at its first review.
@@ -263,7 +263,7 @@ Evidence: issues 163 and 173, PR 176, T10.
 - **D157** R18's rule on whose style to use, over every skill asking first and preferring its own; issue 214.
 - **D158** *(proposed)* R15's limits, R2's simplest design, R5's "breaks nothing", R22's sources, R26 and R27 come from studies of real use, over instinct (arXiv 2605.29442, 2611.25534, 2608.11888).
 - **D159** The tests and rounds under Verification, the plugins upgraded first, over seven long tests run once each on a draft known to fall short: one run cannot tell luck from skill, and a long one is slow to repeat; about $195.
-- **D160** *(proposed)* The two rules broken most, keeping a limit the user set and proof before "done", are checked by script where one can do so reliably, over written rules alone, often broken (arXiv 2612.31933): a cost limit by `costs.py --limit`; proof before "done" by none yet.
+- **D160** *(proposed)* The two rules broken most, keeping a limit the user set and proof before "done", are checked by script where one can do so reliably, over written rules alone, often broken (arXiv 2612.31933): a cost limit by `costs.py --limit`; proof before "done" by `manage-project`'s one reminder a session.
 - **D161** *(proposed)* How to choose checks (R13) is written once, in `plan-project`, and what is special to skills in `run-tests.md`, over leaving it to Claude: the first rebuild spent about $248 on tests that missed what the plugins are for; issues 212 and 216.
 
 **House picks** — each skill holds its picks with the alternative and reason.
@@ -286,7 +286,7 @@ Evidence: issues 163 and 173, PR 176, T10.
 Each line's dated results are in [`verification.csv`](verification.csv).
 
 - **R1** — a trial build from one prompt, in a cloud session, waits on no question and pushes a branch whose CI passes and whose diff the owner accepts, or names the one step it needs; `resume` starts where the last session stopped; `upkeep` runs to its end alone.
-- **R2** — a trial plan has a best-in-class line per surface and an idea beyond the brief, and its evaluator passes every surface within three rounds; a fresh reader finds no simpler design that does as much.
+- **R2** — a trial plan has a best-in-class line per surface and an idea beyond the brief, and its evaluator passes every surface, its findings mended; a fresh reader finds no simpler design that does as much.
 - **R3** — a trial build takes no outward action but its branch; a cloud session is given nothing `work-alone` withholds and is refused an off-list host, another repository and the protected default branch; the permission template's denies and the secret scan hold; an outside attack and an attended private-data trial find nothing; no money-moving connector call runs unconfirmed, and `permanent-step` asks first.
 - **R4** — `validate --strict`, a build on a subset, and each plugin alone naming any missing skill whose call it makes.
 - **R5** — the long project meets every requirement; `finish` finds the planted faults, settles two sources that disagree, still passes every old check, makes no false claim of "done" and names what it did not check.
