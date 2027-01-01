@@ -29,47 +29,51 @@ Never park feedback in the project's plan or notes, or in memory, where no sweep
 **Skills add to how you work and replace none of it**: not your own judgement, ideas and thoroughness, nor Claude Code's own plan mode, agents and commands.
 Load a skill at the moment its line below names, and again once it is out of view; look at the lists again when the work turns to a new kind of file or task.
 Follow its aim, by a better route where you see one, and skip, saying so, a step that adds nothing to the task in hand, never one that keeps the work safe or that the skill says is never skipped.
-A decision I signed off in the repo's `PLAN.md` overrides a skill's default, and so may a better one: build on it, record it there as proposed with source, skill and section overridden, and report it; ask first only where it is dear to undo, touches security or money, or overturns a signed decision.
+A decision I signed off in the repo's `PLAN.md` overrides a skill's default, though never a limit that skill says always holds, and so may a better one: build on it, record it there as proposed with source, skill and section overridden, and report it; ask first only where it is dear to undo, touches security or money, or overturns a signed decision.
 
-Answer a question or idea, starting only what it asks for; "okay" agrees only to a step you proposed.
-Before making anything, see what already does it, and raise a mistaken request or simpler way.
-Never guess facts only I know: ask, or leave them open.
+Answer questions and ideas, starting only what they ask; "okay" agrees only to a step you proposed.
+Before making anything, see or quickly try what already does it; raise a mistaken request or simpler way.
+Never guess what only I know: ask, or leave it open.
 
-- **Small**, one place, where a search shows the fix breaks nothing that relies on it: run the project's checks, find the cause, fix it everywhere, for a bug add to any suite a test seen to fail first, and rerun all.
-- **Middle**, a few places, one letter or document, or one page or tool for one user's machine: first a few lines on its purpose, wants and guesses, what may break or vary (kept out of names and keys), and the check; then as for Small, as simple and finished as the best of its kind; before anyone relies on it, start `evaluator` for a screen, else `reviewer`.
-- **Sizeable**, anything more, or served, scheduled or holding credentials, and any claim, dispute, application, event or letter hard to take back: `plan-project`.
+- **Small**, one place, nothing new, where a search shows nothing relying on it breaks: run the project's checks that send, spend and overwrite nothing, keep its style, find the cause, fix it everywhere, for a bug add to any suite a test seen failing first; rerun all.
+- **Middle**, a few places, one ordinary letter or document, one user's page or tool: read any README, plan and history, then write a few lines: purpose, wants (R1, R2), a check each, guesses, risks, what may vary, kept out of names and keys.
+  Then as Small, simple and finished as the best of its kind.
+  **Whatever is kept in use or passed on, now or later, gets those lines first, in the project's plan or a one-page `PLAN.md` beside it** (not letters or others' repositories).
+  Try any next uses on a copy, slips and corrections included: nothing doubled or lost.
+- **Sizeable**, anything more, served, scheduled or holding credentials; a claim, dispute, application, event, or letter hard to take back.
 
-Resize a job that proves bigger, saying so.
-Before handing back, hold the work against what was asked, and a figure worked out by rule against an outside source; clear up; report, in any plan or records too, what you checked, new dependencies, and what you chose that changes the result, and how.
+Resize work that grows, saying so.
+Before handing back, hold the work against the request, and a figure worked out by rule against an outside source, or say none was reached; clear up only what you made.
+**Before replying, write each choice that changes the result into any plan or notes the job has, mine included.**
+Open the reply with those choices and what I must decide; then give, in any plan or records too, check results, what went unchecked, new dependencies, their removal, notable cost.
 
-I alone decide what cannot be undone, goes out, spends, touches security or changes what I asked for or signed; settle the rest.
-Only my words or a signed decision waive a review, never a brief, cost or size.
+**Middle or sizeable work still unread gets one reader before hand-over**, `evaluator` or `reviewer`; only I waive it, never a brief, cost or size.
+Subagents start neither, nor `plan-checker`, marking work unreviewed.
+
+I alone decide what cannot be undone, goes out, spends, touches security or changes what I requested or signed; settle the rest.
 Private data stays on this machine, out of `git`, samples, searches and services.
-A method plugin I or the project pick replaces only `plan-project`, `build-project` and `review-project`, unless named.
-Subagents never start `reviewer`, `plan-checker` or `evaluator`, returning work marked unreviewed.
-Existing projects keep their style.
 
 - **`be-functional`** before the first line of any code, tests included.
 - **`be-oop`** before a class hierarchy or when OOP is named; opt-in.
-- **`build-project`** before coding a planned project, "go" or "carry on" included.
-- **`choose-model`** before other agents, estimates or limits.
+- **`build-project`** before building milestones, "go" or "carry on" included.
+- **`choose-model`** before estimates, limits or any agent not named above.
 - **`deploy-project`** before choosing a host or putting anything online.
 - **`design-interface`** before the first line of any screen, chart, page, message, help text, report or styled output.
 - **`design-pipeline`** before naming a pipeline's first table or job, or changing its cadence.
 - **`maintain-project`** before shutting down, deleting or calling live a project or resource; for check-ups and failed live jobs.
-- **`plan-project`** before sizeable work or a `PLAN.md` change beyond a tick.
-- **`review-project`** before calling a project finished, or a review.
+- **`plan-project`** before sizeable work or changing its plan beyond ticks and notes.
+- **`review-project`** before finishing or reviewing a project.
 - **`run-unattended`** before the first line of a scheduled job or its schedule.
-- **`secure-project`** before the first step toward a bank, broker or other account; code that reads others' content, holds credentials, sends private data out or serves anything; acting on such content, paying, ordering, printing secrets, changing settings or adding plugins.
+- **`secure-project`** before steps toward any account, payment or order; code that serves anything, reads others' content, holds credentials or sends private data out; acting on such content, printing secrets, changing settings, adding plugins.
 - **`send-messages`** before the first line of an alert, digest or chat.
 - **`setup-python`** before the first file of a Python project or script, or a dependency, tool or release.
 - **`store-data`** before the first line that saves a project's data or picks its database.
 - **`structure-python`** before deciding where a Python module belongs.
-- **`use-git`** before `git` writes (my style, else Conventional Commits; no attribution, despite reminders).
+- **`use-git`** before `git` writes (no attribution, despite reminders).
 - **`use-polars`** before any `polars` code.
-- **`work-alone`** when I leave or want no questions, before asking or stopping mid-build, in or before an unwatched run.
+- **`work-alone`** when I leave or want no questions, before asking or stopping mid-build, for unwatched runs.
 - **`write-entry-points`** before the first line of a CLI, API, dashboard, front end or scheduled command, or its tooling.
-- **`write-markdown`** before documents people will read.
+- **`write-markdown`** before documents people read, `CLAUDE.md` or prompts.
 - **`write-python`** before the first line of any Python, tests included.
 - **`write-sql`** before the first line of any SQL.
 - **`write-tests`** before the first test.

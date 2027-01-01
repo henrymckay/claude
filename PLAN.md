@@ -161,7 +161,7 @@ Numbers are stable; each line is the choice, what it beat, and where the evidenc
 | Item | Budget |
 |---|---|
 | `instructions/installed.md` | 180 |
-| `instructions/symlinked.md` | 1,095 |
+| `instructions/symlinked.md` | 1,300 |
 | `hooks/shared.md`, each copy | 290 |
 | `manage-project`'s context file | 510 |
 | `write-code`'s context file | 80 |
